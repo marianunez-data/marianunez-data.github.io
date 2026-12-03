@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Churn Analytics Report — Interconnect Telecom</title>
+<title>Churn Analytics Report | Interconnect Telecom</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Fraunces:wght@700;900&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 <style>
@@ -196,6 +196,8 @@ footer{
   .story-banner{grid-template-columns:1fr;}
 }
 </style>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='8' fill='%230D0D0D'/%3E%3Ctext x='32' y='46' font-family='Georgia,serif' font-size='40' fill='%23E8C87A' text-anchor='middle'%3EM%3C/text%3E%3C/svg%3E"/>
+<style>.wa-float{position:fixed;right:20px;bottom:calc(20px + env(safe-area-inset-bottom));z-index:150;width:56px;height:56px;border-radius:50%;background:#25D366;color:#FFFFFF;display:flex;align-items:center;justify-content:center;text-decoration:none;box-shadow:0 6px 20px rgba(13,13,13,.22),0 2px 6px rgba(13,13,13,.12);transition:transform .25s,box-shadow .25s,opacity .3s}.wa-float:hover,.wa-float:focus-visible{transform:scale(1.06);box-shadow:0 10px 26px rgba(13,13,13,.28),0 3px 8px rgba(13,13,13,.14)}.wa-float svg{width:28px;height:28px}.wa-float::before{content:"Chat on WhatsApp";position:absolute;right:calc(100% + 12px);top:50%;transform:translate(6px,-50%);background:#0D0D0D;color:#F7F4EE;font-family:"DM Mono",monospace;font-size:11px;letter-spacing:.04em;white-space:nowrap;padding:6px 10px;border-radius:3px;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}.wa-float:hover::before,.wa-float:focus-visible::before{opacity:1;transform:translate(0,-50%)}@media (max-width:639px){.wa-float{width:52px;height:52px;right:14px;bottom:calc(14px + env(safe-area-inset-bottom))}.wa-float svg{width:26px;height:26px}.wa-float::before{display:none}body{padding-bottom:84px}}@media(max-width:640px){.grid-21>*,.grid-2>*{min-width:0}.card div[style*="grid-template-columns:1fr 1fr"]{grid-template-columns:1fr!important}.chart-wrap canvas{max-width:100%}}</style>
 </head>
 <body>
 
@@ -213,7 +215,8 @@ footer{
 
 <!-- HEADER -->
 <header>
-  <div class="header-eyebrow">Customer Retention Intelligence Report</div>
+  <div class="header-eyebrow">Churn Analytics · Interconnect Telecom</div>
+  <h1>Customer Retention Intelligence Report</h1>
   <p class="header-sub">A data-driven analysis of churn behavior across 7,043 Interconnect Telecom customers, with an AI model that identifies at-risk customers early enough to act.</p>
   <div class="header-tags">
     <span class="tag">7,043 customers analyzed</span>
@@ -227,7 +230,7 @@ footer{
 <div class="story-banner">
   <div class="story-text">
     <h2>The core problem: customers are only identified as churned after they have already left.</h2>
-    <p>Every month, 26.5% of customers cancel their service — that's roughly 1 in 4. Without a predictive system, retention teams can only react. This analysis delivers a system that acts first: identifying the highest-risk customers before they churn, so a retention call can save the relationship.</p>
+    <p>26.5% of customers in the January 2020 snapshot had cancelled their service, roughly 1 in 4. Without a predictive system, retention teams can only react. This analysis delivers a system that acts first: identifying the highest-risk customers before they churn, so a retention call can save the relationship.</p>
   </div>
   <div class="story-number">
     <div class="story-big">$12,903</div>
@@ -287,7 +290,7 @@ footer{
 
   <div class="grid-3 fade-in">
     <div class="card">
-      <div class="card-label">Factor #1 — Contract Type</div>
+      <div class="card-label">Factor #1: Contract Type</div>
       <div class="card-title">Monthly subscribers are 15× more likely to leave than 2-year contract customers</div>
       <div class="chart-wrap" style="height:180px"><canvas id="cContract"></canvas></div>
       <div class="callout callout-red">
@@ -295,19 +298,19 @@ footer{
       </div>
     </div>
     <div class="card">
-      <div class="card-label">Factor #2 — How They Pay</div>
+      <div class="card-label">Factor #2: How They Pay</div>
       <div class="card-title">Electronic check users churn at nearly 3× the rate of customers on automatic payment</div>
       <div class="chart-wrap" style="height:180px"><canvas id="cPayment"></canvas></div>
       <div class="callout callout-amber">
-        <strong>45.3%</strong> churn on electronic check vs <strong>15–17%</strong> on automatic methods. Customers who automate their payments are demonstrating commitment — and they stay.
+        <strong>45.3%</strong> churn on electronic check vs <strong>15–17%</strong> on automatic methods. Customers who automate their payments are demonstrating commitment, and they stay.
       </div>
     </div>
     <div class="card">
-      <div class="card-label">Factor #3 — Service Bundle</div>
+      <div class="card-label">Factor #3: Service Bundle</div>
       <div class="card-title">Customers with no add-on services churn at nearly 3× the rate of bundled customers</div>
       <div class="chart-wrap" style="height:180px"><canvas id="cServices"></canvas></div>
       <div class="callout callout-blue">
-        Without online security: <strong>41.8%</strong> churn. With it: <strong>14.6%</strong>. Each service added creates switching cost — making it harder and more expensive for customers to leave.
+        Without online security: <strong>41.8%</strong> churn. With it: <strong>14.6%</strong>. Each service added creates switching cost, making it harder and more expensive for customers to leave.
       </div>
     </div>
   </div>
@@ -316,18 +319,18 @@ footer{
   <div class="grid-2 fade-in">
     <div class="card">
       <div class="card-label">The Danger Window</div>
-      <div class="card-title">The first year is critical — nearly 1 in 2 customers in months 3–12 will churn</div>
+      <div class="card-title">The first year is critical: nearly 1 in 2 customers in months 3–12 will churn</div>
       <div class="chart-wrap" style="height:200px"><canvas id="cTenure"></canvas></div>
       <div class="callout callout-red">
-        Churn peaks at <strong>49.7%</strong> in the 91–365 day window — customers who haven't yet formed a strong habit or been locked into a longer contract. Onboarding programs during this window are highest-ROI.
+        Churn peaks at <strong>49.7%</strong> in the 91–365 day window, customers who haven't yet formed a strong habit or been locked into a longer contract. Onboarding programs during this window are highest-ROI.
       </div>
     </div>
     <div class="card">
       <div class="card-label">Internet Service Type</div>
-      <div class="card-title">Fiber Optic customers — the highest-value segment — churn at 2× the DSL rate</div>
+      <div class="card-title">Fiber Optic customers, the highest-value segment, churn at 2× the DSL rate</div>
       <div class="chart-wrap" style="height:200px"><canvas id="cInternet"></canvas></div>
       <div class="callout callout-amber">
-        Fiber Optic: <strong>41.9%</strong> churn · DSL: <strong>19.0%</strong>. These are premium customers with higher monthly charges — their churn creates disproportionate revenue loss. They need differentiated retention.
+        Fiber Optic: <strong>41.9%</strong> churn · DSL: <strong>19.0%</strong>. These are premium customers with higher monthly charges: their churn creates disproportionate revenue loss. They need differentiated retention.
       </div>
     </div>
   </div>
@@ -341,8 +344,8 @@ footer{
 
   <div class="grid-21 fade-in">
     <div class="card">
-      <div class="card-label">Risk Tier Breakdown — Test Cohort (705 customers)</div>
-      <div class="card-title">125 customers flagged as High Risk — the model's priority call list</div>
+      <div class="card-label">Risk Tier Breakdown: Test Cohort (705 customers)</div>
+      <div class="card-title">125 customers flagged as High Risk, the model's priority call list</div>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:center">
         <div class="chart-wrap" style="height:200px"><canvas id="cRisk"></canvas></div>
         <div style="display:flex;flex-direction:column;gap:14px">
@@ -364,7 +367,7 @@ footer{
         </div>
       </div>
       <div class="callout callout-blue">
-        The model flags <strong>171 customers</strong> for intervention (24.3% of the cohort) — staying within the 25% call center capacity limit. Of those contacted, <strong>76% are confirmed churners</strong> — 3 in every 4 retention calls are well-directed.
+        The model flags <strong>171 customers</strong> for intervention (24.3% of the cohort), staying within the 25% call center capacity limit. Of those contacted, <strong>76% are confirmed churners</strong>: 3 in every 4 retention calls are well-directed.
       </div>
     </div>
     <div class="card">
@@ -408,7 +411,7 @@ footer{
         </tbody>
       </table>
       <div class="callout callout-red" style="margin-top:14px">
-        This profile reaches <strong>53.7% churn probability</strong> — more than 1 in 2. These customers need proactive outreach within 48 hours.
+        This profile reaches <strong>53.7% churn probability</strong>, more than 1 in 2. These customers need proactive outreach within 48 hours.
       </div>
     </div>
   </div>
@@ -422,7 +425,7 @@ footer{
 
   <div class="grid-2 fade-in">
     <div class="card">
-      <div class="card-label">Four Scenarios — Same Cohort of 705 Customers</div>
+      <div class="card-label">Four Scenarios: Same Cohort of 705 Customers</div>
       <div class="card-title">The predictive model turns a $12,903 loss into a $1,617 gain</div>
       <div class="roi-visual">
         <div class="roi-box scenario-bad">
@@ -442,12 +445,12 @@ footer{
         </div>
         <div class="roi-box scenario-best">
           <div class="roi-scenario">ROI lift vs default</div>
-          <div class="roi-amount">+372%</div>
+          <div class="roi-amount">+371%</div>
           <div class="roi-desc">Just by optimizing the decision rule</div>
         </div>
       </div>
       <div class="callout callout-green">
-        <strong>Key insight:</strong> The model does not just predict churn — it optimizes <em>when to intervene</em>. By lowering the decision threshold from 0.50 to 0.41, the system contacts more confirmed churners and generates <strong>$1,274 more</strong> in ROI from the same team.
+        <strong>Key insight:</strong> The model does not just predict churn: it optimizes <em>when to intervene</em>. By lowering the decision threshold from 0.50 to 0.41, the system contacts more confirmed churners and generates <strong>$1,274 more</strong> in ROI from the same team.
       </div>
     </div>
     <div class="card">
@@ -455,7 +458,7 @@ footer{
       <div class="card-title">Every call has a cost. Every retained customer has a value. Here's where the money goes.</div>
       <div class="chart-wrap" style="height:200px"><canvas id="cROI"></canvas></div>
       <div class="callout callout-blue">
-        The break-even point is straightforward: if at least <strong>1 in 3 customers contacted</strong> is a real churner, the program pays for itself. The model achieves <strong>3 in 4</strong> — well above that threshold.
+        The break-even point is straightforward: if at least <strong>1 in 3 customers contacted</strong> is a real churner, the program pays for itself. The model achieves <strong>3 in 4</strong>, well above that threshold.
       </div>
     </div>
   </div>
@@ -472,14 +475,14 @@ footer{
       <div class="rec-number">01</div>
       
       <div class="rec-title">Convert Monthly to Annual at Onboarding</div>
-      <div class="rec-body">Offer a discount or added service to new customers who commit to a 1 or 2-year contract. Month-to-month churn is 42.7% — two-year is 2.8%. This is the highest-leverage single action available.</div>
-      <div class="rec-impact" style="background:#FFF5F5;color:#E53E3E">15× churn reduction potential</div>
+      <div class="rec-body">Offer a discount or added service to new customers who commit to a 1 or 2-year contract. Month-to-month churn is 42.7%, while two-year is 2.8%. This is the highest-leverage single action available.</div>
+      <div class="rec-impact" style="background:#FFF5F5;color:#E53E3E">15× lower churn on two-year plans</div>
     </div>
     <div class="rec-card" style="--rc-color:#D97706">
       <div class="rec-number">02</div>
       
       <div class="rec-title">Migrate Electronic Check Users to Auto-Pay</div>
-      <div class="rec-body">Incentivize customers paying by electronic check to switch to automatic bank transfer or credit card. This segment churns at 45.3% — 3× the rate of auto-pay customers.</div>
+      <div class="rec-body">Incentivize customers paying by electronic check to switch to automatic bank transfer or credit card. This segment churns at 45.3%, 3× the rate of auto-pay customers.</div>
       <div class="rec-impact" style="background:#FFFBEB;color:#D97706">3× churn reduction on migration</div>
     </div>
     <div class="rec-card" style="--rc-color:#2563EB">
@@ -499,8 +502,8 @@ footer{
     <div class="rec-card" style="--rc-color:#7C3AED">
       <div class="rec-number">05</div>
       
-      <div class="rec-title">Leverage the Model's Daily Risk List</div>
-      <div class="rec-body">The AI model generates a ranked list of at-risk customers. The retention team should work this list top-down every week. 76% precision means 3 of 4 calls reach real churners — far more efficient than random outreach.</div>
+      <div class="rec-title">Leverage the Model's Weekly Risk List</div>
+      <div class="rec-body">The AI model generates a ranked list of at-risk customers. The retention team should work this list top-down every week. 76% precision means 3 of 4 calls reach real churners, far more efficient than random outreach.</div>
       <div class="rec-impact" style="background:#F5F3FF;color:#7C3AED">76% call success rate</div>
     </div>
   </div>
@@ -622,10 +625,11 @@ new Chart(document.getElementById('cROI'),{type:'bar',
       borderColor:['#10B981','#EF4444','#EF4444','#3B82F6'],
       borderWidth:2,borderRadius:8}]},
   options:{responsive:true,maintainAspectRatio:false,
-    plugins:{legend:noL,tooltip:{callbacks:{label:c=>' $'+c.raw.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.')}}},
+    plugins:{legend:noL,tooltip:{callbacks:{label:c=>' '+(v=>(v<0?'−$':'$')+Math.abs(v).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ','))(c.raw)}}},
     scales:{x:{grid:{display:false},ticks:{color:'#8A97A8'}},
-      y:{grid:gridC,ticks:{color:'#8A97A8',callback:v=>v===0?'$0':'$'+v.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.')}}}}
+      y:{grid:gridC,ticks:{color:'#8A97A8',callback:v=>(v=>(v<0?'−$':'$')+Math.abs(v).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ','))(v)}}}}
 });
 </script>
+<a class="wa-float" href="https://wa.me/573115728569?text=Hi%20Maria%20Camila%2C%20I%20saw%20your%20portfolio" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></a>
 </body>
 </html>

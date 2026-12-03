@@ -562,6 +562,8 @@ section {
   .main { padding: 20px; }
 }
 </style>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='8' fill='%230D0D0D'/%3E%3Ctext x='32' y='46' font-family='Georgia,serif' font-size='40' fill='%23E8C87A' text-anchor='middle'%3EM%3C/text%3E%3C/svg%3E"/>
+<style>.wa-float{position:fixed;right:20px;bottom:calc(20px + env(safe-area-inset-bottom));z-index:150;width:56px;height:56px;border-radius:50%;background:#25D366;color:#FFFFFF;display:flex;align-items:center;justify-content:center;text-decoration:none;box-shadow:0 6px 20px rgba(13,13,13,.22),0 2px 6px rgba(13,13,13,.12);transition:transform .25s,box-shadow .25s,opacity .3s}.wa-float:hover,.wa-float:focus-visible{transform:scale(1.06);box-shadow:0 10px 26px rgba(13,13,13,.28),0 3px 8px rgba(13,13,13,.14)}.wa-float svg{width:28px;height:28px}.wa-float::before{content:"Chat on WhatsApp";position:absolute;right:calc(100% + 12px);top:50%;transform:translate(6px,-50%);background:#0D0D0D;color:#F7F4EE;font-family:"DM Mono",monospace;font-size:11px;letter-spacing:.04em;white-space:nowrap;padding:6px 10px;border-radius:3px;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}.wa-float:hover::before,.wa-float:focus-visible::before{opacity:1;transform:translate(0,-50%)}@media (max-width:639px){.wa-float{width:52px;height:52px;right:14px;bottom:calc(14px + env(safe-area-inset-bottom))}.wa-float svg{width:26px;height:26px}.wa-float::before{display:none}body{padding-bottom:84px}}@media(max-width:700px){.model-table{display:block;overflow-x:auto;max-width:100%}.nav{padding:0 12px}}</style>
 </head>
 <body>
 
@@ -570,9 +572,8 @@ section {
   <div class="hero-content">
     <div class="hero-label">Executive Technical Report</div>
     <h1>NLP Sentiment Intelligence System</h1>
-    <p class="hero-subtitle">End-to-end ML pipeline for automated text sentiment analysis with confidence-based routing, SHAP explainability, and production monitoring with confidence-based routing, SHAP explainability, and production monitoring.</p>
+    <p class="hero-subtitle">End-to-end ML pipeline for automated sentiment analysis with confidence-based routing, SHAP explainability and drift monitoring.</p>
     <div class="hero-meta">
-      <span><span class="dot" style="background:var(--accent-green)"></span> System Active</span>
       <span><span class="dot" style="background:var(--accent-blue)"></span> 47,240 Reviews Analyzed</span>
       <span><span class="dot" style="background:var(--accent-purple)"></span> 24 Experiments Tracked</span>
       <span>April 2026</span>
@@ -589,7 +590,7 @@ section {
     <a href="#routing">Confidence Routing</a>
     <a href="#cost">Cost Analysis</a>
     <a href="#data">Data Quality</a>
-    <a href="#monitoring">Production Monitoring</a>
+    <a href="#monitoring">Drift Monitoring</a>
   </div>
 </div>
 
@@ -599,7 +600,7 @@ section {
 <section id="overview">
   <div class="section-label">Executive Summary</div>
   <div class="section-title">Key Performance Indicators</div>
-  <div class="section-desc">Champion model selected on calibrated probability quality for production routing system.</div>
+  <div class="section-desc">Champion model selected on calibrated probability quality for the confidence routing system.</div>
 
   <div class="kpi-row">
     <div class="kpi-card blue">
@@ -750,8 +751,8 @@ section {
 
   <div class="insight-row">
     <div class="insight-card success">
-      <h4>Linear Separability Confirmed</h4>
-      <p>LR with TF-IDF bigrams (F1=0.8948) outperforms DistilBERT (F1=0.8796), confirming sentiment is linearly separable in this dataset.</p>
+      <h4>Largely Linearly Separable</h4>
+      <p>LR with TF-IDF bigrams (F1=0.8948) outperforms DistilBERT (F1=0.8796), evidence that sentiment in this dataset is largely linearly separable in bigram space.</p>
     </div>
     <div class="insight-card warning">
       <h4>Tuning Diminishing Returns</h4>
@@ -759,7 +760,7 @@ section {
     </div>
     <div class="insight-card info">
       <h4>McNemar Significance</h4>
-      <p>Champion vs LR Default: p=0.54 (not significant, identical predictions). Champion vs BERT: p&lt;0.001 (significant difference).</p>
+      <p>Champion vs LR Default: p=0.54 (statistically indistinguishable). Champion vs BERT: p&lt;0.001 (significant difference).</p>
     </div>
   </div>
 </section>
@@ -803,7 +804,7 @@ section {
 
 <!-- SECTION: ROUTING -->
 <section id="routing">
-  <div class="section-label">Production System</div>
+  <div class="section-label">Routing System</div>
   <div class="section-title">Confidence-Based Routing</div>
   <div class="section-desc">Calibrated probabilities enable intelligent triage: auto-classify easy cases, escalate ambiguous ones to human reviewers.</div>
 
@@ -823,12 +824,6 @@ section {
       <div class="route-action">ESCALATE</div>
       <div class="route-desc">Model genuinely uncertain. Escalated to senior analyst for decision.</div>
     </div>
-  </div>
-
-  <div class="chart-card">
-    <h3>Prediction Confidence Distribution</h3>
-    <div class="chart-subtitle">How the champion model distributes confidence across the test set</div>
-    <div id="chart-routing"></div>
   </div>
 </section>
 
@@ -896,7 +891,7 @@ section {
   <div class="grid-2">
     <div class="chart-card">
       <h3>Review Length Distribution</h3>
-      <div class="chart-subtitle">Character count distribution by sentiment class</div>
+      <div class="chart-subtitle">Character count by sentiment class, all 47,240 reviews (median 959 negative, 956 positive; 542 reviews above 5,000 characters not shown)</div>
       <div id="chart-length"></div>
     </div>
     <div class="chart-card">
@@ -909,7 +904,7 @@ section {
 
 <!-- SECTION: MONITORING -->
 <section id="monitoring">
-  <div class="section-label">Production Monitoring</div>
+  <div class="section-label">Drift Monitoring</div>
   <div class="section-title">Is the model still reliable?</div>
   <div class="section-desc">Evidently AI drift detection comparing reference and current prediction distributions.</div>
 
@@ -1028,65 +1023,26 @@ Plotly.newPlot('chart-shap', [{
   textposition: 'outside', textfont: { size: 10, color: '#94a3b8', family: 'Space Mono' }
 }], {...plotLayout, margin: {...plotLayout.margin, l: 80}, xaxis: {...plotLayout.xaxis, title: {text: 'Mean |SHAP value|', font: {size: 11}}}, height: 460}, plotConfig);
 
-// Routing Distribution
-const routingX = [];
-for (let i = 0; i <= 50; i++) routingX.push(i/50);
-const routingY = routingX.map(x => {
-  if (x < 0.15) return Math.round(350 + Math.random()*150);
-  if (x < 0.40) return Math.round(100 + Math.random()*80);
-  if (x < 0.60) return Math.round(40 + Math.random()*50);
-  if (x < 0.85) return Math.round(100 + Math.random()*80);
-  return Math.round(350 + Math.random()*150);
-});
-const routingColors = routingX.map(x => {
-  if (x > 0.85 || x < 0.15) return '#10b981';
-  if (x > 0.60 || x < 0.40) return '#f59e0b';
-  return '#ef4444';
-});
 
-Plotly.newPlot('chart-routing', [{
-  type: 'bar',
-  x: routingX, y: routingY,
-  marker: { color: routingColors },
-}], {
-  paper_bgcolor: 'rgba(0,0,0,0)',
-  plot_bgcolor: 'rgba(0,0,0,0)',
-  font: { family: 'DM Sans', color: '#94a3b8', size: 11 },
-  margin: { l: 60, r: 20, t: 20, b: 50 },
-  xaxis: { gridcolor: '#1e293b', zerolinecolor: '#1e293b', title: { text: 'Predicted Probability', font: { size: 11 } }, range: [0, 1] },
-  yaxis: { gridcolor: '#1e293b', title: { text: 'Count', font: { size: 11 } }, tickvals: [0, 100, 200, 300, 400, 500], ticktext: ['0', '100', '200', '300', '400', '500'], range: [0, 550] },
-  height: 320,
-  shapes: [
-    { type: 'line', x0: 0.15, x1: 0.15, y0: 0, y1: 1, yref: 'paper', line: { color: '#64748b', width: 1, dash: 'dash' } },
-    { type: 'line', x0: 0.40, x1: 0.40, y0: 0, y1: 1, yref: 'paper', line: { color: '#64748b', width: 1, dash: 'dash' } },
-    { type: 'line', x0: 0.60, x1: 0.60, y0: 0, y1: 1, yref: 'paper', line: { color: '#64748b', width: 1, dash: 'dash' } },
-    { type: 'line', x0: 0.85, x1: 0.85, y0: 0, y1: 1, yref: 'paper', line: { color: '#64748b', width: 1, dash: 'dash' } },
-  ],
-  annotations: [
-    { x: 0.075, y: 1.05, yref: 'paper', text: 'Auto', showarrow: false, font: { size: 10, color: '#10b981' } },
-    { x: 0.275, y: 1.05, yref: 'paper', text: 'Review', showarrow: false, font: { size: 10, color: '#f59e0b' } },
-    { x: 0.50, y: 1.05, yref: 'paper', text: 'Escalate', showarrow: false, font: { size: 10, color: '#ef4444' } },
-    { x: 0.725, y: 1.05, yref: 'paper', text: 'Review', showarrow: false, font: { size: 10, color: '#f59e0b' } },
-    { x: 0.925, y: 1.05, yref: 'paper', text: 'Auto', showarrow: false, font: { size: 10, color: '#10b981' } },
-  ]
-}, plotConfig);
-
-// Review Length
+// Review Length (real data: 47,240 reviews, 100-char bins; source reports/figures/eda_review_length_distribution.html)
+const lenX = [50, 150, 250, 350, 450, 550, 650, 750, 850, 950, 1050, 1150, 1250, 1350, 1450, 1550, 1650, 1750, 1850, 1950, 2050, 2150, 2250, 2350, 2450, 2550, 2650, 2750, 2850, 2950, 3050, 3150, 3250, 3350, 3450, 3550, 3650, 3750, 3850, 3950, 4050, 4150, 4250, 4350, 4450, 4550, 4650, 4750, 4850, 4950];
+const lenNeg = [11, 101, 603, 711, 776, 1005, 2788, 2739, 2042, 1693, 1395, 1142, 964, 810, 680, 637, 586, 464, 436, 407, 351, 321, 286, 272, 200, 217, 174, 147, 147, 153, 133, 92, 96, 98, 87, 68, 60, 65, 54, 59, 41, 67, 39, 42, 26, 32, 45, 29, 25, 26];
+const lenPos = [8, 115, 741, 902, 825, 1063, 2678, 2643, 1888, 1572, 1300, 1092, 867, 759, 652, 606, 521, 474, 442, 398, 325, 295, 274, 259, 229, 205, 171, 178, 171, 157, 134, 137, 123, 123, 95, 89, 75, 81, 72, 74, 57, 62, 48, 52, 42, 43, 39, 46, 31, 23];
 Plotly.newPlot('chart-length', [
-  { type: 'histogram', x: Array.from({length:500}, () => Math.floor(Math.random()*3000 + 200)), name: 'Negative', marker: { color: 'rgba(239,68,68,0.4)' }, nbinsx: 50 },
-  { type: 'histogram', x: Array.from({length:500}, () => Math.floor(Math.random()*3200 + 250)), name: 'Positive', marker: { color: 'rgba(16,185,129,0.4)' }, nbinsx: 50 },
+  { type: 'bar', x: lenX, y: lenNeg, width: 100, name: 'Negative', marker: { color: 'rgba(239,68,68,0.45)' } },
+  { type: 'bar', x: lenX, y: lenPos, width: 100, name: 'Positive', marker: { color: 'rgba(16,185,129,0.45)' } },
 ], {
   ...plotLayout, barmode: 'overlay',
   margin: { l: 50, r: 20, t: 10, b: 50 },
-  xaxis: { ...plotLayout.xaxis, title: { text: 'Review Length (chars)', font: { size: 11 } } },
-  yaxis: { ...plotLayout.yaxis, title: { text: 'Count', font: { size: 11 } } },
+  xaxis: { ...plotLayout.xaxis, title: { text: 'Review Length (chars)', font: { size: 11 } }, range: [0, 5000] },
+  yaxis: { ...plotLayout.yaxis, type: 'linear', title: { text: 'Count', font: { size: 11 } } },
   height: 250,
   legend: { font: { size: 11 }, x: 0.7, y: 0.95 }
 }, plotConfig);
 
 // Temporal
 const decades = ['1910s','1920s','1930s','1940s','1950s','1960s','1970s','1980s','1990s','2000s'];
-const posRatio = [0.77,0.80,0.72,0.70,0.68,0.63,0.57,0.53,0.48,0.42];
+const posRatio = [0.7128,0.7862,0.7005,0.6779,0.6611,0.6276,0.5777,0.5489,0.502,0.4122];
 const counts = [94,318,1252,1515,2045,1093,4068,6222,10100,20464];
 
 Plotly.newPlot('chart-temporal', [{
@@ -1095,12 +1051,13 @@ Plotly.newPlot('chart-temporal', [{
   marker: { color: '#3b82f6' },
   text: counts.map(c => c.toLocaleString()),
   textposition: 'outside',
-  textfont: { size: 9, color: '#64748b', family: 'Space Mono' }
+  textfont: { size: 9, color: '#64748b', family: 'Space Mono' },
+  cliponaxis: false
 }], {
   ...plotLayout,
-  margin: { l: 50, r: 20, t: 20, b: 50 },
+  margin: { l: 50, r: 20, t: 28, b: 50 },
   xaxis: { ...plotLayout.xaxis, title: { text: 'Decade', font: { size: 11 } } },
-  yaxis: { ...plotLayout.yaxis, title: { text: 'Positive Ratio', font: { size: 11 } }, range: [0, 1] },
+  yaxis: { ...plotLayout.yaxis, type: 'linear', title: { text: 'Positive Ratio', font: { size: 11 } }, range: [0, 1], tickformat: '.0%' },
   height: 250,
   shapes: [{ type: 'line', x0: -0.5, x1: 9.5, y0: 0.5, y1: 0.5, line: { color: '#64748b', width: 1, dash: 'dash' } }],
   annotations: [{ x: 9, y: 0.52, text: '50% baseline', showarrow: false, font: { size: 10, color: '#64748b' } }]
@@ -1116,5 +1073,6 @@ document.querySelectorAll('.nav a').forEach(a => {
   });
 });
 </script>
+<a class="wa-float" href="https://wa.me/573115728569?text=Hi%20Maria%20Camila%2C%20I%20saw%20your%20portfolio" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></a>
 </body>
 </html>

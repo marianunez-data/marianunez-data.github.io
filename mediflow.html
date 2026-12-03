@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>MediFlow, Clinical Document Triage Agent | Maria Camila Gonzalez Nuñez</title>
+<meta name="description" content="Autonomous LangGraph agent that classifies, extracts and routes clinical documents. 100% urgency recall (17/17) on a hand-labeled test set."/>
+<meta property="og:title" content="MediFlow, Clinical Document Triage Agent | Maria Camila Gonzalez Nuñez"/>
+<meta property="og:description" content="Autonomous LangGraph agent that classifies, extracts and routes clinical documents. 100% urgency recall (17/17) on a hand-labeled test set."/>
+<meta property="og:image" content="https://marianunez-data.github.io/assets/img/og-image.png"/>
+<meta name="theme-color" content="#0D0D0D"/>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='8' fill='%230D0D0D'/%3E%3Ctext x='32' y='46' font-family='Georgia,serif' font-size='40' fill='%23E8C87A' text-anchor='middle'%3EM%3C/text%3E%3C/svg%3E"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=DM+Mono:wght@300;400;500&family=Syne:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --cream:#F7F4EE;--ink:#0D0D0D;--warm:#C8A96E;--warm2:#E8C87A;
+  --muted:#8A8680;--border:#E2DDD5;--white:#FFFFFF;--green:#2A7A4B;--red:#C0392B;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;font-size:16px}
+body{background:var(--cream);color:var(--ink);font-family:'Syne',sans-serif;font-weight:400;-webkit-font-smoothing:antialiased;overflow-x:hidden;}
+body::after{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");pointer-events:none;z-index:9999;opacity:.35}
+
+/* ── NAV ─────────────────────────────────────── */
+nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;justify-content:space-between;align-items:center;padding:1.4rem 5rem;background:rgba(247,244,238,.95);backdrop-filter:blur(24px);border-bottom:1px solid var(--border)}
+.nav-back{display:flex;align-items:center;gap:.6rem;font-family:'DM Mono',monospace;font-size:.65rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);text-decoration:none;transition:color .2s}
+.nav-back:hover{color:var(--ink)}
+.nav-back svg{transition:transform .2s}
+.nav-back:hover svg{transform:translateX(-3px)}
+.nav-right{display:flex;align-items:center;gap:1.5rem}
+.nav-pill{font-family:'DM Mono',monospace;font-size:.62rem;letter-spacing:.1em;background:var(--ink);color:var(--cream);padding:.4rem 1rem;text-decoration:none;transition:background .2s}
+.nav-pill:hover{background:var(--warm)}
+.nav-pill.ghost{background:transparent;border:1px solid var(--border);color:var(--muted)}
+.nav-pill.ghost:hover{background:var(--ink);border-color:var(--ink);color:var(--cream)}
+.live-dot{width:6px;height:6px;background:#2A7A4B;border-radius:50%;animation:pulse 2s ease-in-out infinite;flex-shrink:0}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(.8)}}
+
+/* ── HERO ────────────────────────────────────── */
+.proj-hero{padding:9rem 5rem 0;background:var(--ink);color:var(--cream);position:relative;overflow:hidden}
+.hero-inner{position:relative;z-index:1;max-width:1200px;margin:0 auto}
+.proj-label{font-family:'DM Mono',monospace;font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;color:var(--warm);margin-bottom:1.5rem;display:flex;align-items:center;gap:.75rem}
+.proj-label::before{content:'';display:block;width:2rem;height:1px;background:var(--warm)}
+.proj-hero-title{font-family:'Cormorant Garamond',serif;font-size:clamp(3rem,6vw,6.5rem);font-weight:300;line-height:1.05;letter-spacing:-.02em;margin-bottom:1.5rem;opacity:0;animation:fadeUp .9s ease .2s both;}
+.proj-hero-sub{font-size:1rem;color:rgba(247,244,238,.6);max-width:600px;line-height:1.8;margin-bottom:3rem;font-weight:300;opacity:0;animation:fadeUp .9s ease .4s both;}
+.hero-links{display:flex;gap:.8rem;flex-wrap:wrap;opacity:0;animation:fadeUp .9s ease .55s both}
+.hero-link-btn{display:inline-flex;align-items:center;gap:.5rem;padding:.75rem 1.6rem;font-family:'DM Mono',monospace;font-size:.63rem;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;transition:all .25s}
+.hero-link-primary{background:var(--warm);color:var(--ink)}
+.hero-link-primary:hover{background:var(--warm2)}
+.hero-link-ghost{border:1px solid rgba(247,244,238,.2);color:rgba(247,244,238,.6)}
+.hero-link-ghost:hover{border-color:var(--warm);color:var(--warm)}
+
+/* KPI strip */
+.kpi-strip{display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid rgba(247,244,238,.1);margin-top:4rem;opacity:0;animation:fadeUp .9s ease .7s both}
+.kpi-strip-item{padding:2rem 1.5rem 2.6rem;border-right:1px solid rgba(247,244,238,.1)}
+.kpi-strip-item:last-child{border-right:none}
+.ksi-val{font-family:'DM Mono',monospace;font-size:1.5rem;font-weight:500;display:block;margin-bottom:.4rem;line-height:1.2}
+.ksi-val.g{color:#4ADE80}
+.ksi-val.gold{color:var(--warm2)}
+.ksi-val.blue{color:#38BDF8}
+.ksi-label{font-family:'DM Mono',monospace;font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;color:rgba(247,244,238,.55);display:block;margin-bottom:.2rem}
+.ksi-sub{font-family:'DM Mono',monospace;font-size:.6rem;color:rgba(247,244,238,.3);display:block}
+
+/* ── SHARED SECTION STYLES ───────────────────── */
+.content-wrap{max-width:1200px;margin:0 auto}
+section.case-section{padding:6rem 5rem}
+.case-label{font-family:'DM Mono',monospace;font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;color:var(--warm);margin-bottom:.75rem}
+
+/* Title with uniform character sizing - Cormorant Garamond handles this well at 300 weight */
+.case-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(2rem,3vw,2.8rem);
+  font-weight:300;
+  line-height:1.15;
+  letter-spacing:-.01em;
+  margin-bottom:2.5rem;
+  overflow-wrap:break-word;
+  word-break:break-word;
+  /* Force uniform glyph rendering so numbers don't look smaller than letters */
+  font-variant-numeric:lining-nums tabular-nums;
+}
+
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:start}
+.body-text{font-size:.93rem;line-height:1.88;color:#5A5855;margin-bottom:1.2rem;font-weight:300;overflow-wrap:break-word;font-variant-numeric:lining-nums tabular-nums}
+.mission-block{border-left:3px solid var(--warm);padding:.8rem 1.5rem;margin:1.5rem 0;background:#FAFAF8}
+.mission-block p{font-family:'Cormorant Garamond',serif;font-size:1.1rem;font-style:italic;color:var(--ink);line-height:1.6}
+.mission-block strong{font-weight:600;font-style:normal}
+
+/* Alert tiers */
+.alert-tiers{display:flex;flex-direction:column;gap:.5rem;margin-top:1.5rem}
+.alert-tier{display:flex;align-items:center;gap:.75rem;padding:.65rem .95rem;border:1px solid var(--border);font-family:'DM Mono',monospace;font-size:.62rem;letter-spacing:.04em;transition:background .2s}
+.alert-tier:hover{background:#FAFAF8}
+.tier-dot{width:9px;height:9px;border-radius:50%;flex-shrink:0}
+.tier-dot.red{background:#C0392B}
+.tier-dot.yellow{background:#C8972E}
+.tier-dot.green{background:#2A7A4B}
+
+/* ── ARCH CARD ───────────────────────────────── */
+.arch-card{background:var(--white);border:1px solid var(--border);padding:2rem}
+.arch-card-title{font-family:'DM Mono',monospace;font-size:.6rem;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);margin-bottom:1.2rem}
+.arch-row{display:flex;justify-content:space-between;align-items:flex-start;padding:.65rem 0;border-bottom:1px solid var(--border);gap:1rem}
+.arch-row:last-child{border-bottom:none}
+.arch-key{font-family:'DM Mono',monospace;font-size:.62rem;letter-spacing:.06em;color:var(--muted);flex-shrink:0}
+.arch-val{font-family:'Cormorant Garamond',serif;font-size:1rem;color:var(--ink);text-align:right;overflow-wrap:break-word}
+
+/* ── QA DARK PANEL ───────────────────────────── */
+.qa-card{display:flex;gap:1.6rem;align-items:flex-start;padding:1.6rem 1.4rem;border:1px solid rgba(255,255,255,.08);margin-bottom:.8rem;background:rgba(255,255,255,.025);transition:background .25s;border-radius:1px}
+.qa-card:hover{background:rgba(255,255,255,.05)}
+.qa-card:last-of-type{margin-bottom:0}
+.qa-big-num{font-family:'DM Mono',monospace;font-weight:500;line-height:1;flex-shrink:0;font-size:2.6rem;letter-spacing:-.03em}
+.qa-text-col{}
+.qa-text-title{font-family:'DM Mono',monospace;font-size:.72rem;letter-spacing:.04em;color:rgba(247,244,238,.88);margin-bottom:.35rem;line-height:1.3}
+.qa-text-sub{font-family:'DM Mono',monospace;font-size:.6rem;color:rgba(247,244,238,.4);line-height:1.75}
+
+/* ── BUSINESS IMPACT ─────────────────────────── */
+.roi-section{background:#F2EFE8}
+.impact-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:2.5rem}
+.impact-cell{background:var(--white);border:1px solid var(--border);padding:2.2rem 2rem;position:relative;overflow:hidden}
+.impact-cell::after{content:'';position:absolute;top:0;left:0;right:0;height:3px}
+.impact-cell.c-green::after{background:var(--green)}
+.impact-cell.c-gold::after{background:var(--warm)}
+.impact-cell.c-blue::after{background:#2563EB}
+.impact-num{font-family:'DM Mono',monospace;font-size:2.6rem;font-weight:500;line-height:1;letter-spacing:-.03em;display:block;margin-bottom:.55rem}
+.impact-num.g{color:var(--green)}
+.impact-num.gold{color:var(--warm)}
+.impact-num.blue{color:#2563EB}
+.impact-lbl{font-family:'DM Mono',monospace;font-size:.58rem;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);margin-bottom:.6rem;display:block}
+.impact-desc{font-size:.82rem;line-height:1.7;color:#6A6865}
+
+.impact-quote{background:var(--ink);padding:1.6rem 2rem;margin-top:1.8rem;border-left:3px solid var(--warm)}
+.impact-quote p{font-family:'Cormorant Garamond',serif;font-size:1.08rem;font-style:italic;color:rgba(247,244,238,.72);line-height:1.65}
+.impact-quote strong{font-style:normal;color:var(--warm2)}
+
+/* How it works - clean pipeline */
+.pipeline-label{font-family:'DM Mono',monospace;font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;color:var(--warm);margin-bottom:1.6rem;margin-top:3rem}
+.pipeline{display:grid;grid-template-columns:repeat(4,1fr) ;position:relative}
+/* connecting line behind steps */
+.pipeline::before{content:'';position:absolute;top:2.75rem;left:calc(12.5% + 1px);right:calc(12.5% + 1px);height:1px;background:var(--border);z-index:0}
+.pipeline-step{position:relative;z-index:1;padding:0 1rem 0 0;display:flex;flex-direction:column;align-items:flex-start}
+.pipeline-step:last-child{padding-right:0}
+.ps-circle{width:1.9rem;height:1.9rem;border-radius:50%;border:1.5px solid var(--border);background:var(--white);display:flex;align-items:center;justify-content:center;font-family:'DM Mono',monospace;font-size:.58rem;font-weight:500;color:var(--warm);margin-bottom:1rem;flex-shrink:0;transition:background .2s,border-color .2s}
+.pipeline-step:hover .ps-circle{background:var(--warm);border-color:var(--warm);color:var(--ink)}
+.ps-title{font-family:'Cormorant Garamond',serif;font-size:1.1rem;font-weight:400;color:var(--ink);margin-bottom:.45rem;line-height:1.2}
+.ps-desc{font-family:'DM Mono',monospace;font-size:.6rem;color:var(--muted);line-height:1.65}
+
+/* ── TECH STACK ──────────────────────────────── */
+.stack-detail{background:var(--cream)}
+.stack-cats{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+.stack-cat{background:var(--white);border:1px solid var(--border);padding:2rem}
+.sc-title{font-family:'DM Mono',monospace;font-size:.62rem;letter-spacing:.15em;text-transform:uppercase;color:var(--warm);margin-bottom:1.2rem;padding-bottom:.6rem;border-bottom:1px solid var(--border)}
+.sc-tags{display:flex;flex-wrap:wrap;gap:.4rem}
+.sc-tag{font-family:'DM Mono',monospace;font-size:.62rem;letter-spacing:.04em;padding:.3rem .7rem;background:#F7F4EE;border:1px solid var(--border);color:var(--muted)}
+
+/* ── NEXT ────────────────────────────────────── */
+.next-section{background:var(--ink);padding:5rem;text-align:center;border-top:1px solid rgba(247,244,238,.06)}
+.next-label{font-family:'DM Mono',monospace;font-size:.6rem;letter-spacing:.18em;text-transform:uppercase;color:rgba(247,244,238,.3);margin-bottom:1rem}
+.next-title{font-family:'Cormorant Garamond',serif;font-size:2.5rem;font-weight:300;color:var(--cream);margin-bottom:2rem;line-height:1.1}
+.next-btn{display:inline-flex;align-items:center;gap:.6rem;padding:1rem 2.5rem;background:var(--warm);color:var(--ink);font-family:'DM Mono',monospace;font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;transition:all .25s}
+.next-btn:hover{background:var(--warm2);transform:translateY(-2px)}
+
+/* ── ANIMATIONS ──────────────────────────────── */
+@keyframes fadeUp{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}
+.reveal{opacity:0;transform:translateY(20px);transition:opacity .75s ease,transform .75s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+
+/* ── RESPONSIVE ──────────────────────────────── */
+@media(max-width:1100px){
+  nav,.proj-hero,section.case-section,.roi-section,.stack-detail,.next-section{padding-left:2rem;padding-right:2rem}
+  .kpi-strip{grid-template-columns:repeat(3,1fr)}
+  .two-col{grid-template-columns:1fr;gap:3rem}
+  .impact-grid{grid-template-columns:1fr}
+  .pipeline{grid-template-columns:repeat(2,1fr);gap:2rem}
+  .pipeline::before{display:none}
+  .stack-cats{grid-template-columns:1fr 1fr}
+  .model-qa-grid{grid-template-columns:1fr!important}
+  .model-qa-right{margin-right:0!important;padding:2.5rem!important}
+  .model-qa-left{padding-right:0!important}
+}
+@media(max-width:700px){
+  .kpi-strip{grid-template-columns:repeat(2,1fr)}
+  .stack-cats,.pipeline{grid-template-columns:1fr}
+}
+@media(max-width:480px){
+  .proj-hero{padding:7rem 1.2rem 0}
+  .proj-hero-title{font-size:2.2rem}
+  .kpi-strip{grid-template-columns:1fr 1fr}
+  .hero-links{flex-direction:column}
+  section.case-section{padding:4rem 1.2rem}
+  nav{padding-left:1rem;padding-right:1rem}
+}
+
+.nav-pill{display:inline-flex;align-items:center;min-height:36px}
+.kpi-strip .ksi-val{font-variant-numeric:lining-nums tabular-nums}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--border);border:1px solid var(--border);margin-top:2.5rem}
+.step{background:var(--white);padding:1.8rem 1.5rem}
+.step-n{font-family:'DM Mono',monospace;font-size:1.6rem;font-weight:500;color:var(--warm);line-height:1;display:block;margin-bottom:1rem}
+.step-t{font-family:'Cormorant Garamond',serif;font-size:1.3rem;font-weight:500;line-height:1.2;margin-bottom:.5rem}
+.step-d{font-size:.84rem;line-height:1.7;color:#5A5855}
+.rules{list-style:none;margin-top:2rem;display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.rules li{background:var(--ink);color:rgba(247,244,238,.78);padding:1.4rem 1.5rem 1.4rem 1.5rem;border-left:3px solid var(--warm);font-size:.9rem;line-height:1.7}
+.rules li strong{color:var(--warm2);font-weight:600}
+.role{border-left:3px solid var(--warm);background:#FAFAF8;padding:1.8rem 2rem;margin-top:1rem}
+.role p{font-size:.93rem;line-height:1.85;color:#4A4743;margin-bottom:.9rem}
+.role ul{margin:.4rem 0 0 1.1rem}
+.role li{font-size:.9rem;line-height:1.75;color:#4A4743;margin-bottom:.35rem}
+.role strong{color:var(--ink)}
+.gallery{display:grid;grid-template-columns:repeat(2,1fr);gap:1.5rem;margin-top:2.5rem}
+.gallery.three{grid-template-columns:repeat(3,1fr);align-items:start}
+.gallery figure{background:var(--white);border:1px solid var(--border)}
+.gallery a{display:block}
+.gallery img{width:100%;height:auto;display:block;border-bottom:1px solid var(--border)}
+.gallery figcaption{font-family:'DM Mono',monospace;font-size:.64rem;letter-spacing:.1em;text-transform:uppercase;color:#4A4743;padding:.9rem 1rem}
+.gallery figcaption span{color:var(--warm);margin-right:.5rem}
+.find-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-top:2.5rem}
+.find{background:var(--white);border:1px solid var(--border);padding:2rem 1.9rem;position:relative}
+.find::after{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--warm)}
+.find-n{font-family:'DM Mono',monospace;font-size:.62rem;letter-spacing:.16em;text-transform:uppercase;color:var(--warm);display:block;margin-bottom:.9rem}
+.find h3{font-family:'Cormorant Garamond',serif;font-size:1.55rem;font-weight:500;line-height:1.15;margin-bottom:.8rem}
+.find p{font-size:.88rem;line-height:1.75;color:#5A5855}
+.find .big{font-family:'DM Mono',monospace;font-size:1.9rem;font-weight:500;color:var(--ink);display:block;margin-bottom:.6rem;letter-spacing:-.02em}
+.views{list-style:none;margin-top:1.5rem;border-top:1px solid var(--border)}
+.views li{display:grid;grid-template-columns:11rem 1fr;gap:1rem;padding:1rem 0;border-bottom:1px solid var(--border);font-size:.88rem;line-height:1.65;color:#5A5855}
+.views li b{font-family:'DM Mono',monospace;font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ink);font-weight:500;padding-top:.15rem}
+.note{font-family:'DM Mono',monospace;font-size:.66rem;letter-spacing:.04em;color:#6A6865;margin-top:2rem;line-height:1.7}
+.ai-list{list-style:none;margin-top:1.5rem;display:grid;gap:.8rem}
+.ai-list li{display:flex;gap:1rem;padding:1.3rem 1.4rem;border:1px solid rgba(255,255,255,.09);background:rgba(255,255,255,.03);color:rgba(247,244,238,.72);font-size:.88rem;line-height:1.7}
+.ai-list li b{font-family:'DM Mono',monospace;font-size:.64rem;letter-spacing:.12em;text-transform:uppercase;color:var(--warm2);flex:0 0 9.5rem;padding-top:.2rem;font-weight:500}
+
+.video-wrap{max-width:1000px;margin:2.5rem auto 0;background:#0A0A0A;border:1px solid var(--border);box-shadow:0 24px 60px rgba(13,13,13,.18)}
+.video-wrap video{width:100%;aspect-ratio:16/9;object-fit:contain;background:#0A0A0A;display:block}
+.video-cap{max-width:1000px;margin:1rem auto 0;font-family:'DM Mono',monospace;font-size:.68rem;letter-spacing:.04em;color:#5A5855;text-align:center}
+.stepper{display:grid;grid-template-columns:repeat(8,1fr);gap:0;margin-top:2.5rem;border:1px solid var(--border);background:var(--white)}
+.stepper button{background:none;border:0;border-right:1px solid var(--border);padding:1.1rem .6rem 1rem;cursor:pointer;font:inherit;color:inherit;text-align:left;position:relative;transition:background .2s}
+.stepper button:last-child{border-right:0}
+.stepper button::after{content:'';position:absolute;left:0;right:0;bottom:-1px;height:3px;background:var(--warm);transform:scaleX(0);transform-origin:left;transition:transform .3s}
+.stepper button:hover{background:#FAF8F3}
+.stepper button[aria-selected="true"]{background:#FBF7EE}
+.stepper button[aria-selected="true"]::after{transform:scaleX(1)}
+.stepper .sn{display:block;font-family:'DM Mono',monospace;font-size:1.05rem;font-weight:500;color:var(--muted);transition:color .2s}
+.stepper button[aria-selected="true"] .sn{color:var(--warm)}
+.stepper .st{display:block;font-family:'Cormorant Garamond',serif;font-size:1.05rem;line-height:1.15;margin-top:.35rem}
+.step-panel{background:var(--ink);color:var(--cream);padding:2rem 2.2rem;display:grid;grid-template-columns:5rem 1fr;gap:1.5rem;align-items:start;min-height:9rem}
+.step-panel .big{font-family:'DM Mono',monospace;font-size:2.6rem;font-weight:500;color:var(--warm2);line-height:1}
+.step-panel h3{font-family:'Cormorant Garamond',serif;font-size:1.7rem;font-weight:400;margin-bottom:.5rem}
+.step-panel p{font-size:.95rem;line-height:1.75;color:rgba(247,244,238,.75);max-width:70ch}
+.step-nav{display:flex;gap:.5rem;margin-top:1rem}
+.step-nav button{font-family:'DM Mono',monospace;font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;background:transparent;border:1px solid rgba(247,244,238,.25);color:rgba(247,244,238,.75);padding:.45rem .8rem;cursor:pointer}
+.step-nav button:hover{border-color:var(--warm2);color:var(--warm2)}
+.gallery.six{grid-template-columns:repeat(3,1fr)}
+.gallery button.gl{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in;position:relative;overflow:hidden}
+.gallery button.gl img{transition:transform .5s}
+.gallery button.gl:hover img{transform:scale(1.03)}
+.gallery figure{transition:box-shadow .3s,transform .3s}
+.gallery figure:hover{box-shadow:0 14px 34px rgba(13,13,13,.12);transform:translateY(-3px)}
+.lb{position:fixed;inset:0;z-index:500;background:rgba(8,8,8,.92);display:none;align-items:center;justify-content:center;padding:4rem 1.2rem 3rem}
+.lb.open{display:flex}
+.lb-inner{max-width:min(1400px,96vw);max-height:100%;display:flex;flex-direction:column;align-items:center}
+.lb-img-wrap{max-height:calc(100vh - 9rem);overflow:auto;border:1px solid rgba(255,255,255,.1)}
+.lb img{max-width:100%;height:auto;display:block}
+.lb-cap{font-family:'DM Mono',monospace;font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:rgba(247,244,238,.75);margin-top:1rem;text-align:center}
+.lb-btn{position:absolute;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);color:#fff;width:46px;height:46px;border-radius:50%;cursor:pointer;font-size:1.2rem;display:flex;align-items:center;justify-content:center}
+.lb-btn:hover{background:rgba(232,200,122,.25)}
+.lb-close{top:1rem;right:1rem}.lb-prev{left:1rem;top:50%;transform:translateY(-50%)}.lb-next{right:1rem;top:50%;transform:translateY(-50%)}
+.tabs{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:2.5rem;border-bottom:1px solid var(--border)}
+.tabs button{font-family:'DM Mono',monospace;font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;background:none;border:0;border-bottom:2px solid transparent;margin-bottom:-1px;padding:.85rem 1.1rem;cursor:pointer;color:var(--muted);transition:color .2s,border-color .2s}
+.tabs button:hover{color:var(--ink)}
+.tabs button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--warm)}
+.tab-view{position:relative;background:var(--white);border:1px solid var(--border);border-top:0}
+.tab-frame{aspect-ratio:16/10;overflow:hidden;position:relative;background:#fff}
+.tab-frame img{width:100%;height:auto;display:block;transition:opacity .25s}
+.tab-frame::after{content:'';position:absolute;left:0;right:0;bottom:0;height:22%;background:linear-gradient(to top,rgba(255,255,255,.95),transparent);pointer-events:none}
+.tab-bar{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1rem 1.3rem;border-top:1px solid var(--border)}
+.tab-bar span{font-family:'DM Mono',monospace;font-size:.66rem;letter-spacing:.06em;color:#5A5855}
+.open-full{font-family:'DM Mono',monospace;font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;background:var(--ink);color:var(--cream);border:0;padding:.65rem 1rem;cursor:pointer;display:inline-flex;align-items:center;gap:.5rem;transition:background .2s,color .2s}
+.open-full:hover{background:var(--warm);color:var(--ink)}
+.find{transition:transform .3s,box-shadow .3s}
+.find:hover{transform:translateY(-4px);box-shadow:0 16px 36px rgba(13,13,13,.1)}
+@media(max-width:1100px){.stepper{grid-template-columns:repeat(4,1fr)}.stepper button:nth-child(4){border-right:0}.stepper button:nth-child(-n+4){border-bottom:1px solid var(--border)}.gallery.six{grid-template-columns:1fr 1fr}}
+@media(max-width:700px){.stepper{grid-template-columns:repeat(2,1fr)}.stepper button:nth-child(odd){border-right:1px solid var(--border)}.stepper button:nth-child(even){border-right:0}.stepper button:nth-child(-n+6){border-bottom:1px solid var(--border)}.step-panel{grid-template-columns:1fr;gap:.6rem;padding:1.5rem 1.3rem}.gallery.six{grid-template-columns:1fr}.tab-bar{flex-direction:column;align-items:flex-start}}
+
+@media(max-width:1100px){.steps{grid-template-columns:repeat(2,1fr)}.gallery.three{grid-template-columns:1fr 1fr}}
+@media(max-width:700px){
+  .steps,.rules,.gallery,.gallery.three,.find-grid{grid-template-columns:1fr}
+  .views li{grid-template-columns:1fr;gap:.3rem}
+  .ai-list li{flex-direction:column;gap:.4rem}.ai-list li b{flex:none}
+  .nav-right .nav-pill.ghost,.nav-right .live-wrap{display:none}
+  .kpi-strip-item{padding:1.4rem 1rem 1.8rem}
+  .ksi-val{font-size:1.25rem}
+}
+@media(max-width:480px){.next-section{padding:4rem 1.2rem}.find,.role{padding:1.5rem 1.3rem}}
+.wa-float{position:fixed;right:20px;bottom:calc(20px + env(safe-area-inset-bottom));z-index:150;width:56px;height:56px;border-radius:50%;background:#25D366;color:#FFFFFF;display:flex;align-items:center;justify-content:center;text-decoration:none;box-shadow:0 6px 20px rgba(13,13,13,.22),0 2px 6px rgba(13,13,13,.12);transition:transform .25s,box-shadow .25s,opacity .3s}.wa-float:hover,.wa-float:focus-visible{transform:scale(1.06);box-shadow:0 10px 26px rgba(13,13,13,.28),0 3px 8px rgba(13,13,13,.14)}.wa-float svg{width:28px;height:28px}.wa-float::before{content:"Chat on WhatsApp";position:absolute;right:calc(100% + 12px);top:50%;transform:translate(6px,-50%);background:#0D0D0D;color:#F7F4EE;font-family:"DM Mono",monospace;font-size:11px;letter-spacing:.04em;white-space:nowrap;padding:6px 10px;border-radius:3px;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}.wa-float:hover::before,.wa-float:focus-visible::before{opacity:1;transform:translate(0,-50%)}@media (max-width:639px){.wa-float{width:52px;height:52px;right:14px;bottom:calc(14px + env(safe-area-inset-bottom))}.wa-float svg{width:26px;height:26px}.wa-float::before{display:none}body{padding-bottom:84px}}</style>
+</head>
+<body>
+<!-- NAV -->
+<nav>
+  <a href="index.html" class="nav-back">
+    <svg width="14" height="10" viewBox="0 0 14 10" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M13 5H1M6 1L1 5l5 4"/></svg>
+    Back to Portfolio
+  </a>
+  <div class="nav-right">
+    <div class="live-wrap" style="display:flex;align-items:center;gap:.5rem;font-family:'DM Mono',monospace;font-size:.6rem;letter-spacing:.1em;color:#2A7A4B">
+      <div class="live-dot"></div>
+      Live
+    </div>
+    <a href="https://github.com/marianunez-data/mediflow-clinical-triage-agent" target="_blank" rel="noopener" class="nav-pill ghost">GitHub ↗</a><a href="https://mediflow-clinical-triage-agent.streamlit.app" target="_blank" rel="noopener" class="nav-pill">Live demo ↗</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="proj-hero">
+  <div class="hero-inner">
+    <div class="proj-label">06 · AI Engineering · Healthcare</div>
+    <h1 class="proj-hero-title">MediFlow</h1>
+    <p class="proj-hero-sub">Autonomous agent that classifies, extracts and routes clinical documents, so urgent cases reach the right hospital queue in seconds. Built by an 8-person team in the ONE AI for Tech hackathon (Oracle Next Education &amp; Alura), which I led.</p>
+    <div class="hero-links"><a href="https://mediflow-clinical-triage-agent.streamlit.app" target="_blank" rel="noopener" class="hero-link-btn hero-link-primary">Live demo ↗</a><a href="https://github.com/marianunez-data/mediflow-clinical-triage-agent" target="_blank" rel="noopener" class="hero-link-btn hero-link-ghost">GitHub ↗</a></div>
+    <div class="kpi-strip">
+      <div class="kpi-strip-item">
+        <span class="ksi-val g">100%</span>
+        <span class="ksi-label">Urgency recall</span>
+        <span class="ksi-sub">17/17 urgencies caught</span>
+      </div>
+      <div class="kpi-strip-item">
+        <span class="ksi-val gold">92%</span>
+        <span class="ksi-label">Classification accuracy</span>
+        <span class="ksi-sub">58/63 documents</span>
+      </div>
+      <div class="kpi-strip-item">
+        <span class="ksi-val blue">45</span>
+        <span class="ksi-label">Labeled items</span>
+        <span class="ksi-sub">76 test variants</span>
+      </div>
+      <div class="kpi-strip-item">
+        <span class="ksi-val ">6</span>
+        <span class="ksi-label">Document types</span>
+        <span class="ksi-sub">prescription to certificate</span>
+      </div>
+      <div class="kpi-strip-item">
+        <span class="ksi-val gold">~US$0.0005</span>
+        <span class="ksi-label">Cost per document</span>
+        <span class="ksi-sub">measured with a paid model</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- DEMO VIDEO -->
+<section class="case-section" style="background:var(--cream)" id="demo">
+  <div class="content-wrap">
+    <div class="reveal" style="text-align:center">
+      <div class="case-label">Watch the demo</div>
+      <h2 class="case-title" style="margin-bottom:0">A scanned CT report, <em style="font-style:italic;color:var(--warm)">routed to Emergency</em></h2>
+    </div>
+    <div class="video-wrap reveal">
+      <video controls preload="none" playsinline poster="assets/img/mediflow/demo-inicio.png" aria-label="MediFlow narrated demo">
+        <source src="assets/video/mediflow-demo.mp4" type="video/mp4"/>
+        Your browser does not support embedded video: <a href="assets/video/mediflow-demo.mp4">download the demo</a>.
+      </video>
+    </div>
+    <p class="video-cap">2-minute narrated demo with English captions: a scanned CT report goes to Emergency.</p>
+  </div>
+</section>
+
+<!-- PROBLEM / SOLUTION -->
+<section class="case-section" style="background:var(--white)">
+  <div class="content-wrap">
+    <div class="two-col">
+      <div class="reveal">
+        <div class="case-label">The problem</div>
+        <h2 class="case-title">Documents waiting <em style="font-style:italic;color:var(--warm)">in an inbox</em></h2><div style="width:3rem;height:2px;background:var(--ink);margin:1.5rem 0 2rem"></div>
+        <p class="body-text">Hospitals, labs and health insurers process large volumes of heterogeneous documents every day: imaging reports, prescriptions, procedure orders, discharge summaries and medical certificates. Administrative staff read them by hand and retype the data into legacy systems.</p>
+        <p class="body-text">It is slow and error-prone, and when a document describes an urgency, the delay is paid in patient care.</p>
+      </div>
+      <div class="reveal">
+        <div class="case-label">The solution</div>
+        <h2 class="case-title">Document triage, <em style="font-style:italic;color:var(--warm)">not diagnosis</em></h2><div style="width:3rem;height:2px;background:var(--ink);margin:1.5rem 0 2rem"></div>
+        <p class="body-text">MediFlow receives clinical documents as PDF, image, plain text or JSON. It classifies them, extracts the key data into validated JSON, computes a confidence score, detects urgencies and routes each document to the right hospital queue, with no manual work for standard cases.</p>
+        <div class="mission-block"><p>MediFlow does <strong>document triage, not clinical triage</strong>. It does not diagnose: it detects that a document already says something urgent and moves it fast. Ambiguous, inconsistent or unreadable documents go to a human auditor.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="case-section" style="background:var(--cream)">
+  <div class="content-wrap">
+    <div class="reveal">
+      <div class="case-label">How it works</div>
+      <h2 class="case-title">Eight steps, <em style="font-style:italic;color:var(--warm)">one decision graph</em></h2><div style="width:3rem;height:2px;background:var(--ink);margin:1.5rem 0 2rem"></div>
+      <p class="body-text" style="max-width:740px">A LangGraph agent with typed state, conditional edges and pause and resume for human review. The same graph serves the Streamlit interface, the FastAPI endpoint and a storage worker. Click a step to see what it does.</p>
+    </div>
+    <div class="reveal">
+      <div class="stepper" role="tablist" aria-label="Pipeline steps"><button type="button" role="tab" id="st1" aria-selected="true" aria-controls="stepPanel" data-i="1"><span class="sn">01</span><span class="st">Ingestion</span></button><button type="button" role="tab" id="st2" aria-selected="false" aria-controls="stepPanel" data-i="2"><span class="sn">02</span><span class="st">Classification</span></button><button type="button" role="tab" id="st3" aria-selected="false" aria-controls="stepPanel" data-i="3"><span class="sn">03</span><span class="st">Structured extraction</span></button><button type="button" role="tab" id="st4" aria-selected="false" aria-controls="stepPanel" data-i="4"><span class="sn">04</span><span class="st">Validation</span></button><button type="button" role="tab" id="st5" aria-selected="false" aria-controls="stepPanel" data-i="5"><span class="sn">05</span><span class="st">Confidence score</span></button><button type="button" role="tab" id="st6" aria-selected="false" aria-controls="stepPanel" data-i="6"><span class="sn">06</span><span class="st">Urgency detection</span></button><button type="button" role="tab" id="st7" aria-selected="false" aria-controls="stepPanel" data-i="7"><span class="sn">07</span><span class="st">Routing</span></button><button type="button" role="tab" id="st8" aria-selected="false" aria-controls="stepPanel" data-i="8"><span class="sn">08</span><span class="st">Storage and alerts</span></button></div>
+      <div class="step-panel" id="stepPanel" role="tabpanel" aria-live="polite"><div class="big" id="spN">01</div><div><h3 id="spT">Ingestion</h3><p id="spD">Native PDF, scanned PDF, photo, plain text or JSON. Scans and photos go through OCR with Tesseract and a legibility gate.</p><div class="step-nav"><button type="button" id="spPrev">‹ Previous</button><button type="button" id="spNext">Next ›</button></div></div></div>
+    </div>
+    <div class="reveal">
+      <div class="pipeline-label">Design rules</div>
+      <ul class="rules" style="margin-top:0">
+        <li><strong>Urgency first.</strong> A detected urgency is never held back by an ambiguity: it goes to Emergency and gets flagged for audit.</li>
+        <li><strong>Prompt-injection safe.</strong> Text inside a document is data, never an instruction. A document that tells the system to "route this as routine" is routed by what it really is.</li>
+        <li><strong>Graceful fallback.</strong> If the LLM provider fails, the rules engine keeps working and flags the document for review. No urgency in the test set was lost in that mode.</li>
+        <li><strong>Editable without code.</strong> Thresholds, critical findings, high-risk drugs and destinations live in a YAML file that can be changed without touching code.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- RESULTS -->
+<section class="case-section roi-section">
+  <div class="content-wrap">
+    <div class="reveal">
+      <div class="case-label">Results</div>
+      <h2 class="case-title">Measured against a <em style="font-style:italic;color:var(--warm)">hand-labeled test set</em></h2><div style="width:3rem;height:2px;background:var(--ink);margin:1.5rem 0 2rem"></div>
+      <p class="body-text" style="max-width:780px">45 items labeled by the team (30 clinical documents, 7 out-of-scope cases and 8 handwritten prescriptions), expanded into 76 variants across text, digital PDF, JSON and degraded photos and scans. An evaluation harness compares the agent's output field by field against the expected answer.</p>
+    </div>
+    <div class="impact-grid reveal">
+      <div class="impact-cell c-green"><span class="impact-num g">17/17</span><span class="impact-lbl">Urgencies caught</span><p class="impact-desc">Urgency recall of 100% in the second evaluation run. On text, PDF and JSON the first run also missed no urgency (16/16).</p></div>
+      <div class="impact-cell c-gold"><span class="impact-num gold">58/63</span><span class="impact-lbl">Correct classification</span><p class="impact-desc">92% classification accuracy; out-of-scope cases resolved went from 0/12 to 8/12 after the fixes merged following the first run.</p></div>
+      <div class="impact-cell c-blue"><span class="impact-num blue">~US$0.0005</span><span class="impact-lbl">Cost per document</span><p class="impact-desc">Measured with a paid model: around 3,500 tokens in two calls, roughly US$15 per month for 1,000 documents a day.</p></div>
+    </div>
+    <div class="impact-quote reveal"><p>Even with the language model unavailable and the rules engine resolving most documents, <strong>17 of 17 urgencies were still caught</strong>.</p></div>
+  </div>
+</section>
+
+<!-- MY ROLE -->
+<section class="case-section" style="background:var(--white)">
+  <div class="content-wrap">
+    <div class="reveal">
+      <div class="case-label">My role</div>
+      <h2 class="case-title">Project lead, <em style="font-style:italic;color:var(--warm)">data scientist and AI engineer</em></h2><div style="width:3rem;height:2px;background:var(--ink);margin:1.5rem 0 2rem"></div>
+      <div class="role">
+        <p>I led the 8-person team and planned the activities of the whole project. My work, all visible in the commit history:</p>
+        <ul>
+          <li><strong>Test set and labeling:</strong> designed the 45-item golden set and its 76 variants, and coordinated the labeling and a second review of every item.</li>
+          <li><strong>Synthetic data and reference data:</strong> the document generator with degraded photos and scans, the clinical case bank, the WHO ICD-10 catalog and the drug table with ATC codes and dose ranges used by the validator.</li>
+          <li><strong>Evaluation harness:</strong> scores classification, per-field extraction, urgency recall, routing, audit flags and latency, plus token and cost tracking per document.</li>
+          <li><strong>Human-in-the-loop audit panel and metrics dashboard</strong> in Streamlit.</li>
+          <li><strong>Rules, scope and guardrails:</strong> the urgency-by-document-type rule, the out-of-scope categories and the privacy-by-design notes.</li>
+          <li><strong>After the hackathon:</strong> deployed the public demo on Streamlit Community Cloud, redesigned the interface and added one-click example scenarios.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="case-section" style="background:var(--cream)">
+  <div class="content-wrap">
+    <div class="reveal">
+      <div class="case-label">The live demo</div>
+      <h2 class="case-title">Inside <em style="font-style:italic;color:var(--warm)">the interface</em></h2><div style="width:3rem;height:2px;background:var(--ink);margin:1.5rem 0 2rem"></div>
+      <p class="body-text" style="max-width:740px">The interface is in Spanish, the language of the documents it was designed for. Every document is synthetic: no data belongs to a real patient. Click any screen to enlarge it.</p>
+    </div>
+    <div class="gallery six reveal">
+      <figure>
+        <button type="button" class="gl" data-lb="assets/img/mediflow/demo-inicio.png" data-cap="Home" aria-label="Open Home full size"><img src="assets/img/mediflow/demo-inicio.png" alt="MediFlow home page" width="1440" height="900" loading="lazy" decoding="async"/></button>
+        <figcaption><span>01</span>Home</figcaption>
+      </figure>
+      <figure>
+        <button type="button" class="gl" data-lb="assets/img/mediflow/demo-carga.png" data-cap="Prompt-injection case routed to Emergency" aria-label="Open Prompt-injection case routed to Emergency full size"><img src="assets/img/mediflow/demo-carga.png" alt="A document with a hidden instruction routed to Emergency" width="1440" height="900" loading="lazy" decoding="async"/></button>
+        <figcaption><span>02</span>Prompt-injection case routed to Emergency</figcaption>
+      </figure>
+      <figure>
+        <button type="button" class="gl" data-lb="assets/img/mediflow/demo-auditoria.png" data-cap="Human-in-the-loop audit panel" aria-label="Open Human-in-the-loop audit panel full size"><img src="assets/img/mediflow/demo-auditoria.png" alt="Audit panel comparing the original document with the extraction" width="1440" height="900" loading="lazy" decoding="async"/></button>
+        <figcaption><span>03</span>Human-in-the-loop audit panel</figcaption>
+      </figure>
+      <figure>
+        <button type="button" class="gl" data-lb="assets/img/mediflow/demo-trazas.png" data-cap="Step-by-step agent trace" aria-label="Open Step-by-step agent trace full size"><img src="assets/img/mediflow/demo-trazas.png" alt="Step-by-step trace of the agent decisions" width="1440" height="900" loading="lazy" decoding="async"/></button>
+        <figcaption><span>04</span>Step-by-step agent trace</figcaption>
+      </figure>
+      <figure>
+        <button type="button" class="gl" data-lb="assets/img/mediflow/demo-documentos.png" data-cap="Review queue and processed documents" aria-label="Open Review queue and processed documents full size"><img src="assets/img/mediflow/demo-documentos.png" alt="Review queue and processed documents" width="1440" height="900" loading="lazy" decoding="async"/></button>
+        <figcaption><span>05</span>Review queue and processed documents</figcaption>
+      </figure>
+      <figure>
+        <button type="button" class="gl" data-lb="assets/img/mediflow/demo-metricas-calidad.png" data-cap="Agent quality dashboard" aria-label="Open Agent quality dashboard full size"><img src="assets/img/mediflow/demo-metricas-calidad.png" alt="Agent quality dashboard from the evaluation run" width="1440" height="900" loading="lazy" decoding="async"/></button>
+        <figcaption><span>06</span>Agent quality dashboard</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- TECH STACK (dark) -->
+<section class="case-section" style="background:var(--ink);padding:6rem 5rem">
+  <div class="content-wrap">
+    <div class="reveal">
+      <h2 class="case-title" style="color:var(--cream)">Tech <em style="font-style:italic;color:var(--warm)">Stack</em></h2>
+      <div style="width:3rem;height:2px;background:var(--warm);margin:1.5rem 0 2rem"></div>
+    </div>
+    <div class="stack-cats reveal">
+      <div class="stack-cat" style="background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.08)">
+        <div class="sc-title" style="color:var(--cream)">Agent &amp; LLM</div>
+        <div class="sc-tags"><span class="sc-tag" style="background:transparent;border-color:rgba(255,255,255,.12);color:rgba(247,244,238,.6)">LangGraph</span><span class="sc-tag" style="background:transparent;border-color:rgba(255,255,255,.12);color:rgba(247,244,238,.6)">LiteLLM</span><span class="sc-tag" style="background:transparent;border-color:rgba(255,255,255,.12);color:rgba(247,244,238,.6)">Pydantic</span></div>
+      </div>
+      <div class="stack-cat" style="background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.08)">
+        <div class="sc-title" style="color:var(--cream)">Application</div>
+        <div class="sc-tags"><span class="sc-tag" style="background:transparent;border-color:rgba(255,255,255,.12);color:rgba(247,244,238,.6)">FastAPI</span><span class="sc-tag" style="background:transparent;border-color:rgba(255,255,255,.12);color:rgba(247,244,238,.6)">Streamlit</span><span class="sc-tag" style="background:transparent;border-color:rgba(255,255,255,.12);color:rgba(247,244,238,.6)">Tesseract OCR</span><span class="sc-tag" style="background:transparent;border-color:rgba(255,255,255,.12);color:rgba(247,244,238,.6)">Python 3.12</span></div>
+      </div>
+      <div class="stack-cat" style="background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.08)">
+        <div class="sc-title" style="color:var(--cream)">Cloud &amp; Alerts</div>
+        <div class="sc-tags"><span class="sc-tag" style="background:transparent;border-color:rgba(255,255,255,.12);color:rgba(247,244,238,.6)">OCI Object Storage</span><span class="sc-tag" style="background:transparent;border-color:rgba(255,255,255,.12);color:rgba(247,244,238,.6)">n8n</span><span class="sc-tag" style="background:transparent;border-color:rgba(255,255,255,.12);color:rgba(247,244,238,.6)">Slack</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RETURN -->
+<div class="next-section">
+  <div style="font-family:'DM Mono',monospace;font-size:.62rem;letter-spacing:.16em;text-transform:uppercase;color:var(--warm);margin-bottom:2rem">Return</div>
+  <a href="index.html" class="next-btn">
+    <svg width="14" height="10" viewBox="0 0 14 10" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M13 5H1M6 1L1 5l5 4"/></svg>
+    Back to Portfolio
+  </a>
+</div>
+
+<a class="wa-float" href="https://wa.me/573115728569?text=Hi%20Maria%20Camila%2C%20I%20saw%20your%20portfolio" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></a>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Image viewer">
+  <button class="lb-btn lb-close" type="button" aria-label="Close">✕</button>
+  <button class="lb-btn lb-prev" type="button" aria-label="Previous image">‹</button>
+  <button class="lb-btn lb-next" type="button" aria-label="Next image">›</button>
+  <div class="lb-inner"><div class="lb-img-wrap"><img alt=""/></div><div class="lb-cap"></div></div>
+</div>
+<script>
+(function(){
+  var lb=document.getElementById('lb'); if(!lb) return;
+  var img=lb.querySelector('img'), cap=lb.querySelector('.lb-cap'), items=[], idx=0, last=null;
+  function collect(){items=[].slice.call(document.querySelectorAll('[data-lb]'))}
+  function show(i){collect(); idx=(i+items.length)%items.length; var it=items[idx]; img.src=it.dataset.lb; img.alt=it.dataset.cap||''; cap.textContent=it.dataset.cap||''; lb.querySelector('.lb-img-wrap').scrollTop=0}
+  function open(el){collect(); last=document.activeElement; show(items.indexOf(el)); lb.classList.add('open'); document.body.style.overflow='hidden'; lb.querySelector('.lb-close').focus()}
+  function close(){lb.classList.remove('open'); document.body.style.overflow=''; if(last) last.focus()}
+  document.addEventListener('click',function(e){var t=e.target.closest('[data-lb]'); if(t){e.preventDefault(); open(t)}});
+  lb.querySelector('.lb-close').addEventListener('click',close);
+  lb.querySelector('.lb-prev').addEventListener('click',function(){show(idx-1)});
+  lb.querySelector('.lb-next').addEventListener('click',function(){show(idx+1)});
+  lb.addEventListener('click',function(e){if(e.target===lb) close()});
+  document.addEventListener('keydown',function(e){if(!lb.classList.contains('open')) return; if(e.key==='Escape') close(); if(e.key==='ArrowLeft') show(idx-1); if(e.key==='ArrowRight') show(idx+1)});
+})();
+</script>
+<script>
+(function(){
+  var S=[["Ingestion", "Native PDF, scanned PDF, photo, plain text or JSON. Scans and photos go through OCR with Tesseract and a legibility gate."], ["Classification", "Six document types: prescription, imaging report, lab report, procedure order, discharge summary and medical certificate."], ["Structured extraction", "An LLM extracts the key data, validated with one Pydantic schema per document type. Every field cites the source text; missing data stays null."], ["Validation", "Required fields, ICD-10 codes, drug doses and internal consistency are checked."], ["Confidence score", "A composite score from legibility, validations passed and model confidence."], ["Urgency detection", "Independent signals: critical findings, urgency keywords, critical lab values and the model's judgment. One is enough."], ["Routing", "Emergency, Hospital Pharmacy, Authorizations, Electronic Health Record or Human Review, with a reason code when a person needs to look."], ["Storage and alerts", "Documents stored by status in OCI Object Storage, with real-time alerts to the on-call channel through n8n and Slack, without the patient's name."]], btns=document.querySelectorAll('.stepper button'), cur=1;
+  function go(i){cur=((i-1+S.length)%S.length)+1; btns.forEach(function(b){b.setAttribute('aria-selected',+b.dataset.i===cur)});
+    document.getElementById('spN').textContent=(cur<10?'0':'')+cur; document.getElementById('spT').textContent=S[cur-1][0]; document.getElementById('spD').textContent=S[cur-1][1]}
+  btns.forEach(function(b){b.addEventListener('click',function(){go(+b.dataset.i)})});
+  document.getElementById('spPrev').addEventListener('click',function(){go(cur-1)});
+  document.getElementById('spNext').addEventListener('click',function(){go(cur+1)});
+})();
+</script>
+<script>
+const revEls = document.querySelectorAll('.reveal');
+const obs = new IntersectionObserver((entries) => {
+  entries.forEach((e, i) => {
+    if (e.isIntersecting) { setTimeout(() => e.target.classList.add('visible'), i * 80); obs.unobserve(e.target); }
+  });
+}, { threshold: 0.07 });
+revEls.forEach(el => obs.observe(el));
+</script>
+</body>
+</html>

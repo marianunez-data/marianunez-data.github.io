@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
-<title>Customer Churn Intelligence System, Maria Camila Gonzalez Nuñez</title>
+<title>Customer Churn Intelligence System | Maria Camila Gonzalez Nuñez</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Mono:wght@300;400;500&family=Syne:wght@400;500;600;700&display=swap" rel="stylesheet"/>
@@ -207,7 +207,20 @@ section.case-section{padding:6rem 5rem}
   section.case-section{padding:4rem 1.2rem}
   nav{padding-left:1rem;padding-right:1rem}
 }
+
+.th-toggle{display:inline-flex;border:1px solid var(--border);background:var(--white);margin-top:2rem;border-radius:999px;padding:4px;gap:4px}
+.th-toggle button{font-family:'DM Mono',monospace;font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;border:0;background:transparent;color:var(--muted);padding:.65rem 1.1rem;border-radius:999px;cursor:pointer;transition:background .2s,color .2s}
+.th-toggle button[aria-pressed="true"]{background:var(--ink);color:var(--cream)}
+.th-toggle button:not([aria-pressed="true"]):hover{color:var(--ink)}
+.th-lift{display:inline-flex;align-items:center;gap:.6rem;margin-left:1rem;font-family:'DM Mono',monospace;font-size:.7rem;letter-spacing:.06em;color:var(--green);opacity:0;transform:translateX(-6px);transition:opacity .35s,transform .35s;vertical-align:middle}
+.th-lift.on{opacity:1;transform:none}
+.th-lift b{font-size:1rem;font-weight:500}
+[data-v50]{transition:opacity .2s}
+.th-swap{opacity:.25}
+@media(max-width:700px){.th-lift{display:flex;margin:1rem 0 0}.th-toggle{display:flex;width:100%}.th-toggle button{flex:1;padding:.65rem .5rem}}
 </style>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='8' fill='%230D0D0D'/%3E%3Ctext x='32' y='46' font-family='Georgia,serif' font-size='40' fill='%23E8C87A' text-anchor='middle'%3EM%3C/text%3E%3C/svg%3E"/>
+<style>.wa-float{position:fixed;right:20px;bottom:calc(20px + env(safe-area-inset-bottom));z-index:150;width:56px;height:56px;border-radius:50%;background:#25D366;color:#FFFFFF;display:flex;align-items:center;justify-content:center;text-decoration:none;box-shadow:0 6px 20px rgba(13,13,13,.22),0 2px 6px rgba(13,13,13,.12);transition:transform .25s,box-shadow .25s,opacity .3s}.wa-float:hover,.wa-float:focus-visible{transform:scale(1.06);box-shadow:0 10px 26px rgba(13,13,13,.28),0 3px 8px rgba(13,13,13,.14)}.wa-float svg{width:28px;height:28px}.wa-float::before{content:"Chat on WhatsApp";position:absolute;right:calc(100% + 12px);top:50%;transform:translate(6px,-50%);background:#0D0D0D;color:#F7F4EE;font-family:"DM Mono",monospace;font-size:11px;letter-spacing:.04em;white-space:nowrap;padding:6px 10px;border-radius:3px;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}.wa-float:hover::before,.wa-float:focus-visible::before{opacity:1;transform:translate(0,-50%)}@media (max-width:639px){.wa-float{width:52px;height:52px;right:14px;bottom:calc(14px + env(safe-area-inset-bottom))}.wa-float svg{width:26px;height:26px}.wa-float::before{display:none}body{padding-bottom:84px}}@media(max-width:600px){nav .nav-right .nav-pill.ghost,nav .nav-right>div{display:none!important}nav .nav-right{gap:.6rem}}</style>
 </head>
 <body>
 
@@ -229,9 +242,9 @@ section.case-section{padding:6rem 5rem}
 <!-- HERO, dark, no grid texture -->
 <div class="proj-hero">
   <div class="hero-inner">
-    <div class="proj-label">01 — customer-churn-prediction · Telecom</div>
+    <div class="proj-label">04 · Machine Learning · Analytics &amp; BI · Telecom</div>
     <h1 class="proj-hero-title">Customer Churn Intelligence System</h1>
-    <p class="proj-hero-sub">End-to-end ML pipeline for Interconnect Telecom, from raw CSVs to a deployed, calibrated model with business-validated ROI, SHAP explainability, and a live interactive&nbsp;dashboard.</p>
+    <p class="proj-hero-sub">End-to-end ML pipeline on the Interconnect telecom dataset, from raw CSVs to a deployed, calibrated model with business-validated ROI, SHAP explainability, and a live interactive&nbsp;dashboard.</p>
     <div class="hero-links">
       <a href="https://churn-intelligence.streamlit.app/" target="_blank" class="hero-link-btn hero-link-primary">Live Dashboard ↗</a>
       <a href="https://churn-api-ynok.onrender.com/docs" target="_blank" class="hero-link-btn hero-link-ghost">API Docs ↗</a>
@@ -292,7 +305,7 @@ section.case-section{padding:6rem 5rem}
       </div>
       <div>
         <div class="case-label">Solution</div>
-        <h2 class="case-title">A production ML system, from ingestion to live&nbsp;scoring</h2>
+        <h2 class="case-title">A deployed ML system, from ingestion to live&nbsp;scoring</h2>
         <p class="body-text">A fully automated pipeline that ingests raw data, engineers features, trains a calibrated LightGBM model, and serves predictions via a FastAPI endpoint, with a Streamlit Cloud dashboard for business users to explore ROI scenarios in real&nbsp;time.</p>
         <p class="body-text">Every system decision, including the threshold, cost parameters, and capacity constraints, is grounded in business economics rather than just model&nbsp;performance.</p>
       </div>
@@ -327,8 +340,8 @@ section.case-section{padding:6rem 5rem}
         <div class="case-label" style="color:var(--warm)">Quality Assurance</div>
         <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:0;border:1px solid rgba(255,255,255,.08);margin-top:1.5rem">
           <div class="test-cell"><span class="test-num">37</span><span class="test-name">API</span><span class="test-file">test_api.py</span></div>
-          <div class="test-cell"><span class="test-num">35</span><span class="test-name">Predict</span><span class="test-file">test_predict.py</span></div>
-          <div class="test-cell"><span class="test-num">25</span><span class="test-name">Transform</span><span class="test-file">test_transform.py</span></div>
+          <div class="test-cell"><span class="test-num">39</span><span class="test-name">Predict</span><span class="test-file">test_predict.py</span></div>
+          <div class="test-cell"><span class="test-num">33</span><span class="test-name">Transform</span><span class="test-file">test_transform.py</span></div>
           <div class="test-cell"><span class="test-num">4</span><span class="test-name">Clean Data</span><span class="test-file">test_clean_data.py</span></div>
           <div class="test-cell" style="border-right:none"><span class="test-num">6</span><span class="test-name">Modeling</span><span class="test-file">test_modeling_data.py</span></div>
         </div>
@@ -353,26 +366,32 @@ section.case-section{padding:6rem 5rem}
       <h2 class="case-title">ROI Simulator &amp;&nbsp;Financial Outcomes</h2>
       <p class="body-text" style="max-width:760px">Instead of optimizing for standard metrics like AUC, I engineered a Cost-Sensitive Threshold (θ=0.41) designed to maximize Net ROI. By balancing the cost of intervention (C<sub>r</sub>) against the customer lifetime value (V<sub>c</sub>), the model achieved a $14,520 revenue swing compared to the do-nothing baseline, all while staying within the company's 25% call center&nbsp;capacity.</p>
     </div>
+    <div class="reveal">
+      <div class="th-toggle" role="group" aria-label="Decision threshold">
+        <button type="button" data-th="50" aria-pressed="false">Default threshold θ=0.50</button>
+        <button type="button" data-th="41" aria-pressed="true">Optimized θ=0.41</button>
+      </div><span class="th-lift on" aria-live="polite"><b>+371%</b> net ROI vs θ=0.50 ($343 → $1,617)</span>
+    </div>
     <div class="roi-board reveal">
       <div class="roi-cell">
-        <span class="roi-num" style="color:var(--green)">$1,617</span>
+        <span class="roi-num" style="color:var(--green)" data-v50="$343" data-v41="$1,617">$1,617</span>
         <span class="roi-label">Net ROI</span>
         <span class="roi-sub">Test cohort · 705 customers</span>
       </div>
       <div class="roi-cell">
-        <span class="roi-num" style="color:var(--green)">$6,370</span>
+        <span class="roi-num" style="color:var(--green)" data-v50="$5,733" data-v41="$6,370">$6,370</span>
         <span class="roi-label">Recovered Revenue</span>
-        <span class="roi-sub">130 retained × ($69$20)</span>
+        <span class="roi-sub" data-v50="117 retained × ($69 − $20)" data-v41="130 retained × ($69 − $20)">130 retained × ($69 − $20)</span>
       </div>
       <div class="roi-cell">
-        <span class="roi-num" style="color:var(--red)">$820</span>
+        <span class="roi-num" style="color:var(--red)" data-v50="$560" data-v41="$820">$820</span>
         <span class="roi-label">Cost of Outreach</span>
-        <span class="roi-sub">41 false positives × $20</span>
+        <span class="roi-sub" data-v50="28 false positives × $20" data-v41="41 false positives × $20">41 false positives × $20</span>
       </div>
       <div class="roi-cell">
-        <span class="roi-num" style="color:var(--red)">$3,933</span>
+        <span class="roi-num" style="color:var(--red)" data-v50="$4,830" data-v41="$3,933">$3,933</span>
         <span class="roi-label">Unmitigated Revenue Loss</span>
-        <span class="roi-sub">57 false negatives × $69</span>
+        <span class="roi-sub" data-v50="70 false negatives × $69" data-v41="57 false negatives × $69">57 false negatives × $69</span>
       </div>
     </div>
 
@@ -383,22 +402,22 @@ section.case-section{padding:6rem 5rem}
         <div class="cf-cell tn">
           <div class="cf-label">Baseline Stability</div>
           <div class="cf-val">$0</div>
-          <div class="cf-desc">No action needed · n=477<br>= 477 × $0</div>
+          <div class="cf-desc" data-v50="No action needed · n=490<br>= 490 × $0" data-v41="No action needed · n=477<br>= 477 × $0">No action needed · n=477<br>= 477 × $0</div>
         </div>
         <div class="cf-cell fp">
           <div class="cf-label">Outreach Inefficiency</div>
-          <div class="cf-val neg">$820</div>
-          <div class="cf-desc">Wasted intervention · n=41<br>= 41 × $20 (Cr)</div>
+          <div class="cf-val neg" data-v50="$560" data-v41="$820">$820</div>
+          <div class="cf-desc" data-v50="Wasted intervention · n=28<br>= 28 × $20 (Cr)" data-v41="Wasted intervention · n=41<br>= 41 × $20 (Cr)">Wasted intervention · n=41<br>= 41 × $20 (Cr)</div>
         </div>
         <div class="cf-cell fn">
           <div class="cf-label">Unmitigated Loss</div>
-          <div class="cf-val neg">$3,933</div>
-          <div class="cf-desc">Missed churner · n=57<br>= 57 × $69 (Vc)</div>
+          <div class="cf-val neg" data-v50="$4,830" data-v41="$3,933">$3,933</div>
+          <div class="cf-desc" data-v50="Missed churner · n=70<br>= 70 × $69 (Vc)" data-v41="Missed churner · n=57<br>= 57 × $69 (Vc)">Missed churner · n=57<br>= 57 × $69 (Vc)</div>
         </div>
         <div class="cf-cell tp">
           <div class="cf-label">Recovered Revenue</div>
-          <div class="cf-val pos">$6,370</div>
-          <div class="cf-desc">Retained customer · n=130<br>= 130 × ($69$20)</div>
+          <div class="cf-val pos" data-v50="$5,733" data-v41="$6,370">$6,370</div>
+          <div class="cf-desc" data-v50="Retained customer · n=117<br>= 117 × ($69 − $20)" data-v41="Retained customer · n=130<br>= 130 × ($69 − $20)">Retained customer · n=130<br>= 130 × ($69 − $20)</div>
         </div>
       </div>
     </div>
@@ -466,7 +485,7 @@ section.case-section{padding:6rem 5rem}
       <div class="stack-cat" style="background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.08)">
         <div class="sc-title" style="color:var(--cream);border-color:rgba(255,255,255,.1)">Dashboard</div>
         <div class="sc-tags">
-          <span class="sc-tag" style="background:transparent;border-color:rgba(255,255,255,.12);color:rgba(247,244,238,.6)">Plotly</span><span class="sc-tag" style="background:transparent;border-color:rgba(255,255,255,.12);color:rgba(247,244,238,.6)">Matplotlib</span><span class="sc-tag" style="background:transparent;border-color:rgba(255,255,255,.12);color:rgba(247,244,238,.6)">Streamlit</span><span class="sc-tag" style="background:transparent;border-color:rgba(255,255,255,.12);color:rgba(247,244,238,.6)">HuggingFace Spaces</span>
+          <span class="sc-tag" style="background:transparent;border-color:rgba(255,255,255,.12);color:rgba(247,244,238,.6)">Streamlit Cloud</span><span class="sc-tag" style="background:transparent;border-color:rgba(255,255,255,.12);color:rgba(247,244,238,.6)">Plotly</span><span class="sc-tag" style="background:transparent;border-color:rgba(255,255,255,.12);color:rgba(247,244,238,.6)">Matplotlib</span>
         </div>
       </div>
       <div class="stack-cat" style="background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.08)">
@@ -518,5 +537,20 @@ if (shapGrid) {
   setTimeout(() => shapObs.observe(shapGrid), 100);
 }
 </script>
+<script>
+(function(){
+  var btns=document.querySelectorAll('.th-toggle button'), lift=document.querySelector('.th-lift');
+  function set(k){
+    btns.forEach(function(b){b.setAttribute('aria-pressed',b.dataset.th===k)});
+    document.querySelectorAll('[data-v50]').forEach(function(el){
+      el.classList.add('th-swap');
+      setTimeout(function(){el.innerHTML=k==='50'?el.dataset.v50:el.dataset.v41;el.classList.remove('th-swap')},180);
+    });
+    lift.classList.toggle('on',k==='41');
+  }
+  btns.forEach(function(b){b.addEventListener('click',function(){set(b.dataset.th)})});
+})();
+</script>
+<a class="wa-float" href="https://wa.me/573115728569?text=Hi%20Maria%20Camila%2C%20I%20saw%20your%20portfolio" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></a>
 </body>
 </html>

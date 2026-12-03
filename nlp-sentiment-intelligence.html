@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
-<title>NLP Sentiment Intelligence System — Production Pipeline — Maria Camila Gonzalez Nuñez</title>
+<title>NLP Sentiment Intelligence System, Deployed Pipeline | Maria Camila Gonzalez Nuñez</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Mono:wght@300;400;500&family=Syne:wght@400;500;600;700&display=swap" rel="stylesheet"/>
@@ -61,7 +61,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;justify-content
 section.case-section{padding:6rem 5rem}
 .case-label{font-family:'DM Mono',monospace;font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;color:var(--warm);margin-bottom:.75rem}
 
-/* Title with uniform character sizing — Cormorant Garamond handles this well at 300 weight */
+/* Title with uniform character sizing - Cormorant Garamond handles this well at 300 weight */
 .case-title{
   font-family:'Cormorant Garamond',serif;
   font-size:clamp(2rem,3vw,2.8rem);
@@ -126,7 +126,7 @@ section.case-section{padding:6rem 5rem}
 .impact-quote p{font-family:'Cormorant Garamond',serif;font-size:1.08rem;font-style:italic;color:rgba(247,244,238,.72);line-height:1.65}
 .impact-quote strong{font-style:normal;color:var(--warm2)}
 
-/* How it works — clean pipeline */
+/* How it works - clean pipeline */
 .pipeline-label{font-family:'DM Mono',monospace;font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;color:var(--warm);margin-bottom:1.6rem;margin-top:3rem}
 .pipeline{display:grid;grid-template-columns:repeat(4,1fr) ;position:relative}
 /* connecting line behind steps */
@@ -183,8 +183,28 @@ section.case-section{padding:6rem 5rem}
   section.case-section{padding:4rem 1.2rem}
   nav{padding-left:1rem;padding-right:1rem}
 }
+
+.route-x{display:flex;flex-direction:column;gap:.5rem;margin-top:1.5rem}
+.route-x button{display:block;width:100%;text-align:left;background:var(--white);border:1px solid var(--border);padding:.85rem 1rem;cursor:pointer;font:inherit;color:inherit;transition:border-color .2s,box-shadow .2s}
+.route-x button:hover{border-color:#CFC6B6}
+.route-x button[aria-expanded="true"]{box-shadow:0 8px 22px rgba(13,13,13,.08)}
+.route-x button.green[aria-expanded="true"]{border-color:#2A7A4B}
+.route-x button.yellow[aria-expanded="true"]{border-color:#C8972E}
+.route-x button.red[aria-expanded="true"]{border-color:#C0392B}
+.rx-head{display:flex;align-items:center;gap:.75rem;font-family:'DM Mono',monospace;font-size:.66rem;letter-spacing:.04em}
+.rx-head .tier-dot{flex-shrink:0}
+.rx-head .chev{margin-left:auto;transition:transform .25s;color:var(--muted)}
+.route-x button[aria-expanded="true"] .chev{transform:rotate(180deg)}
+.rx-body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .3s ease}
+.route-x button[aria-expanded="true"] .rx-body{grid-template-rows:1fr}
+.rx-body>div{overflow:hidden}
+.rx-grid{display:grid;grid-template-columns:7rem 1fr;gap:.35rem 1rem;padding-top:.85rem;margin-top:.75rem;border-top:1px solid var(--border);font-size:.82rem;line-height:1.55;color:#4A4743}
+.rx-grid dt{font-family:'DM Mono',monospace;font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding-top:.15rem}
+.rx-grid code{font-family:'DM Mono',monospace;font-size:.72rem;background:#F7F4EE;border:1px solid var(--border);padding:.05rem .35rem}
 </style>
 
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='8' fill='%230D0D0D'/%3E%3Ctext x='32' y='46' font-family='Georgia,serif' font-size='40' fill='%23E8C87A' text-anchor='middle'%3EM%3C/text%3E%3C/svg%3E"/>
+<style>.wa-float{position:fixed;right:20px;bottom:calc(20px + env(safe-area-inset-bottom));z-index:150;width:56px;height:56px;border-radius:50%;background:#25D366;color:#FFFFFF;display:flex;align-items:center;justify-content:center;text-decoration:none;box-shadow:0 6px 20px rgba(13,13,13,.22),0 2px 6px rgba(13,13,13,.12);transition:transform .25s,box-shadow .25s,opacity .3s}.wa-float:hover,.wa-float:focus-visible{transform:scale(1.06);box-shadow:0 10px 26px rgba(13,13,13,.28),0 3px 8px rgba(13,13,13,.14)}.wa-float svg{width:28px;height:28px}.wa-float::before{content:"Chat on WhatsApp";position:absolute;right:calc(100% + 12px);top:50%;transform:translate(6px,-50%);background:#0D0D0D;color:#F7F4EE;font-family:"DM Mono",monospace;font-size:11px;letter-spacing:.04em;white-space:nowrap;padding:6px 10px;border-radius:3px;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}.wa-float:hover::before,.wa-float:focus-visible::before{opacity:1;transform:translate(0,-50%)}@media (max-width:639px){.wa-float{width:52px;height:52px;right:14px;bottom:calc(14px + env(safe-area-inset-bottom))}.wa-float svg{width:26px;height:26px}.wa-float::before{display:none}body{padding-bottom:84px}}@media(max-width:600px){nav .nav-right .nav-pill.ghost,nav .nav-right>div{display:none!important}nav .nav-right{gap:.6rem}}</style>
 </head>
 <body>
 
@@ -203,9 +223,9 @@ section.case-section{padding:6rem 5rem}
 <!-- HERO -->
 <div class="proj-hero" style="padding-bottom:0">
   <div class="hero-inner">
-    <div class="proj-label">03 — nlp-sentiment-intelligence</div>
+    <div class="proj-label">07 · Machine Learning · Deep Learning (NLP) · Media &amp; Entertainment</div>
     <h1 class="proj-hero-title">NLP Sentiment<br>Intelligence System</h1>
-    <p class="proj-hero-sub">Production-grade NLP pipeline for binary sentiment classification with calibrated confidence routing, MLflow experiment tracking (24 runs), SHAP explainability, and Evidently AI drift monitoring. Systematic model comparison across F1, AUC, Brier score, and inference cost.</p>
+    <p class="proj-hero-sub">End-to-end NLP pipeline for binary sentiment classification on 47,240 IMDB movie reviews, with calibrated confidence routing, MLflow experiment tracking (24 runs), SHAP explainability, and Evidently AI drift monitoring. 8 model variants across 3 families (Logistic Regression, LightGBM, DistilBERT + LoRA), compared on F1, AUC, Brier score, and inference cost.</p>
     <div class="hero-links">
       <a href="https://nlp-sentiment-mcgn.streamlit.app/" target="_blank" class="hero-link-btn hero-link-primary">Live Dashboard ↗</a>
       <a href="https://marianunez-data-imdb-sentiment-classifier.hf.space/docs" target="_blank" class="hero-link-btn hero-link-ghost">REST API ↗</a>
@@ -218,7 +238,7 @@ section.case-section{padding:6rem 5rem}
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#C8A96E" stroke-width="1.8"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
         <span style="font-family:'DM Mono',monospace;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--warm);font-weight:500">Executive Technical Report</span>
       </div>
-      <p style="font-size:.82rem;color:rgba(247,244,238,.55);line-height:1.7;margin:0;font-weight:300">Model comparison, SHAP explainability, confidence routing, cost analysis, data quality validation, and production monitoring.</p>
+      <p style="font-size:.82rem;color:rgba(247,244,238,.55);line-height:1.7;margin:0;font-weight:300">Model comparison, SHAP explainability, confidence routing, cost analysis, data quality validation, and drift monitoring.</p>
       <span style="display:inline-flex;align-items:center;gap:.5rem;margin-top:.7rem;font-family:'DM Mono',monospace;font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;color:var(--warm);transition:gap .2s">View Report <svg width="12" height="8" viewBox="0 0 14 10" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 5h12M8 1l5 4-5 4"/></svg></span>
     </a>
   </div>
@@ -239,16 +259,27 @@ section.case-section{padding:6rem 5rem}
         <div class="case-label">Problem</div>
         <h2 class="case-title">Classifying Sentiment at Scale with Calibrated Confidence</h2>
         <p class="body-text">Text-based platforms process thousands of user-generated documents daily. Manual sentiment classification is impractical, and uncalibrated models produce binary labels without confidence levels, making it impossible to route uncertain predictions for human review.</p>
-        <p class="body-text">The challenge: build a classifier that not only predicts sentiment accurately, but produces well-calibrated probabilities enabling confidence-based routing in production.</p>
+        <p class="body-text">The challenge: build a classifier that not only predicts sentiment accurately, but produces well-calibrated probabilities enabling confidence-based routing in the deployed pipeline.</p>
       </div>
       <div>
         <div class="case-label">Solution</div>
         <h2 class="case-title">A calibrated Logistic Regression pipeline from raw text to deployed API in 2.9 ms</h2>
-        <p class="body-text">Systematic comparison of 4 model families (Dummy, LR, LightGBM, DistilBERT+LoRA) with Optuna tuning, Platt calibration, and threshold optimization. The champion LR model achieves F1=0.8948 with Brier=0.0789 — enabling three routing tiers:</p>
-        <div class="alert-tiers">
-          <div class="alert-tier"><div class="tier-dot green"></div><strong>>85% confidence</strong>&nbsp;→&nbsp;Auto-classify</div>
-          <div class="alert-tier"><div class="tier-dot yellow"></div><strong>60–85% confidence</strong>&nbsp;→&nbsp;Human review</div>
-          <div class="alert-tier"><div class="tier-dot red"></div><strong><60% confidence</strong>&nbsp;→&nbsp;Escalate</div>
+        <p class="body-text">Systematic comparison of 8 model variants across 3 families (Logistic Regression, LightGBM, DistilBERT + LoRA) with Optuna tuning, Platt calibration, and threshold optimization. The champion LR model achieves F1=0.8948 with Brier=0.0789, enabling three routing tiers:</p>
+        <div class="route-x" aria-label="Confidence routing tiers">
+          <button type="button" class="green" aria-expanded="true">
+            <span class="rx-head"><span class="tier-dot green"></span><strong>&gt;85% confidence&nbsp;→&nbsp;Auto-classify</strong><svg class="chev" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span>
+            <span class="rx-body"><div><dl class="rx-grid"><dt>Probability</dt><dd>P(positive) &gt; 0.85 or &lt; 0.15</dd><dt>Action</dt><dd><code>auto_classify</code> The label is applied automatically.</dd><dt>Why</dt><dd>The model is confident; no human review needed.</dd></dl></div></span>
+          </button>
+          <button type="button" class="yellow" aria-expanded="false">
+            <span class="rx-head"><span class="tier-dot yellow"></span><strong>60–85% confidence&nbsp;→&nbsp;Human review</strong><svg class="chev" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span>
+            <span class="rx-body"><div><dl class="rx-grid"><dt>Probability</dt><dd>P(positive) 0.60 to 0.85 or 0.15 to 0.40</dd><dt>Action</dt><dd><code>human_review</code> Sent to a human reviewer for verification.</dd><dt>Why</dt><dd>Mixed signals detected in the review text.</dd></dl></div></span>
+          </button>
+          <button type="button" class="red" aria-expanded="false">
+            <span class="rx-head"><span class="tier-dot red"></span><strong>&lt;60% confidence&nbsp;→&nbsp;Escalate</strong><svg class="chev" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span>
+            <span class="rx-body"><div><dl class="rx-grid"><dt>Probability</dt><dd>P(positive) 0.40 to 0.60</dd><dt>Action</dt><dd><code>escalate</code> Escalated for a decision.</dd><dt>Why</dt><dd>The model is genuinely uncertain.</dd></dl></div></span>
+          </button>
+        </div>
+        <p style="font-family:'DM Mono',monospace;font-size:.6rem;color:var(--muted);margin-top:.7rem">Click a tier to see its range and action. Thresholds from app/main.py.</p>
         </div>
       </div>
     </div>
@@ -291,21 +322,21 @@ section.case-section{padding:6rem 5rem}
         <span style="font-family:'DM Mono',monospace;font-size:.72rem;color:var(--muted)">DistilBERT + LoRA</span>
         <span style="font-family:'DM Mono',monospace;font-size:.72rem;color:var(--muted);text-align:center">0.8796</span>
         <span style="font-family:'DM Mono',monospace;font-size:.72rem;color:var(--muted);text-align:center">0.9523</span>
-        <span style="font-family:'DM Mono',monospace;font-size:.72rem;color:var(--muted);text-align:center">—</span>
+        <span style="font-family:'DM Mono',monospace;font-size:.72rem;color:var(--muted);text-align:center">n/a</span>
         <span style="font-family:'DM Mono',monospace;font-size:.72rem;color:var(--muted);text-align:center">24.9 ms</span>
       </div>
       <div style="display:grid;grid-template-columns:2fr 1fr 1fr 1fr 1fr;padding:.9rem 1.2rem">
         <span style="font-family:'DM Mono',monospace;font-size:.72rem;color:var(--muted)">LGBM Calibrated</span>
         <span style="font-family:'DM Mono',monospace;font-size:.72rem;color:var(--muted);text-align:center">0.8828</span>
         <span style="font-family:'DM Mono',monospace;font-size:.72rem;color:var(--muted);text-align:center">0.9542</span>
-        <span style="font-family:'DM Mono',monospace;font-size:.72rem;color:var(--muted);text-align:center">—</span>
+        <span style="font-family:'DM Mono',monospace;font-size:.72rem;color:var(--muted);text-align:center">n/a</span>
         <span style="font-family:'DM Mono',monospace;font-size:.72rem;color:var(--muted);text-align:center">33.6 ms</span>
       </div>
     </div>
     <!-- Key insight -->
     <div class="reveal" style="margin-top:2rem">
       <div class="mission-block">
-        <p>McNemar's test shows LR default and LR calibrated make <strong>identical predictions</strong> (p=0.54). The champion wins on probability quality (Brier 0.0789 vs 0.0884) — critical for confidence-based routing in production.</p>
+        <p>LR default and calibrated are <strong>statistically indistinguishable</strong> (McNemar p = 0.54); the calibrated model wins on probability quality (Brier 0.0789), which is what confidence-based routing depends on.</p>
       </div>
     </div>
   </div>
@@ -318,14 +349,14 @@ section.case-section{padding:6rem 5rem}
       <div class="case-label">Key Findings</div>
       <h2 class="case-title">What the Data Revealed</h2>
     </div>
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.5rem" class="reveal">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:1.5rem" class="reveal">
       <div style="border:1px solid var(--border);padding:2rem;background:var(--white)">
         <div style="font-family:'DM Mono',monospace;font-size:.55rem;letter-spacing:.1em;text-transform:uppercase;color:var(--warm);margin-bottom:.8rem">Linear Separability</div>
-        <p class="body-text" style="margin:0">LR with TF-IDF bigrams outperforms DistilBERT (F1=0.8948 vs 0.8796), confirming sentiment in this corpus is linearly separable in bigram space. Complex models add cost, not accuracy.</p>
+        <p class="body-text" style="margin:0">LR with TF-IDF bigrams outperforms DistilBERT (F1=0.8948 vs 0.8796), evidence that sentiment in this dataset is largely linearly separable in bigram space. Complex models add cost, not accuracy.</p>
       </div>
       <div style="border:1px solid var(--border);padding:2rem;background:var(--white)">
         <div style="font-family:'DM Mono',monospace;font-size:.55rem;letter-spacing:.1em;text-transform:uppercase;color:var(--warm);margin-bottom:.8rem">Calibration Over Accuracy</div>
-        <p class="body-text" style="margin:0">The champion was selected for probability quality (Brier=0.0789), not just F1. McNemar's test confirms LR default and calibrated make statistically identical predictions (p=0.540), the difference is in how reliable the confidence scores are.</p>
+        <p class="body-text" style="margin:0">The champion was selected for probability quality (Brier=0.0789), not just F1. LR default and calibrated are statistically indistinguishable (McNemar p = 0.54); the calibrated model wins on probability quality (Brier 0.0789).</p>
       </div>
       <div style="border:1px solid var(--border);padding:2rem;background:var(--white)">
         <div style="font-family:'DM Mono',monospace;font-size:.55rem;letter-spacing:.1em;text-transform:uppercase;color:var(--warm);margin-bottom:.8rem">BERT Truncation</div>
@@ -344,7 +375,7 @@ section.case-section{padding:6rem 5rem}
   <div class="content-wrap">
     <div class="reveal">
       <h2 class="case-title">Executive Technical Report</h2>
-      <p class="body-text" style="max-width:740px;margin-bottom:2rem">Full interactive report with model comparison, explainability analysis, confidence routing, cost analysis, data quality validation, and production monitoring.</p>
+      <p class="body-text" style="max-width:740px;margin-bottom:2rem">Full interactive report with model comparison, explainability analysis, confidence routing, cost analysis, data quality validation, and drift monitoring.</p>
     </div>
     <div class="reveal">
       <a href="business_report.html" target="_blank" style="display:block;border:1px solid var(--border);overflow:hidden;transition:box-shadow .35s,transform .35s;text-decoration:none;cursor:pointer;border-radius:4px" onmouseover="this.style.boxShadow='0 12px 64px rgba(14,14,14,.14)';this.style.transform='translateY(-3px)'" onmouseout="this.style.boxShadow='none';this.style.transform='none'">
@@ -446,5 +477,9 @@ const obs = new IntersectionObserver((entries) => {
 }, { threshold: 0.07 });
 revEls.forEach(el => obs.observe(el));
 </script>
+<script>
+document.querySelectorAll('.route-x button').forEach(function(b){b.addEventListener('click',function(){var o=b.getAttribute('aria-expanded')==='true';document.querySelectorAll('.route-x button').forEach(function(x){x.setAttribute('aria-expanded','false')});b.setAttribute('aria-expanded',String(!o))})});
+</script>
+<a class="wa-float" href="https://wa.me/573115728569?text=Hi%20Maria%20Camila%2C%20I%20saw%20your%20portfolio" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></a>
 </body>
 </html>
