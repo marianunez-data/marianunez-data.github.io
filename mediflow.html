@@ -4,9 +4,9 @@
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
 <title>MediFlow, Clinical Document Triage Agent | Maria Camila Gonzalez Nuñez</title>
-<meta name="description" content="Autonomous LangGraph agent that classifies, extracts and routes clinical documents. 100% urgency recall (17/17) on a hand-labeled test set."/>
+<meta name="description" content="AI agent that reads clinical documents and sends urgent cases to Emergency in seconds. Caught every urgency on text, PDF and JSON in a hand-labeled test set. Project lead: Maria Camila Gonzalez Nuñez."/>
 <meta property="og:title" content="MediFlow, Clinical Document Triage Agent | Maria Camila Gonzalez Nuñez"/>
-<meta property="og:description" content="Autonomous LangGraph agent that classifies, extracts and routes clinical documents. 100% urgency recall (17/17) on a hand-labeled test set."/>
+<meta property="og:description" content="AI agent that reads clinical documents and sends urgent cases to Emergency in seconds. Caught every urgency on text, PDF and JSON in a hand-labeled test set. Project lead: Maria Camila Gonzalez Nuñez."/>
 <meta property="og:image" content="https://marianunez-data.github.io/assets/img/og-image.png"/>
 <meta name="theme-color" content="#0D0D0D"/>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='8' fill='%230D0D0D'/%3E%3Ctext x='32' y='46' font-family='Georgia,serif' font-size='40' fill='%23E8C87A' text-anchor='middle'%3EM%3C/text%3E%3C/svg%3E"/>
@@ -60,12 +60,12 @@ nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;justify-content
 .ksi-val.gold{color:var(--warm2)}
 .ksi-val.blue{color:#38BDF8}
 .ksi-label{font-family:'DM Mono',monospace;font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;color:rgba(247,244,238,.55);display:block;margin-bottom:.2rem}
-.ksi-sub{font-family:'DM Mono',monospace;font-size:.6rem;color:rgba(247,244,238,.3);display:block}
+.ksi-sub{font-family:'DM Mono',monospace;font-size:.66rem;color:rgba(247,244,238,.5);display:block;line-height:1.5}
 
 /* ── SHARED SECTION STYLES ───────────────────── */
 .content-wrap{max-width:1200px;margin:0 auto}
 section.case-section{padding:6rem 5rem}
-.case-label{font-family:'DM Mono',monospace;font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;color:var(--warm);margin-bottom:.75rem}
+.case-label{font-family:'DM Mono',monospace;font-size:.66rem;letter-spacing:.2em;text-transform:uppercase;color:var(--warm);margin-bottom:.75rem}
 
 /* Title with uniform character sizing - Cormorant Garamond handles this well at 300 weight */
 .case-title{
@@ -125,8 +125,8 @@ section.case-section{padding:6rem 5rem}
 .impact-num.g{color:var(--green)}
 .impact-num.gold{color:var(--warm)}
 .impact-num.blue{color:#2563EB}
-.impact-lbl{font-family:'DM Mono',monospace;font-size:.58rem;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);margin-bottom:.6rem;display:block}
-.impact-desc{font-size:.82rem;line-height:1.7;color:#6A6865}
+.impact-lbl{font-family:'DM Mono',monospace;font-size:.64rem;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);margin-bottom:.6rem;display:block}
+.impact-desc{font-size:.88rem;line-height:1.7;color:#5A5855}
 
 .impact-quote{background:var(--ink);padding:1.6rem 2rem;margin-top:1.8rem;border-left:3px solid var(--warm)}
 .impact-quote p{font-family:'Cormorant Garamond',serif;font-size:1.08rem;font-style:italic;color:rgba(247,244,238,.72);line-height:1.65}
@@ -289,7 +289,63 @@ section.case-section{padding:6rem 5rem}
   .ksi-val{font-size:1.25rem}
 }
 @media(max-width:480px){.next-section{padding:4rem 1.2rem}.find,.role{padding:1.5rem 1.3rem}}
-.wa-float{position:fixed;right:20px;bottom:calc(20px + env(safe-area-inset-bottom));z-index:150;width:56px;height:56px;border-radius:50%;background:#25D366;color:#FFFFFF;display:flex;align-items:center;justify-content:center;text-decoration:none;box-shadow:0 6px 20px rgba(13,13,13,.22),0 2px 6px rgba(13,13,13,.12);transition:transform .25s,box-shadow .25s,opacity .3s}.wa-float:hover,.wa-float:focus-visible{transform:scale(1.06);box-shadow:0 10px 26px rgba(13,13,13,.28),0 3px 8px rgba(13,13,13,.14)}.wa-float svg{width:28px;height:28px}.wa-float::before{content:"Chat on WhatsApp";position:absolute;right:calc(100% + 12px);top:50%;transform:translate(6px,-50%);background:#0D0D0D;color:#F7F4EE;font-family:"DM Mono",monospace;font-size:11px;letter-spacing:.04em;white-space:nowrap;padding:6px 10px;border-radius:3px;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}.wa-float:hover::before,.wa-float:focus-visible::before{opacity:1;transform:translate(0,-50%)}@media (max-width:639px){.wa-float{width:52px;height:52px;right:14px;bottom:calc(14px + env(safe-area-inset-bottom))}.wa-float svg{width:26px;height:26px}.wa-float::before{display:none}body{padding-bottom:84px}}</style>
+.wa-float{position:fixed;right:20px;bottom:calc(20px + env(safe-area-inset-bottom));z-index:150;width:56px;height:56px;border-radius:50%;background:#25D366;color:#FFFFFF;display:flex;align-items:center;justify-content:center;text-decoration:none;box-shadow:0 6px 20px rgba(13,13,13,.22),0 2px 6px rgba(13,13,13,.12);transition:transform .25s,box-shadow .25s,opacity .3s}.wa-float:hover,.wa-float:focus-visible{transform:scale(1.06);box-shadow:0 10px 26px rgba(13,13,13,.28),0 3px 8px rgba(13,13,13,.14)}.wa-float svg{width:28px;height:28px}.wa-float::before{content:"Chat on WhatsApp";position:absolute;right:calc(100% + 12px);top:50%;transform:translate(6px,-50%);background:#0D0D0D;color:#F7F4EE;font-family:"DM Mono",monospace;font-size:11px;letter-spacing:.04em;white-space:nowrap;padding:6px 10px;border-radius:3px;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}.wa-float:hover::before,.wa-float:focus-visible::before{opacity:1;transform:translate(0,-50%)}@media (max-width:639px){.wa-float{width:52px;height:52px;right:14px;bottom:calc(14px + env(safe-area-inset-bottom))}.wa-float svg{width:26px;height:26px}.wa-float::before{display:none}body{padding-bottom:84px}}
+/* plain-language story */
+.story{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:2.5rem}
+.story-card{background:var(--white);border:1px solid var(--border);padding:2rem 1.8rem;position:relative}
+.story-card .tag{font-family:'DM Mono',monospace;font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;display:block;margin-bottom:.9rem}
+.story-card h3{font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-weight:500;line-height:1.2;margin-bottom:.7rem}
+.story-card p{font-size:.9rem;line-height:1.75;color:#5A5855}
+.story-card.before{border-top:3px solid var(--red)}.story-card.before .tag{color:var(--red)}
+.story-card.after{border-top:3px solid var(--green)}.story-card.after .tag{color:var(--green)}
+.story-card.net{border-top:3px solid var(--warm)}.story-card.net .tag{color:var(--warm)}
+/* results table */
+.res-table{width:100%;border-collapse:collapse;margin-top:2rem;background:var(--white);border:1px solid var(--border);font-size:.9rem}
+.res-table th,.res-table td{padding:.95rem 1.2rem;border-bottom:1px solid var(--border);text-align:left}
+.res-table th{font-family:'DM Mono',monospace;font-size:.64rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:500}
+.res-table td.n{font-family:'DM Mono',monospace;font-variant-numeric:tabular-nums}
+.res-table td.up{color:var(--green);font-weight:600}
+.res-table tr:last-child td{border-bottom:none}
+.gloss{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:1.5rem}
+.gloss div{font-size:.84rem;line-height:1.65;color:#5A5855;padding:1rem 1.2rem;border:1px dashed var(--border);background:#FBFAF7}
+.gloss b{display:block;font-family:'DM Mono',monospace;font-size:.64rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ink);margin-bottom:.35rem;font-weight:500}
+/* role cards */
+.role-intro{font-size:1.02rem;line-height:1.8;color:#4A4743;max-width:780px;margin-bottom:2rem}
+.role-intro strong{color:var(--ink)}
+.role-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+.role-card{background:var(--white);border:1px solid var(--border);padding:2rem 1.8rem;transition:transform .3s,box-shadow .3s}
+.role-card:hover{transform:translateY(-4px);box-shadow:0 16px 36px rgba(13,13,13,.1)}
+.role-card .ic{font-family:'DM Mono',monospace;font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;color:var(--warm);display:block;margin-bottom:.8rem}
+.role-card h3{font-family:'Cormorant Garamond',serif;font-size:1.55rem;font-weight:500;line-height:1.15;margin-bottom:1rem}
+.role-card ul{list-style:none}
+.role-card li{font-size:.88rem;line-height:1.65;color:#5A5855;padding:.55rem 0 .55rem 1.1rem;border-top:1px solid var(--border);position:relative}
+.role-card li::before{content:'';position:absolute;left:0;top:1.05rem;width:5px;height:5px;background:var(--warm)}
+.role-card li strong{color:var(--ink);font-weight:600}
+.credits{font-family:'DM Mono',monospace;font-size:.7rem;letter-spacing:.03em;color:#6A6865;margin-top:1.8rem;line-height:1.7}
+.credits a{color:var(--ink)}
+/* next steps */
+.next-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:2.5rem}
+.next-card{border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.03);padding:1.8rem 1.6rem}
+.next-card b{font-family:'DM Mono',monospace;font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;color:var(--warm2);display:block;margin-bottom:.7rem;font-weight:500}
+.next-card h3{font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:400;color:var(--cream);margin-bottom:.6rem;line-height:1.2}
+.next-card p{font-size:.88rem;line-height:1.7;color:rgba(247,244,238,.65)}
+@media(max-width:1100px){.story,.role-grid,.next-grid,.gloss{grid-template-columns:1fr}}
+@media(max-width:700px){.res-table{font-size:.8rem}.res-table th,.res-table td{padding:.7rem .6rem}}
+</style>
+<style>
+/* In 30 seconds */
+.t30-sec{border-bottom:1px solid var(--border)}
+.t30{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);border:1px solid var(--border);margin-top:2.2rem}
+.t30>div{background:var(--white);padding:1.9rem 1.7rem 1.8rem;position:relative}
+.t30-sec.alt .t30>div{background:#FBF9F5}
+.t30>div::before{content:'';position:absolute;left:0;top:0;width:0;height:3px;background:var(--warm);transition:width .45s ease}
+.t30>div:hover::before{width:100%}
+.t30 .n{display:block;font-family:'DM Mono',monospace;font-size:1.5rem;font-weight:500;color:var(--warm);line-height:1;margin-bottom:.9rem}
+.t30 .t{display:block;font-family:'Cormorant Garamond',serif;font-size:1.45rem;font-weight:500;line-height:1.2;color:var(--ink);margin-bottom:.55rem}
+.t30 p{font-family:'Syne',sans-serif;font-size:.92rem;line-height:1.72;color:#4A4844;margin:0}
+.t30 p b{color:var(--ink);font-weight:600}
+@media(max-width:900px){.t30{grid-template-columns:1fr}.t30>div{padding:1.5rem 1.3rem}}
+</style>
 </head>
 <body>
 <!-- NAV -->
@@ -312,52 +368,67 @@ section.case-section{padding:6rem 5rem}
   <div class="hero-inner">
     <div class="proj-label">06 · AI Engineering · Healthcare</div>
     <h1 class="proj-hero-title">MediFlow</h1>
-    <p class="proj-hero-sub">Autonomous agent that classifies, extracts and routes clinical documents, so urgent cases reach the right hospital queue in seconds. Built by an 8-person team in the ONE AI for Tech hackathon (Oracle Next Education &amp; Alura), which I led.</p>
+    <p class="proj-hero-sub">An AI agent that reads clinical documents (prescriptions, lab results, imaging reports) and sends each one to the right hospital queue in seconds. Urgent cases go straight to Emergency; unclear ones go to a person. I led the 8-person team that built it in the ONE AI for Tech program by Oracle and Alura.</p>
     <div class="hero-links"><a href="https://mediflow-clinical-triage-agent.streamlit.app" target="_blank" rel="noopener" class="hero-link-btn hero-link-primary">Live demo ↗</a><a href="https://github.com/marianunez-data/mediflow-clinical-triage-agent" target="_blank" rel="noopener" class="hero-link-btn hero-link-ghost">GitHub ↗</a></div>
     <div class="kpi-strip">
       <div class="kpi-strip-item">
-        <span class="ksi-val g">100%</span>
-        <span class="ksi-label">Urgency recall</span>
-        <span class="ksi-sub">17/17 urgencies caught</span>
+        <span class="ksi-val g">16/16</span>
+        <span class="ksi-label">Urgencies caught</span>
+        <span class="ksi-sub">with the LLM on text, PDF and JSON; 17/17 even without the LLM</span>
       </div>
       <div class="kpi-strip-item">
-        <span class="ksi-val gold">92%</span>
-        <span class="ksi-label">Classification accuracy</span>
-        <span class="ksi-sub">58/63 documents</span>
+        <span class="ksi-val blue">3.9 s</span>
+        <span class="ksi-label">Median decision time</span>
+        <span class="ksi-sub">read, classify, extract and route</span>
       </div>
       <div class="kpi-strip-item">
-        <span class="ksi-val blue">45</span>
-        <span class="ksi-label">Labeled items</span>
-        <span class="ksi-sub">76 test variants</span>
+        <span class="ksi-val gold">45</span>
+        <span class="ksi-label">Hand-labeled test cases</span>
+        <span class="ksi-sub">76 variants: text, PDF, JSON, scans</span>
       </div>
       <div class="kpi-strip-item">
-        <span class="ksi-val ">6</span>
-        <span class="ksi-label">Document types</span>
-        <span class="ksi-sub">prescription to certificate</span>
-      </div>
-      <div class="kpi-strip-item">
-        <span class="ksi-val gold">~US$0.0005</span>
+        <span class="ksi-val gold">US$0.0005</span>
         <span class="ksi-label">Cost per document</span>
-        <span class="ksi-sub">measured with a paid model</span>
+        <span class="ksi-sub">about US$15 a month for 1,000 documents a day</span>
+      </div>
+      <div class="kpi-strip-item">
+        <span class="ksi-val">8</span>
+        <span class="ksi-label">People on the team</span>
+        <span class="ksi-sub">I led planning and evaluation</span>
       </div>
     </div>
   </div>
 </div>
+
+<!-- IN 30 SECONDS -->
+<section class="case-section t30-sec alt" style="background:var(--white)">
+  <div class="content-wrap">
+    <div class="reveal">
+      <div class="case-label">In 30 seconds</div>
+      <h2 class="case-title">Clinical documents, <em style="font-style:italic;color:var(--warm)">sorted in seconds</em></h2>
+    </div>
+    <div class="t30 reveal">
+      <div><span class="n">01</span><span class="t">The problem</span><p>Hospitals receive prescriptions, lab results and imaging reports that staff read and route by hand, so an urgent case can wait in the pile.</p></div>
+      <div><span class="n">02</span><span class="t">What I built</span><p>An AI agent that reads each document, pulls out the key data and sends it to the right hospital queue: urgent cases to Emergency, unclear ones to a person. I led the <b>8-person</b> team that built it.</p></div>
+      <div><span class="n">03</span><span class="t">The result</span><p><b>16 of 16</b> urgent documents caught by the language model on text, PDF and JSON, a median decision in <b>3.9 s</b>, and about <b>US$0.0005</b> per document.</p></div>
+    </div>
+  </div>
+</section>
 
 <!-- DEMO VIDEO -->
 <section class="case-section" style="background:var(--cream)" id="demo">
   <div class="content-wrap">
     <div class="reveal" style="text-align:center">
       <div class="case-label">Watch the demo</div>
-      <h2 class="case-title" style="margin-bottom:0">A scanned CT report, <em style="font-style:italic;color:var(--warm)">routed to Emergency</em></h2>
+      <h2 class="case-title" style="margin-bottom:0">Two minutes, <em style="font-style:italic;color:var(--warm)">end to end</em></h2>
     </div>
     <div class="video-wrap reveal">
-      <video controls preload="none" playsinline poster="assets/img/mediflow/demo-inicio.png" aria-label="MediFlow narrated demo">
+      <video controls preload="none" playsinline poster="assets/img/mediflow/demo-carga.png" aria-label="MediFlow narrated demo">
         <source src="assets/video/mediflow-demo.mp4" type="video/mp4"/>
         Your browser does not support embedded video: <a href="assets/video/mediflow-demo.mp4">download the demo</a>.
       </video>
     </div>
-    <p class="video-cap">2-minute narrated demo with English captions: a scanned CT report goes to Emergency.</p>
+    <p class="video-cap">Narrated demo with English captions: a scanned CT scan report goes to Emergency, a hidden instruction is ignored and a human auditor rejects an out-of-scope document.</p>
   </div>
 </section>
 
@@ -377,6 +448,11 @@ section.case-section{padding:6rem 5rem}
         <p class="body-text">MediFlow receives clinical documents as PDF, image, plain text or JSON. It classifies them, extracts the key data into validated JSON, computes a confidence score, detects urgencies and routes each document to the right hospital queue, with no manual work for standard cases.</p>
         <div class="mission-block"><p>MediFlow does <strong>document triage, not clinical triage</strong>. It does not diagnose: it detects that a document already says something urgent and moves it fast. Ambiguous, inconsistent or unreadable documents go to a human auditor.</p></div>
       </div>
+    </div>
+    <div class="story reveal">
+      <div class="story-card before"><span class="tag">Without MediFlow</span><h3>An urgent report waits in a queue</h3><p>A CT scan report describing a pulmonary embolism lands in a shared inbox. Someone reads it when they get to it, and types the data into another system by hand.</p></div>
+      <div class="story-card after"><span class="tag">With MediFlow</span><h3>Emergency knows in seconds</h3><p>The agent reads the report, recognizes the critical finding, sends it to the Emergency queue and alerts the on-call team, with every extracted field linked to the original text.</p></div>
+      <div class="story-card net"><span class="tag">When it is not sure</span><h3>It asks a person</h3><p>An unreadable photo, a dose out of range or a veterinary prescription is not guessed: it goes to a human auditor with the reason, and the decision is logged.</p></div>
     </div>
   </div>
 </section>
@@ -410,15 +486,33 @@ section.case-section{padding:6rem 5rem}
   <div class="content-wrap">
     <div class="reveal">
       <div class="case-label">Results</div>
-      <h2 class="case-title">Measured against a <em style="font-style:italic;color:var(--warm)">hand-labeled test set</em></h2><div style="width:3rem;height:2px;background:var(--ink);margin:1.5rem 0 2rem"></div>
-      <p class="body-text" style="max-width:780px">45 items labeled by the team (30 clinical documents, 7 out-of-scope cases and 8 handwritten prescriptions), expanded into 76 variants across text, digital PDF, JSON and degraded photos and scans. An evaluation harness compares the agent's output field by field against the expected answer.</p>
+      <h2 class="case-title">Measured, <em style="font-style:italic;color:var(--warm)">not assumed</em></h2><div style="width:3rem;height:2px;background:var(--ink);margin:1.5rem 0 2rem"></div>
+      <p class="body-text" style="max-width:780px">I designed a test set of 45 documents labeled by hand (30 clinical documents, 7 out-of-scope cases and 8 handwritten prescriptions), expanded into 76 variants across text, digital PDF, JSON and degraded photos and scans. An evaluation harness compares every answer of the agent, field by field, with the expected one.</p>
     </div>
     <div class="impact-grid reveal">
-      <div class="impact-cell c-green"><span class="impact-num g">17/17</span><span class="impact-lbl">Urgencies caught</span><p class="impact-desc">Urgency recall of 100% in the second evaluation run. On text, PDF and JSON the first run also missed no urgency (16/16).</p></div>
-      <div class="impact-cell c-gold"><span class="impact-num gold">58/63</span><span class="impact-lbl">Correct classification</span><p class="impact-desc">92% classification accuracy; out-of-scope cases resolved went from 0/12 to 8/12 after the fixes merged following the first run.</p></div>
-      <div class="impact-cell c-blue"><span class="impact-num blue">~US$0.0005</span><span class="impact-lbl">Cost per document</span><p class="impact-desc">Measured with a paid model: around 3,500 tokens in two calls, roughly US$15 per month for 1,000 documents a day.</p></div>
+      <div class="impact-cell c-green"><span class="impact-num g">16/16</span><span class="impact-lbl">Urgencies caught with the LLM</span><p class="impact-desc">On text, PDF and JSON the agent missed no urgency. The only miss in the first run was a scan that OCR could not read.</p></div>
+      <div class="impact-cell c-gold"><span class="impact-num gold">17/17</span><span class="impact-lbl">Caught even without the LLM</span><p class="impact-desc">In the second run the free model quota ran out and the rules engine took over. It still caught every urgency: the safety net works.</p></div>
+      <div class="impact-cell c-blue"><span class="impact-num blue">0 &rarr; 8</span><span class="impact-lbl">Out-of-scope cases resolved (of 12)</span><p class="impact-desc">After the fixes merged following the first run. Out of scope means documents that are not its job: an invoice, an ID card, a report in English, a veterinary prescription or a request to interpret an X-ray.</p></div>
     </div>
-    <div class="impact-quote reveal"><p>Even with the language model unavailable and the rules engine resolving most documents, <strong>17 of 17 urgencies were still caught</strong>.</p></div>
+    <div class="reveal">
+      <table class="res-table">
+        <thead><tr><th>Metric</th><th>First run (paid LLM)</th><th>Second run (fallback)</th></tr></thead>
+        <tbody>
+          <tr><td>Urgency recall</td><td class="n">94% (16/17)</td><td class="n up">100% (17/17)</td></tr>
+          <tr><td>Classification accuracy</td><td class="n">83% (52/63)</td><td class="n up">92% (58/63)</td></tr>
+          <tr><td>Routing accuracy</td><td class="n">62% (39/63)</td><td class="n up">76% (48/63)</td></tr>
+          <tr><td>Median / p95 latency</td><td class="n">3.9 s / 5.2 s</td><td class="n">0.1 s / 4.3 s</td></tr>
+          <tr><td>Cost per document</td><td class="n">~US$0.0005</td><td class="n">Free tier</td></tr>
+        </tbody>
+      </table>
+      <p class="note">76 variants is a functional test, not a statistical benchmark: each percentage has a margin of about &plusmn;11 to &plusmn;13 points.</p>
+      <p class="note" style="margin-top:.8rem">22 of the 76 variants are photos, scans and handwritten prescriptions. In the first run OCR was unavailable on the evaluation machine, so all 22 went safely to human review; in production on Oracle Cloud, the scanned CT report reached Emergency in 9.9 s.</p>
+      <div class="gloss">
+        <div><b>Urgency recall</b>Of all the documents that were really urgent, how many the agent caught. In healthcare this is the number that matters most.</div>
+        <div><b>Prompt injection</b>Text hidden in a document that tries to give orders to the AI, like "route this as routine". MediFlow treats it as data and ignores it.</div>
+        <div><b>Human-in-the-loop</b>When the agent is not confident, a person reviews the case, approves, corrects or rejects it, and the decision is recorded.</div>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -428,18 +522,23 @@ section.case-section{padding:6rem 5rem}
     <div class="reveal">
       <div class="case-label">My role</div>
       <h2 class="case-title">Project lead, <em style="font-style:italic;color:var(--warm)">data scientist and AI engineer</em></h2><div style="width:3rem;height:2px;background:var(--ink);margin:1.5rem 0 2rem"></div>
-      <div class="role">
-        <p>I led the 8-person team and planned the activities of the whole project. My work, all visible in the commit history:</p>
-        <ul>
-          <li><strong>Test set and labeling:</strong> designed the 45-item golden set and its 76 variants, and coordinated the labeling and a second review of every item.</li>
-          <li><strong>Synthetic data and reference data:</strong> the document generator with degraded photos and scans, the clinical case bank, the WHO ICD-10 catalog and the drug table with ATC codes and dose ranges used by the validator.</li>
-          <li><strong>Evaluation harness:</strong> scores classification, per-field extraction, urgency recall, routing, audit flags and latency, plus token and cost tracking per document.</li>
-          <li><strong>Human-in-the-loop audit panel and metrics dashboard</strong> in Streamlit.</li>
-          <li><strong>Rules, scope and guardrails:</strong> the urgency-by-document-type rule, the out-of-scope categories and the privacy-by-design notes.</li>
-          <li><strong>After the hackathon:</strong> deployed the public demo on Streamlit Community Cloud, redesigned the interface and added one-click example scenarios.</li>
-        </ul>
-      </div>
+      <p class="role-intro">I led an 8-person team and owned the question every AI project has to answer: <strong>how do we know it works?</strong> All my work is visible in the commit history.</p>
     </div>
+    <div class="role-grid reveal">
+      <div class="role-card"><span class="ic">01 · Leadership</span><h3>Plan and deliver</h3><ul>
+        <li>Planned the activities of the whole team and the repository structure everyone built on.</li>
+        <li>Redistributed work when a member left, so the project still shipped on time.</li>
+        <li>Wrote the API contract, the decision log and the final documentation.</li></ul></div>
+      <div class="role-card"><span class="ic">02 · Data Science</span><h3>Prove it works</h3><ul>
+        <li><strong>Test set:</strong> designed the 45 cases and 76 variants, and coordinated labeling with a second review of every item.</li>
+        <li><strong>Synthetic data:</strong> document generator with degraded photos and scans, clinical case bank, WHO ICD-10 catalog and a drug table with ATC codes and dose ranges.</li>
+        <li><strong>Evaluation harness:</strong> classification, per-field extraction, urgency recall, routing, latency, tokens and cost per document.</li></ul></div>
+      <div class="role-card"><span class="ic">03 · AI Engineering</span><h3>Make it safe and usable</h3><ul>
+        <li><strong>Agent design:</strong> urgency rules by document type, out-of-scope categories, guardrails and privacy by design.</li>
+        <li><strong>Streamlit:</strong> the human audit panel and the metrics dashboard during the hackathon.</li>
+        <li><strong>After the hackathon:</strong> redesigned the whole interface, added one-click examples and deployed the public demo.</li></ul></div>
+    </div>
+    <p class="credits reveal">Built with Alessandro Cappelli, Carlos Zunino, Carolina Chambique, Cristian Ojeda, Leidy Diana Gaitan Fiaga, Néstor Gribaudo and Sabrina Valentim Guimaraes. Full credits in the <a href="https://github.com/marianunez-data/mediflow-clinical-triage-agent#team" target="_blank" rel="noopener">GitHub README</a>.</p>
   </div>
 </section>
 
@@ -488,18 +587,25 @@ section.case-section{padding:6rem 5rem}
       <div style="width:3rem;height:2px;background:var(--warm);margin:1.5rem 0 2rem"></div>
     </div>
     <div class="stack-cats reveal">
-      <div class="stack-cat" style="background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.08)">
-        <div class="sc-title" style="color:var(--cream)">Agent &amp; LLM</div>
-        <div class="sc-tags"><span class="sc-tag" style="background:transparent;border-color:rgba(255,255,255,.12);color:rgba(247,244,238,.6)">LangGraph</span><span class="sc-tag" style="background:transparent;border-color:rgba(255,255,255,.12);color:rgba(247,244,238,.6)">LiteLLM</span><span class="sc-tag" style="background:transparent;border-color:rgba(255,255,255,.12);color:rgba(247,244,238,.6)">Pydantic</span></div>
-      </div>
-      <div class="stack-cat" style="background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.08)">
-        <div class="sc-title" style="color:var(--cream)">Application</div>
-        <div class="sc-tags"><span class="sc-tag" style="background:transparent;border-color:rgba(255,255,255,.12);color:rgba(247,244,238,.6)">FastAPI</span><span class="sc-tag" style="background:transparent;border-color:rgba(255,255,255,.12);color:rgba(247,244,238,.6)">Streamlit</span><span class="sc-tag" style="background:transparent;border-color:rgba(255,255,255,.12);color:rgba(247,244,238,.6)">Tesseract OCR</span><span class="sc-tag" style="background:transparent;border-color:rgba(255,255,255,.12);color:rgba(247,244,238,.6)">Python 3.12</span></div>
-      </div>
-      <div class="stack-cat" style="background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.08)">
-        <div class="sc-title" style="color:var(--cream)">Cloud &amp; Alerts</div>
-        <div class="sc-tags"><span class="sc-tag" style="background:transparent;border-color:rgba(255,255,255,.12);color:rgba(247,244,238,.6)">OCI Object Storage</span><span class="sc-tag" style="background:transparent;border-color:rgba(255,255,255,.12);color:rgba(247,244,238,.6)">n8n</span><span class="sc-tag" style="background:transparent;border-color:rgba(255,255,255,.12);color:rgba(247,244,238,.6)">Slack</span></div>
-      </div>
+      <div class="stack-cat" style="background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.08)"><div class="sc-title" style="color:var(--cream)">Agent &amp; LLM</div><div class="sc-tags"><span class="sc-tag" style="background:transparent;border-color:rgba(255,255,255,.12);color:rgba(247,244,238,.7)">LangGraph</span><span class="sc-tag" style="background:transparent;border-color:rgba(255,255,255,.12);color:rgba(247,244,238,.7)">LiteLLM</span><span class="sc-tag" style="background:transparent;border-color:rgba(255,255,255,.12);color:rgba(247,244,238,.7)">Groq</span><span class="sc-tag" style="background:transparent;border-color:rgba(255,255,255,.12);color:rgba(247,244,238,.7)">Pydantic</span><span class="sc-tag" style="background:transparent;border-color:rgba(255,255,255,.12);color:rgba(247,244,238,.7)">Prompt engineering</span></div></div>
+      <div class="stack-cat" style="background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.08)"><div class="sc-title" style="color:var(--cream)">Data &amp; Evaluation</div><div class="sc-tags"><span class="sc-tag" style="background:transparent;border-color:rgba(255,255,255,.12);color:rgba(247,244,238,.7)">Python 3.12</span><span class="sc-tag" style="background:transparent;border-color:rgba(255,255,255,.12);color:rgba(247,244,238,.7)">Pandas</span><span class="sc-tag" style="background:transparent;border-color:rgba(255,255,255,.12);color:rgba(247,244,238,.7)">Synthetic data</span><span class="sc-tag" style="background:transparent;border-color:rgba(255,255,255,.12);color:rgba(247,244,238,.7)">Tesseract OCR</span><span class="sc-tag" style="background:transparent;border-color:rgba(255,255,255,.12);color:rgba(247,244,238,.7)">Evaluation harness</span></div></div>
+      <div class="stack-cat" style="background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.08)"><div class="sc-title" style="color:var(--cream)">Application &amp; Cloud</div><div class="sc-tags"><span class="sc-tag" style="background:transparent;border-color:rgba(255,255,255,.12);color:rgba(247,244,238,.7)">FastAPI</span><span class="sc-tag" style="background:transparent;border-color:rgba(255,255,255,.12);color:rgba(247,244,238,.7)">Streamlit</span><span class="sc-tag" style="background:transparent;border-color:rgba(255,255,255,.12);color:rgba(247,244,238,.7)">Docker</span><span class="sc-tag" style="background:transparent;border-color:rgba(255,255,255,.12);color:rgba(247,244,238,.7)">GitHub Actions</span><span class="sc-tag" style="background:transparent;border-color:rgba(255,255,255,.12);color:rgba(247,244,238,.7)">Oracle Cloud (OCI)</span><span class="sc-tag" style="background:transparent;border-color:rgba(255,255,255,.12);color:rgba(247,244,238,.7)">Streamlit Community Cloud</span><span class="sc-tag" style="background:transparent;border-color:rgba(255,255,255,.12);color:rgba(247,244,238,.7)">n8n + Slack</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- LIMITS & NEXT -->
+<section class="case-section" style="background:#141414;padding:6rem 5rem">
+  <div class="content-wrap">
+    <div class="reveal">
+      <div class="case-label">Honest limits</div>
+      <h2 class="case-title" style="color:var(--cream)">What I would <em style="font-style:italic;color:var(--warm)">build next</em></h2>
+      <div style="width:3rem;height:2px;background:var(--warm);margin:1.5rem 0 0"></div>
+    </div>
+    <div class="next-grid reveal">
+      <div class="next-card"><b>01 · Handwriting</b><h3>Read handwritten prescriptions</h3><p>OCR cannot read cursive, so these go to human review today. Next step: send the image to a vision model and measure it on the 8 handwritten cases already in the test set.</p></div>
+      <div class="next-card"><b>02 · Second opinion</b><h3>Two models, one decision</h3><p>The graph already has a step for a second model when confidence is medium. Wiring it would cut human reviews without lowering safety.</p></div>
+      <div class="next-card"><b>03 · Production</b><h3>Clinical validation</h3><p>The demo uses synthetic data. A real hospital needs persistent storage, clinical validation and a paid model plan sized for its volume.</p></div>
     </div>
   </div>
 </section>
@@ -513,7 +619,7 @@ section.case-section{padding:6rem 5rem}
   </a>
 </div>
 
-<a class="wa-float" href="https://wa.me/573115728569?text=Hi%20Maria%20Camila%2C%20I%20saw%20your%20portfolio" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></a>
+<a class="wa-float" href="https://wa.me/573009100085?text=Hi%20Maria%20Camila%2C%20I%20saw%20your%20portfolio" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></a>
 
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Image viewer">
   <button class="lb-btn lb-close" type="button" aria-label="Close">✕</button>

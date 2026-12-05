@@ -4,9 +4,9 @@
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
 <title>E-commerce Analytics Warehouse, dbt and BigQuery | Maria Camila Gonzalez Nuñez</title>
-<meta name="description" content="Analytics warehouse on BigQuery built with dbt: 8 tested models, 20 data tests, keyless CI and a Looker Studio dashboard answering four business questions."/>
+<meta name="description" content="Analytics warehouse on BigQuery built with dbt: 8 SQL models, 20 data tests, secure CI/CD and a Looker Studio dashboard answering four business questions."/>
 <meta property="og:title" content="E-commerce Analytics Warehouse, dbt and BigQuery | Maria Camila Gonzalez Nuñez"/>
-<meta property="og:description" content="Analytics warehouse on BigQuery built with dbt: 8 tested models, 20 data tests, keyless CI and a Looker Studio dashboard answering four business questions."/>
+<meta property="og:description" content="Analytics warehouse on BigQuery built with dbt: 8 SQL models, 20 data tests, secure CI/CD and a Looker Studio dashboard answering four business questions."/>
 <meta property="og:image" content="https://marianunez-data.github.io/assets/img/og-image.png"/>
 <meta name="theme-color" content="#0D0D0D"/>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='8' fill='%230D0D0D'/%3E%3Ctext x='32' y='46' font-family='Georgia,serif' font-size='40' fill='%23E8C87A' text-anchor='middle'%3EM%3C/text%3E%3C/svg%3E"/>
@@ -366,7 +366,21 @@ section.case-section{padding:6rem 5rem}
 .biz li b{font-family:'DM Mono',monospace;font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ink);font-weight:500;padding-top:.15rem}
 @media(max-width:1100px){.scen-grid{grid-template-columns:repeat(2,1fr)}.scen-panel{grid-template-columns:1fr 1fr}.techs{grid-template-columns:1fr 1fr}}
 @media(max-width:700px){.cmp,.tnums,.qgrid,.techs{grid-template-columns:1fr}.elx-out{grid-template-columns:1fr 1fr}.scen-panel{grid-template-columns:1fr;padding:1.5rem 1.3rem}.biz li{grid-template-columns:1fr;gap:.3rem}.elx,.tpanels{padding:1.5rem 1.2rem}.seg{display:flex}.seg button{flex:1;padding:.65rem .6rem}.scen .t{min-height:0}}
-.wa-float{position:fixed;right:20px;bottom:calc(20px + env(safe-area-inset-bottom));z-index:150;width:56px;height:56px;border-radius:50%;background:#25D366;color:#FFFFFF;display:flex;align-items:center;justify-content:center;text-decoration:none;box-shadow:0 6px 20px rgba(13,13,13,.22),0 2px 6px rgba(13,13,13,.12);transition:transform .25s,box-shadow .25s,opacity .3s}.wa-float:hover,.wa-float:focus-visible{transform:scale(1.06);box-shadow:0 10px 26px rgba(13,13,13,.28),0 3px 8px rgba(13,13,13,.14)}.wa-float svg{width:28px;height:28px}.wa-float::before{content:"Chat on WhatsApp";position:absolute;right:calc(100% + 12px);top:50%;transform:translate(6px,-50%);background:#0D0D0D;color:#F7F4EE;font-family:"DM Mono",monospace;font-size:11px;letter-spacing:.04em;white-space:nowrap;padding:6px 10px;border-radius:3px;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}.wa-float:hover::before,.wa-float:focus-visible::before{opacity:1;transform:translate(0,-50%)}@media (max-width:639px){.wa-float{width:52px;height:52px;right:14px;bottom:calc(14px + env(safe-area-inset-bottom))}.wa-float svg{width:26px;height:26px}.wa-float::before{display:none}body{padding-bottom:84px}}</style>
+.wa-float{position:fixed;right:20px;bottom:calc(20px + env(safe-area-inset-bottom));z-index:150;width:56px;height:56px;border-radius:50%;background:#25D366;color:#FFFFFF;display:flex;align-items:center;justify-content:center;text-decoration:none;box-shadow:0 6px 20px rgba(13,13,13,.22),0 2px 6px rgba(13,13,13,.12);transition:transform .25s,box-shadow .25s,opacity .3s}.wa-float:hover,.wa-float:focus-visible{transform:scale(1.06);box-shadow:0 10px 26px rgba(13,13,13,.28),0 3px 8px rgba(13,13,13,.14)}.wa-float svg{width:28px;height:28px}.wa-float::before{content:"Chat on WhatsApp";position:absolute;right:calc(100% + 12px);top:50%;transform:translate(6px,-50%);background:#0D0D0D;color:#F7F4EE;font-family:"DM Mono",monospace;font-size:11px;letter-spacing:.04em;white-space:nowrap;padding:6px 10px;border-radius:3px;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}.wa-float:hover::before,.wa-float:focus-visible::before{opacity:1;transform:translate(0,-50%)}@media (max-width:639px){.wa-float{width:52px;height:52px;right:14px;bottom:calc(14px + env(safe-area-inset-bottom))}.wa-float svg{width:26px;height:26px}.wa-float::before{display:none}body{padding-bottom:84px}}
+/* ── additions ───────────────────────────────── */
+.qcard .qsum{display:block;font-size:.95rem;line-height:1.6;color:var(--ink);margin-top:.5rem}
+.qcard .qbig{margin-top:.9rem}
+.qcard .qa>span{overflow:hidden;display:block;min-height:0}
+.tab-frame.dash{aspect-ratio:4/3}
+.tab-frame.full{aspect-ratio:auto;background:#0B5875}
+.tab-frame.full::after{display:none}
+.tab-frame.full img{cursor:zoom-in}
+.tab-frame img{cursor:zoom-in}
+.overview{grid-template-columns:repeat(3,1fr)!important}
+.overview .step-t{font-size:1.45rem}
+@media(max-width:1100px){.overview{grid-template-columns:1fr!important}}
+.hy{font-family:'Syne',sans-serif;font-weight:400;font-size:.8em;display:inline-block;transform:translateY(-.04em)}
+</style>
 </head>
 <body>
 <!-- NAV -->
@@ -387,91 +401,142 @@ section.case-section{padding:6rem 5rem}
 <!-- HERO -->
 <div class="proj-hero">
   <div class="hero-inner">
-    <div class="proj-label">10 · Analytics &amp; BI · E-commerce</div>
-    <h1 class="proj-hero-title">E-commerce Analytics Warehouse</h1>
+    <div class="proj-label">10 · Analytics Engineering · E-commerce</div>
+    <h1 class="proj-hero-title">E<span class="hy">-</span>commerce Analytics Warehouse</h1>
     <p class="proj-hero-sub">An analytics engineering project that turns raw e-commerce tables into tested, documented data models in BigQuery and answers four business questions in a Looker Studio dashboard.</p>
     <div class="hero-links"><a href="https://datastudio.google.com/reporting/00a609b3-6286-4146-8c73-360bb38a0c50" target="_blank" rel="noopener" class="hero-link-btn hero-link-primary">Live dashboard ↗</a><a href="https://github.com/marianunez-data/ecommerce-analytics-warehouse" target="_blank" rel="noopener" class="hero-link-btn hero-link-ghost">GitHub ↗</a></div>
     <div class="kpi-strip k4">
       <div class="kpi-strip-item">
-        <span class="ksi-val blue">8</span>
-        <span class="ksi-label">dbt models</span>
-        <span class="ksi-sub">4 staging views, 4 mart tables</span>
+        <span class="ksi-val blue">+59%</span>
+        <span class="ksi-label">Revenue growth</span>
+        <span class="ksi-sub">driven by order volume, May to Oct</span>
       </div>
       <div class="kpi-strip-item">
         <span class="ksi-val g">20</span>
         <span class="ksi-label">Data tests</span>
-        <span class="ksi-sub">on every dbt build</span>
+        <span class="ksi-sub">run on every build</span>
       </div>
       <div class="kpi-strip-item">
-        <span class="ksi-val gold">4</span>
-        <span class="ksi-label">Business questions</span>
-        <span class="ksi-sub">answered in one dashboard</span>
+        <span class="ksi-val gold">51.4%</span>
+        <span class="ksi-label">Of revenue</span>
+        <span class="ksi-sub">from 26.5% of customers</span>
       </div>
       <div class="kpi-strip-item">
-        <span class="ksi-val ">Keyless</span>
-        <span class="ksi-label">CI</span>
-        <span class="ksi-sub">Workload Identity Federation</span>
+        <span class="ksi-val">0</span>
+        <span class="ksi-label">Stored credentials</span>
+        <span class="ksi-sub">CI/CD with Workload Identity Federation</span>
       </div>
     </div>
   </div>
 </div>
 
+<!-- OVERVIEW -->
+<section class="case-section" style="background:var(--cream)">
+  <div class="content-wrap">
+    <div class="reveal">
+      <div class="case-label">In 30 seconds</div>
+      <h2 class="case-title">Raw data in, <em style="font-style:italic;color:var(--warm)">trusted answers out</em></h2><div style="width:3rem;height:2px;background:var(--ink);margin:1.5rem 0 0"></div>
+    </div>
+    <div class="steps overview reveal">
+      <div class="step"><span class="step-n">01</span><div class="step-t">The problem</div><p class="step-d">An online fashion store is growing fast, but its order data sits in raw tables. Leadership cannot see where growth comes from, whether customers return or who drives revenue.</p></div>
+      <div class="step"><span class="step-n">02</span><div class="step-t">What I built</div><p class="step-d">A data warehouse in BigQuery: SQL models built with dbt, 20 automatic data quality checks and a pipeline that rebuilds and tests everything on every change.</p></div>
+      <div class="step"><span class="step-n">03</span><div class="step-t">The result</div><p class="step-d">One dashboard that answers four business questions, with numbers leadership can rely on because every model behind it is tested.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- QUESTIONS -->
 <section class="case-section" style="background:var(--white)">
   <div class="content-wrap">
     <div class="reveal">
       <div class="case-label">Business questions</div>
-      <h2 class="case-title">Four questions <em style="font-style:italic;color:var(--warm)">leadership asked</em></h2><div style="width:3rem;height:2px;background:var(--ink);margin:1.5rem 0 2rem"></div>
+      <h2 class="case-title">Four questions, <em style="font-style:italic;color:var(--warm)">four clear answers</em></h2><div style="width:3rem;height:2px;background:var(--ink);margin:1.5rem 0 2rem"></div>
     </div>
-    
-    <p class="body-text reveal" style="max-width:780px">An online fashion store is growing fast. Each question is answered by a tested mart and a chart in the dashboard. Click a question to see the answer.</p>
-    <div class="qgrid"><button type="button" class="qcard reveal" aria-expanded="false"><span class="qn">Question 01</span><span class="qt">Is revenue growth coming from more orders or from bigger baskets?</span><span class="qh">Show the answer ↓</span>
-          <span class="qa"><div><span class="qbig">+59%</span><span class="qtxt">From May to October 2026, monthly revenue grew 59% ($230K to $367K) while orders grew 59%. Average order value stayed between $82.75 and $86.00: growth comes from order volume, not basket size.</span></div></span></button><button type="button" class="qcard reveal" aria-expanded="false"><span class="qn">Question 02</span><span class="qt">Do new customers come back after their first purchase?</span><span class="qh">Show the answer ↓</span>
-          <span class="qa"><div><span class="qbig">1.94%</span><span class="qtxt">Across all cohorts since 2019, only 1.94% of customers buy again in their first month. Newer cohorts improve: month-1 retention rose from 2.70% (November 2025) to 8.21% (September 2026).</span></div></span></button><button type="button" class="qcard reveal" aria-expanded="false"><span class="qn">Question 03</span><span class="qt">Which customers carry the revenue, and who is slipping away?</span><span class="qh">Show the answer ↓</span>
-          <span class="qa"><div><span class="qbig">51.4%</span><span class="qtxt">26.5% of customers bring 51.4% of revenue. Champions (12.5%) generate 26.0%; at-risk high-value customers (14.0%) another 25.4%. A win-back campaign should target the 9,238 at-risk high-value customers first.</span></div></span></button><button type="button" class="qcard reveal" aria-expanded="false"><span class="qn">Question 04</span><span class="qt">Which categories drive revenue, and at what margin?</span><span class="qh">Show the answer ↓</span>
-          <span class="qa"><div><span class="qbig">44%</span><span class="qtxt">The top 5 of 26 categories bring 44% of revenue. Outerwear and Coats leads with $994K at a 55.5% margin; Jeans is second ($950K) with the lowest top-5 margin (46.5%).</span></div></span></button></div>
+    <p class="body-text reveal" style="max-width:780px">Each question is answered by a tested mart and a chart in the dashboard. Open a card to see the numbers behind the answer.</p>
+    <div class="qgrid">
+      <button type="button" class="qcard reveal" aria-expanded="false"><span class="qn">Question 01</span><span class="qt">Is revenue growth coming from more orders or from bigger baskets?</span><span class="qbig">+59%</span><span class="qsum">Growth comes from more orders. Basket size stayed flat.</span><span class="qh">See the numbers ↓</span>
+        <span class="qa"><span><span class="qtxt">From May to October 2026, monthly revenue grew 59% ($230K to $367K) and orders grew 59% (2,728 to 4,335). Average order value stayed between $82.75 and $86.00. To keep growing, the store depends on attracting and converting more buyers.</span></span></span></button>
+      <button type="button" class="qcard reveal" aria-expanded="false"><span class="qn">Question 02</span><span class="qt">Do new customers come back after their first purchase?</span><span class="qbig">1.94%</span><span class="qsum">Very few buy again, but newer customers return more often.</span><span class="qh">See the numbers ↓</span>
+        <span class="qa"><span><span class="qtxt">Across all cohorts since 2019, only 1.94% of customers buy again in their first month after purchase, and 1.54% in month 12. Month-1 retention rose from 2.70% (November 2025 cohort) to 8.21% (September 2026 cohort).</span></span></span></button>
+      <button type="button" class="qcard reveal" aria-expanded="false"><span class="qn">Question 03</span><span class="qt">Which customers carry the revenue, and who is slipping away?</span><span class="qbig">51.4%</span><span class="qsum">A quarter of the customers bring half of the revenue.</span><span class="qh">See the numbers ↓</span>
+        <span class="qa"><span><span class="qtxt">Champions (12.5% of customers) generate 26.0% of revenue, and at-risk high-value customers (14.0%) another 25.4%. Together, 26.5% of customers account for 51.4% of revenue. A win-back campaign should target the 9,238 at-risk high-value customers first.</span></span></span></button>
+      <button type="button" class="qcard reveal" aria-expanded="false"><span class="qn">Question 04</span><span class="qt">Which categories drive revenue, and at what margin?</span><span class="qbig">44%</span><span class="qsum">Five of 26 categories bring 44% of revenue, at very different margins.</span><span class="qh">See the numbers ↓</span>
+        <span class="qa"><span><span class="qtxt">Outerwear and Coats leads with $994K at a 55.5% gross margin. Jeans is a close second ($950K) but has the lowest margin in the top 5 (46.5%). Suits and Sport Coats has the highest margin in the top 5 (59.8%).</span></span></span></button>
+    </div>
   </div>
 </section>
+
+<!-- HOW IT WORKS -->
 <section class="case-section" style="background:var(--cream)">
   <div class="content-wrap">
     <div class="reveal">
       <div class="case-label">How it works</div>
       <h2 class="case-title">From raw tables <em style="font-style:italic;color:var(--warm)">to a dashboard</em></h2><div style="width:3rem;height:2px;background:var(--ink);margin:1.5rem 0 2rem"></div>
     </div>
-    <p class="body-text" style="max-width:760px">Raw tables become tested, documented models, and every push rebuilds and tests them in CI. Click a step to see what it does.</p>
+    <p class="body-text" style="max-width:760px">Six steps take the data from source tables to a tested, automated report. Select a step to see what it does.</p>
     <div class="reveal">
-      <div class="stepper gen" style="--n:6" role="tablist" aria-label="Pipeline steps"><button type="button" role="tab" aria-selected="true" aria-controls="stepPanel" data-i="1"><span class="sn">01</span><span class="st">Source</span></button><button type="button" role="tab" aria-selected="false" aria-controls="stepPanel" data-i="2"><span class="sn">02</span><span class="st">Staging</span></button><button type="button" role="tab" aria-selected="false" aria-controls="stepPanel" data-i="3"><span class="sn">03</span><span class="st">Marts</span></button><button type="button" role="tab" aria-selected="false" aria-controls="stepPanel" data-i="4"><span class="sn">04</span><span class="st">Tests</span></button><button type="button" role="tab" aria-selected="false" aria-controls="stepPanel" data-i="5"><span class="sn">05</span><span class="st">Keyless CI</span></button><button type="button" role="tab" aria-selected="false" aria-controls="stepPanel" data-i="6"><span class="sn">06</span><span class="st">Dashboard</span></button></div>
-      <div class="step-panel" id="stepPanel" role="tabpanel" aria-live="polite"><div class="big" id="spN">01</div><div><h3 id="spT">Source</h3><p id="spD">BigQuery public dataset thelook_ecommerce: a synthetic fashion store by Google with orders, order items, users and products. Analysis window January 2019 to October 2026.</p><div class="step-nav"><button type="button" id="spPrev">‹ Previous</button><button type="button" id="spNext">Next ›</button></div></div></div>
+      <div class="stepper gen" style="--n:6" role="tablist" aria-label="Pipeline steps"><button type="button" role="tab" aria-selected="true" aria-controls="stepPanel" data-i="1"><span class="sn">01</span><span class="st">Source</span></button><button type="button" role="tab" aria-selected="false" aria-controls="stepPanel" data-i="2"><span class="sn">02</span><span class="st">Staging</span></button><button type="button" role="tab" aria-selected="false" aria-controls="stepPanel" data-i="3"><span class="sn">03</span><span class="st">Marts</span></button><button type="button" role="tab" aria-selected="false" aria-controls="stepPanel" data-i="4"><span class="sn">04</span><span class="st">Data tests</span></button><button type="button" role="tab" aria-selected="false" aria-controls="stepPanel" data-i="5"><span class="sn">05</span><span class="st">Secure CI/CD</span></button><button type="button" role="tab" aria-selected="false" aria-controls="stepPanel" data-i="6"><span class="sn">06</span><span class="st">Dashboard</span></button></div>
+      <div class="step-panel" id="stepPanel" role="tabpanel" aria-live="polite"><div class="big" id="spN">01</div><div><h3 id="spT">Source</h3><p id="spD"></p><div class="step-nav"><button type="button" id="spPrev">‹ Previous</button><button type="button" id="spNext">Next ›</button></div></div></div>
     </div>
   </div>
 </section>
+
+<!-- DECISIONS -->
 <section class="case-section" style="background:var(--white)">
   <div class="content-wrap">
     <div class="reveal">
-      <div class="case-label">Lineage and dashboard</div>
-      <h2 class="case-title">Tested models, <em style="font-style:italic;color:var(--warm)">one report</em></h2><div style="width:3rem;height:2px;background:var(--ink);margin:1.5rem 0 2rem"></div>
+      <div class="case-label">Key decisions</div>
+      <h2 class="case-title">Choices that make <em style="font-style:italic;color:var(--warm)">the numbers right</em></h2><div style="width:3rem;height:2px;background:var(--ink);margin:1.5rem 0 1rem"></div>
     </div>
-    <p class="body-text reveal" style="max-width:760px">The dbt lineage graph and the Looker Studio dashboard built on the marts. Click either image to enlarge it.</p>
-    <div class="gallery  reveal">
-      <figure>
-        <button type="button" class="gl" data-lb="assets/img/warehouse/lineage.png" data-cap="dbt lineage graph" aria-label="Open dbt lineage graph full size"><img src="assets/img/warehouse/lineage.png" alt="dbt lineage from sources through staging to marts" width="1440" height="423" loading="lazy" decoding="async"/></button>
-        <figcaption><span>01</span>dbt lineage graph</figcaption>
-      </figure>
-      <figure>
-        <button type="button" class="gl" data-lb="assets/img/warehouse/dashboard.png" data-cap="Looker Studio dashboard" aria-label="Open Looker Studio dashboard full size"><img src="assets/img/warehouse/dashboard.png" alt="Looker Studio dashboard with revenue, cohorts, RFM segments and categories" width="1440" height="2304" loading="lazy" decoding="async"/></button>
-        <figcaption><span>02</span>Looker Studio dashboard</figcaption>
-      </figure>
+    <ul class="biz reveal">
+      <li><b>Revenue</b><span>Excludes items with status Cancelled or Returned, so revenue reflects sales the store kept.</span></li>
+      <li><b>Average order value</b><span>Total revenue divided by total orders, not an average of monthly averages, which would give small months the same weight as large ones.</span></li>
+      <li><b>Incomplete month</b><span>November 2026 is still in progress, so trend views stop at October to avoid showing a drop that is not real.</span></li>
+      <li><b>Cohort view</b><span>The retention heatmap starts at month 1. Month 0 is always 100% and would hide the differences between cohorts.</span></li>
+      <li><b>Storage and speed</b><span>Staging models are views, so they cost no storage. Marts are tables, so the dashboard reads small pre-aggregated data.</span></li>
+      <li><b>Security</b><span>CI/CD authenticates to Google Cloud with short-lived tokens through Workload Identity Federation. No long-lived service account key exists, and only this repository can request access.</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- DASHBOARD + LINEAGE -->
+<section class="case-section" style="background:var(--cream)">
+  <div class="content-wrap">
+    <div class="reveal">
+      <div class="case-label">Dashboard and lineage</div>
+      <h2 class="case-title">Tested models, <em style="font-style:italic;color:var(--warm)">one report</em></h2><div style="width:3rem;height:2px;background:var(--ink);margin:1.5rem 0 0"></div>
+    </div>
+    <div class="reveal">
+      <div class="tabs" role="tablist" aria-label="Project views">
+        <button type="button" role="tab" aria-selected="true" data-tab="0">Looker Studio dashboard</button>
+        <button type="button" role="tab" aria-selected="false" data-tab="1">dbt lineage graph</button>
+      </div>
+      <div class="tab-view">
+        <div class="tpane" data-pane="0">
+          <div class="tab-frame dash"><img src="assets/img/warehouse/dashboard.png" alt="Looker Studio dashboard with revenue, cohort retention, RFM segments and top categories" width="1440" height="2304" loading="lazy" decoding="async" data-lb="assets/img/warehouse/dashboard.png" data-cap="Looker Studio dashboard"/></div>
+          <div class="tab-bar"><span>Scorecards, monthly revenue, cohort retention, RFM segments and top categories</span><button type="button" class="open-full" data-open="assets/img/warehouse/dashboard.png">Open full size ↗</button></div>
+        </div>
+        <div class="tpane" data-pane="1" hidden>
+          <div class="tab-frame full"><img src="assets/img/warehouse/lineage.png" alt="dbt lineage graph from four sources through four staging models to four marts and a custom test" width="1440" height="423" loading="lazy" decoding="async" data-lb="assets/img/warehouse/lineage.png" data-cap="dbt lineage graph"/></div>
+          <div class="tab-bar"><span>4 sources → 4 staging views → 4 marts, plus the custom revenue test</span><button type="button" class="open-full" data-open="assets/img/warehouse/lineage.png">Open full size ↗</button></div>
+        </div>
+      </div>
     </div>
   </div>
 </section>
-<section class="case-section" style="background:var(--cream)">
+
+<!-- SQL -->
+<section class="case-section" style="background:var(--white)">
   <div class="content-wrap">
     <div class="reveal">
       <div class="case-label">SQL techniques</div>
       <h2 class="case-title">The SQL <em style="font-style:italic;color:var(--warm)">behind the marts</em></h2><div style="width:3rem;height:2px;background:var(--ink);margin:1.5rem 0 2rem"></div>
     </div>
-    <div class="techs reveal"><div><code>CTEs</code><p>Each model is built in readable steps: filter, aggregate, then calculate.</p></div><div><code>LAG</code><p>Month-over-month growth in the monthly revenue mart.</p></div><div><code>NTILE(5)</code><p>RFM quintiles for recency, frequency and monetary value.</p></div><div><code>RANK() OVER</code><p>Product revenue rank within each category.</p></div><div><code>Cohort logic</code><p>First order month defines the cohort; DATE_DIFF gives months since first order.</p></div><div><code>SAFE_DIVIDE</code><p>Growth and margin ratios return null instead of failing on a zero denominator.</p></div></div><p class="note reveal">Public synthetic dataset thelook_ecommerce by Google, so the findings show the method, not a real company's results. BigQuery sandbox tables expire after 60 days; the dashboard screenshot is the permanent record.</p>
+    <div class="techs reveal"><div><code>CTEs</code><p>Each model is built in readable steps: filter, aggregate, then calculate.</p></div><div><code>LAG</code><p>Month-over-month growth in the monthly revenue mart.</p></div><div><code>NTILE(5)</code><p>RFM quintiles for recency, frequency and monetary value.</p></div><div><code>RANK() OVER</code><p>Product revenue rank within each category.</p></div><div><code>Cohort logic</code><p>The first order month defines the cohort; DATE_DIFF gives months since first order.</p></div><div><code>SAFE_DIVIDE</code><p>Growth and margin ratios return null instead of failing on a zero denominator.</p></div></div>
+    <p class="note reveal">Data: thelook_ecommerce, a public synthetic dataset published by Google. The figures show the method, not the results of a real company.</p>
   </div>
 </section>
+
 <!-- TECH STACK (dark) -->
 <section class="case-section" style="background:var(--ink);padding:6rem 5rem">
   <div class="content-wrap">
@@ -482,15 +547,15 @@ section.case-section{padding:6rem 5rem}
     <div class="stack-cats reveal">
       <div class="stack-cat" style="background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.08)">
         <div class="sc-title" style="color:var(--cream)">Warehouse</div>
-        <div class="sc-tags"><span class="sc-tag" style="background:transparent;border-color:rgba(255,255,255,.12);color:rgba(247,244,238,.6)">SQL (BigQuery)</span><span class="sc-tag" style="background:transparent;border-color:rgba(255,255,255,.12);color:rgba(247,244,238,.6)">dbt Core</span><span class="sc-tag" style="background:transparent;border-color:rgba(255,255,255,.12);color:rgba(247,244,238,.6)">dbt_utils</span></div>
+        <div class="sc-tags"><span class="sc-tag" style="background:transparent;border-color:rgba(255,255,255,.12);color:rgba(247,244,238,.6)">Google Cloud</span><span class="sc-tag" style="background:transparent;border-color:rgba(255,255,255,.12);color:rgba(247,244,238,.6)">BigQuery</span><span class="sc-tag" style="background:transparent;border-color:rgba(255,255,255,.12);color:rgba(247,244,238,.6)">SQL</span><span class="sc-tag" style="background:transparent;border-color:rgba(255,255,255,.12);color:rgba(247,244,238,.6)">dbt Core</span><span class="sc-tag" style="background:transparent;border-color:rgba(255,255,255,.12);color:rgba(247,244,238,.6)">dbt_utils</span></div>
       </div>
       <div class="stack-cat" style="background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.08)">
-        <div class="sc-title" style="color:var(--cream)">Quality &amp; CI</div>
-        <div class="sc-tags"><span class="sc-tag" style="background:transparent;border-color:rgba(255,255,255,.12);color:rgba(247,244,238,.6)">20 data tests</span><span class="sc-tag" style="background:transparent;border-color:rgba(255,255,255,.12);color:rgba(247,244,238,.6)">GitHub Actions</span><span class="sc-tag" style="background:transparent;border-color:rgba(255,255,255,.12);color:rgba(247,244,238,.6)">Workload Identity Federation</span></div>
+        <div class="sc-title" style="color:var(--cream)">Quality &amp; CI/CD</div>
+        <div class="sc-tags"><span class="sc-tag" style="background:transparent;border-color:rgba(255,255,255,.12);color:rgba(247,244,238,.6)">20 dbt data tests</span><span class="sc-tag" style="background:transparent;border-color:rgba(255,255,255,.12);color:rgba(247,244,238,.6)">GitHub Actions</span><span class="sc-tag" style="background:transparent;border-color:rgba(255,255,255,.12);color:rgba(247,244,238,.6)">Workload Identity Federation (OIDC)</span></div>
       </div>
       <div class="stack-cat" style="background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.08)">
         <div class="sc-title" style="color:var(--cream)">Reporting</div>
-        <div class="sc-tags"><span class="sc-tag" style="background:transparent;border-color:rgba(255,255,255,.12);color:rgba(247,244,238,.6)">Looker Studio</span></div>
+        <div class="sc-tags"><span class="sc-tag" style="background:transparent;border-color:rgba(255,255,255,.12);color:rgba(247,244,238,.6)">Looker Studio</span><span class="sc-tag" style="background:transparent;border-color:rgba(255,255,255,.12);color:rgba(247,244,238,.6)">dbt docs (lineage)</span></div>
       </div>
     </div>
   </div>
@@ -505,7 +570,7 @@ section.case-section{padding:6rem 5rem}
   </a>
 </div>
 
-<a class="wa-float" href="https://wa.me/573115728569?text=Hi%20Maria%20Camila%2C%20I%20saw%20your%20portfolio" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></a>
+<a class="wa-float" href="https://wa.me/573009100085?text=Hi%20Maria%20Camila%2C%20I%20saw%20your%20portfolio" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></a>
 
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Image viewer">
   <button class="lb-btn lb-close" type="button" aria-label="Close">✕</button>
@@ -531,17 +596,31 @@ section.case-section{padding:6rem 5rem}
 </script>
 <script>
 (function(){
-  var S=[["Source", "BigQuery public dataset thelook_ecommerce: a synthetic fashion store by Google with orders, order items, users and products. Analysis window January 2019 to October 2026."], ["Staging", "One view per source table: select the needed columns and rename keys. Staging models are views, so they cost no storage."], ["Marts", "Four business-ready tables: monthly revenue, cohort retention, customer value with RFM segments, and product performance with margin and category rank."], ["Tests", "20 data tests on every dbt build: unique and not_null keys, relationships between orders, users and products, a unique cohort grain, and a custom test that fails on negative revenue."], ["Keyless CI", "Every push to main runs dbt build in GitHub Actions against BigQuery. Authentication uses Workload Identity Federation, so no service account key exists anywhere."], ["Dashboard", "A one-page Looker Studio report reads the small pre-aggregated marts instead of scanning raw tables."]], btns=document.querySelectorAll('.stepper button'), cur=1;
+  var S=[["Source","Google's public BigQuery dataset thelook_ecommerce: a synthetic online fashion store with orders, order items, users and products. Trend views cover January 2019 to October 2026; November 2026 is excluded because the month is still in progress."],
+  ["Staging","One view per source table: keep the needed columns and give the keys clear names. Views cost no storage and always read the latest source data."],
+  ["Marts","Four business-ready tables: monthly revenue, cohort retention, customer value with RFM segments, and product performance with margin and category rank."],
+  ["Data tests","20 data tests on every dbt build: unique and not-null keys, relationships between orders, users and products, a unique cohort grain, and a custom test that fails on negative revenue."],
+  ["Secure CI/CD","Every push to main rebuilds the 8 models and runs the 20 tests in GitHub Actions against BigQuery. GitHub authenticates to Google Cloud through Workload Identity Federation with short-lived tokens, so no long-lived service account key is stored anywhere."],
+  ["Dashboard","A one-page Looker Studio report reads the small pre-aggregated marts, so it loads fast and never scans raw tables."]],
+  btns=document.querySelectorAll('.stepper button'), cur=1;
   function go(i){cur=((i-1+S.length)%S.length)+1; btns.forEach(function(b){b.setAttribute('aria-selected',+b.dataset.i===cur)});
     document.getElementById('spN').textContent=(cur<10?'0':'')+cur; document.getElementById('spT').textContent=S[cur-1][0]; document.getElementById('spD').textContent=S[cur-1][1]}
   btns.forEach(function(b){b.addEventListener('click',function(){go(+b.dataset.i)})});
   document.getElementById('spPrev').addEventListener('click',function(){go(cur-1)});
   document.getElementById('spNext').addEventListener('click',function(){go(cur+1)});
+  go(1);
 })();
-</script><script>
 document.querySelectorAll('.qcard').forEach(function(c){c.addEventListener('click',function(){c.setAttribute('aria-expanded',c.getAttribute('aria-expanded')!=='true')})});
-</script>
-<script>
+(function(){
+  var tabs=document.querySelectorAll('.tabs button'), panes=document.querySelectorAll('.tpane');
+  tabs.forEach(function(t){t.addEventListener('click',function(){
+    tabs.forEach(function(x){x.setAttribute('aria-selected',x===t)});
+    panes.forEach(function(p){p.hidden=p.dataset.pane!==t.dataset.tab});
+  })});
+  document.querySelectorAll('.open-full').forEach(function(b){b.addEventListener('click',function(){
+    var img=document.querySelector('[data-lb="'+b.dataset.open+'"]'); if(img) img.click();
+  })});
+})();
 const revEls = document.querySelectorAll('.reveal');
 const obs = new IntersectionObserver((entries) => {
   entries.forEach((e, i) => {

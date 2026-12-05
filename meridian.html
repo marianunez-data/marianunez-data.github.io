@@ -144,6 +144,39 @@ section.case-section{padding:6rem 5rem}
 .ps-title{font-family:'Cormorant Garamond',serif;font-size:1.1rem;font-weight:400;color:var(--ink);margin-bottom:.45rem;line-height:1.2}
 .ps-desc{font-family:'DM Mono',monospace;font-size:.6rem;color:var(--muted);line-height:1.65}
 
+
+/* How it works: question journey */
+.jr{position:relative;display:grid;grid-template-columns:repeat(7,1fr);margin-top:2.5rem;padding-top:.3rem}
+.jr-track{position:absolute;top:1.9rem;left:calc(100%/14);right:calc(100%/14);height:2px;background:var(--border)}
+.jr-fill{position:absolute;left:0;top:0;bottom:0;width:calc(var(--p)*100%);background:var(--warm);transition:width .5s ease}
+.jr-node{position:relative;z-index:1;background:none;border:0;cursor:pointer;font:inherit;color:inherit;display:flex;flex-direction:column;align-items:center;text-align:center;padding:0 .3rem 1.4rem}
+.jr-dot{width:3.2rem;height:3.2rem;border-radius:50%;background:var(--white);border:1.5px solid var(--border);display:flex;align-items:center;justify-content:center;color:var(--muted);transition:all .3s ease}
+.jr-dot svg{width:1.3rem;height:1.3rem}
+.jr-node:hover .jr-dot,.jr-node.done .jr-dot{border-color:var(--warm);color:var(--warm)}
+.jr-node[aria-selected="true"] .jr-dot{background:var(--ink);border-color:var(--ink);color:var(--warm2);transform:scale(1.12);box-shadow:0 0 0 6px rgba(200,169,110,.2)}
+.jr-node:focus-visible{outline:none}.jr-node:focus-visible .jr-dot{outline:2px solid var(--warm);outline-offset:4px}
+.jr-n{font-family:'DM Mono',monospace;font-size:.6rem;letter-spacing:.12em;color:var(--muted);margin-top:.8rem}
+.jr-t{font-family:'Cormorant Garamond',serif;font-size:1.05rem;line-height:1.15;margin-top:.2rem}
+.jr-node[aria-selected="true"] .jr-n{color:var(--warm)}
+.jr-node[aria-selected="true"] .jr-t{font-weight:600}
+.jr-node[aria-selected="true"]::after{content:'';position:absolute;bottom:0;left:50%;transform:translateX(-50%);border:9px solid transparent;border-bottom-color:var(--ink)}
+.jr-panel{background:var(--ink);color:var(--cream);display:grid;grid-template-columns:1.15fr 1fr;min-height:21rem}
+.jr-left{padding:2.4rem 2.6rem;border-right:1px solid rgba(247,244,238,.1)}
+.jr-right{padding:2.4rem 2.6rem;background:rgba(255,255,255,.03);display:flex;flex-direction:column}
+.jr-right .step-nav{margin-top:auto;padding-top:1.6rem}
+.jr-sw{transition:opacity .18s ease,transform .18s ease}.jr-sw.out{opacity:0;transform:translateY(6px)}
+.jr-kicker{font-family:'DM Mono',monospace;font-size:.6rem;letter-spacing:.16em;text-transform:uppercase;color:var(--warm2);margin-bottom:1rem}
+.jr-q{font-family:'Cormorant Garamond',serif;font-size:2.1rem;font-weight:400;font-style:italic;line-height:1.15;margin-bottom:.9rem}
+.jr-plain{font-size:.95rem;line-height:1.75;color:rgba(247,244,238,.8);max-width:52ch}
+.jr-kpi{display:flex;align-items:baseline;flex-wrap:wrap;gap:.4rem 1rem;margin-top:1.6rem;padding-top:1.3rem;border-top:1px solid rgba(247,244,238,.1)}
+.jr-kv{font-family:'DM Mono',monospace;font-size:2.3rem;font-weight:500;color:var(--warm2);line-height:1}
+.jr-ks{font-size:.82rem;line-height:1.5;color:rgba(247,244,238,.6);max-width:30ch}
+.jr-tech{font-size:.87rem;line-height:1.8;color:rgba(247,244,238,.66)}
+.jr-chips{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:1.2rem}
+.jr-chips span{font-family:'DM Mono',monospace;font-size:.6rem;letter-spacing:.04em;padding:.3rem .7rem;border:1px solid rgba(247,244,238,.18);color:rgba(247,244,238,.72)}
+@media(max-width:900px){.jr-panel{grid-template-columns:1fr}.jr-left{border-right:0;border-bottom:1px solid rgba(247,244,238,.1)}.jr-t{font-size:.9rem}}
+@media(max-width:700px){.jr-dot{width:2.4rem;height:2.4rem}.jr-dot svg{width:1rem;height:1rem}.jr-track{top:1.5rem}.jr-t{display:none}.jr-node{padding:0 0 1.2rem}.jr-left,.jr-right{padding:1.8rem 1.4rem}.jr-q{font-size:1.7rem}.jr-kv{font-size:1.9rem}.jr-node[aria-selected="true"] .jr-dot{box-shadow:0 0 0 4px rgba(200,169,110,.2)}}
+
 /* ── TECH STACK ──────────────────────────────── */
 .stack-detail{background:var(--cream)}
 .stack-cats{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
@@ -367,6 +400,20 @@ section.case-section{padding:6rem 5rem}
 @media(max-width:1100px){.scen-grid{grid-template-columns:repeat(2,1fr)}.scen-panel{grid-template-columns:1fr 1fr}.techs{grid-template-columns:1fr 1fr}}
 @media(max-width:700px){.cmp,.tnums,.qgrid,.techs{grid-template-columns:1fr}.elx-out{grid-template-columns:1fr 1fr}.scen-panel{grid-template-columns:1fr;padding:1.5rem 1.3rem}.biz li{grid-template-columns:1fr;gap:.3rem}.elx,.tpanels{padding:1.5rem 1.2rem}.seg{display:flex}.seg button{flex:1;padding:.65rem .6rem}.scen .t{min-height:0}}
 .wa-float{position:fixed;right:20px;bottom:calc(20px + env(safe-area-inset-bottom));z-index:150;width:56px;height:56px;border-radius:50%;background:#25D366;color:#FFFFFF;display:flex;align-items:center;justify-content:center;text-decoration:none;box-shadow:0 6px 20px rgba(13,13,13,.22),0 2px 6px rgba(13,13,13,.12);transition:transform .25s,box-shadow .25s,opacity .3s}.wa-float:hover,.wa-float:focus-visible{transform:scale(1.06);box-shadow:0 10px 26px rgba(13,13,13,.28),0 3px 8px rgba(13,13,13,.14)}.wa-float svg{width:28px;height:28px}.wa-float::before{content:"Chat on WhatsApp";position:absolute;right:calc(100% + 12px);top:50%;transform:translate(6px,-50%);background:#0D0D0D;color:#F7F4EE;font-family:"DM Mono",monospace;font-size:11px;letter-spacing:.04em;white-space:nowrap;padding:6px 10px;border-radius:3px;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}.wa-float:hover::before,.wa-float:focus-visible::before{opacity:1;transform:translate(0,-50%)}@media (max-width:639px){.wa-float{width:52px;height:52px;right:14px;bottom:calc(14px + env(safe-area-inset-bottom))}.wa-float svg{width:26px;height:26px}.wa-float::before{display:none}body{padding-bottom:84px}}</style>
+<style>
+/* In 30 seconds */
+.t30-sec{border-bottom:1px solid var(--border)}
+.t30{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);border:1px solid var(--border);margin-top:2.2rem}
+.t30>div{background:var(--white);padding:1.9rem 1.7rem 1.8rem;position:relative}
+.t30-sec.alt .t30>div{background:#FBF9F5}
+.t30>div::before{content:'';position:absolute;left:0;top:0;width:0;height:3px;background:var(--warm);transition:width .45s ease}
+.t30>div:hover::before{width:100%}
+.t30 .n{display:block;font-family:'DM Mono',monospace;font-size:1.5rem;font-weight:500;color:var(--warm);line-height:1;margin-bottom:.9rem}
+.t30 .t{display:block;font-family:'Cormorant Garamond',serif;font-size:1.45rem;font-weight:500;line-height:1.2;color:var(--ink);margin-bottom:.55rem}
+.t30 p{font-family:'Syne',sans-serif;font-size:.92rem;line-height:1.72;color:#4A4844;margin:0}
+.t30 p b{color:var(--ink);font-weight:600}
+@media(max-width:900px){.t30{grid-template-columns:1fr}.t30>div{padding:1.5rem 1.3rem}}
+</style>
 </head>
 <body>
 <!-- NAV -->
@@ -387,9 +434,9 @@ section.case-section{padding:6rem 5rem}
 <!-- HERO -->
 <div class="proj-hero">
   <div class="hero-inner">
-    <div class="proj-label">01 · Machine Learning · Analytics &amp; BI · Banking</div>
+    <div class="proj-label">01 · Machine Learning · Analytics &amp; BI · Financial Services</div>
     <h1 class="proj-hero-title">Meridian Risk Intelligence</h1>
-    <p class="proj-hero-sub">Credit, fraud and supplier risk analytics for a lending book, from raw public data to a tested SQL warehouse, bank-standard models, a recession stress test and a guarded AI analyst.</p>
+    <p class="proj-hero-sub">Credit, fraud and supplier risk analytics for a mid-size financial services company, from raw public data to a tested SQL warehouse, bank-standard models, a recession stress test and a guarded AI analyst.</p>
     <div class="hero-links"><a href="https://meridian-risk-intelligence.streamlit.app" target="_blank" rel="noopener" class="hero-link-btn hero-link-primary">Live demo ↗</a><a href="https://github.com/marianunez-data/meridian-risk-intelligence" target="_blank" rel="noopener" class="hero-link-btn hero-link-ghost">GitHub ↗</a></div>
     <div class="kpi-strip">
       <div class="kpi-strip-item">
@@ -421,6 +468,21 @@ section.case-section{padding:6rem 5rem}
   </div>
 </div>
 
+<!-- IN 30 SECONDS -->
+<section class="case-section t30-sec" style="background:var(--cream)">
+  <div class="content-wrap">
+    <div class="reveal">
+      <div class="case-label">In 30 seconds</div>
+      <h2 class="case-title">The project <em style="font-style:italic;color:var(--warm)">at a glance</em></h2>
+    </div>
+    <div class="t30 reveal">
+      <div><span class="n">01</span><span class="t">The problem</span><p>A lender has to decide who gets a loan, how much money to set aside for losses, what a recession would cost and how much fraud it can stop. Meridian Capital is a case-study lender built on public data.</p></div>
+      <div><span class="n">02</span><span class="t">What I built</span><p>A risk platform on <b>14.5M</b> public records: a tested SQL warehouse, credit and fraud models, a recession stress test and an AI analyst that can only read data.</p></div>
+      <div><span class="n">03</span><span class="t">The result</span><p>The credit model ranks risk better than Lending Club's own grade (Gini <b>0.401</b> vs 0.378), and the fraud model stops <b>97%</b> of fraud value, against 1% for the current rules.</p></div>
+    </div>
+  </div>
+</section>
+
 <section class="case-section" style="background:var(--white)">
   <div class="content-wrap">
     <div class="reveal">
@@ -430,16 +492,16 @@ section.case-section{padding:6rem 5rem}
     
     <div class="two-col">
       <div class="reveal">
-        <p class="body-text">Meridian Capital is a fictional mid-size lender built on real public data. It runs three businesses, and each has a risk question the board wants answered.</p>
+        <p class="body-text">Meridian Capital is a mid-size lender built on 14.5M public records. It runs three businesses, and each has a risk question the board wants answered.</p>
         <ul class="biz">
-          <li><b>Consumer loans</b>Lending Club, 2.26M loans, 2007 to 2018: who will default, how much will we lose, what would a recession cost, and which loans should our capital fund?</li>
-          <li><b>Mobile payments</b>PaySim, 6.36M transactions: how much fraud can we stop, net of the cost of reviewing alerts?</li>
-          <li><b>Supplier finance</b>SEC filings, 1,351 US companies: which suppliers could fail, and how much spend is exposed?</li>
+          <li><b>Consumer loans</b>Lending Club, a US online lending platform: 2.26M personal loans, 2007 to 2018. Who will default, how much will we lose, what would a recession cost, and which loans should our capital fund?</li>
+          <li><b>Mobile payments</b>PaySim, a public simulation of 6.36M mobile money transactions, converted to USD. How much fraud can we stop, net of the cost of reviewing alerts?</li>
+          <li><b>Supplier finance</b>SEC EDGAR, the annual financial reports of 1,351 US listed companies. Which suppliers could fail, and how much spend is exposed?</li>
         </ul>
       </div>
       <div class="reveal">
-        <div class="mission-block"><p>Every credit result is <strong>out of time</strong>: models trained on loans issued 2012 to 2014 and judged once on 2016 loans they never saw. A random split would let the model see the future it is judged on.</p></div>
-        <p class="body-text">Business rules live in SQL, anything fitted on data is fitted on train only, and the challenger is selected on profit at a fixed capital budget, not only on AUC.</p>
+        <div class="mission-block"><p><strong>Tested the way a bank would use it.</strong> The models learn from loans issued 2012 to 2014 and are scored once on 2016 loans they never saw, just as a bank applies a model to next year's applicants. This is called out-of-time validation. Mixing the years at random would let the model peek at the future and look better than it really is.</p></div>
+        <p class="body-text">Business rules live in SQL, every model setting is learned from the training years only, and the winning model is chosen by the profit it earns with a fixed budget, not only by a statistical score.</p>
       </div>
     </div>
   </div>
@@ -451,14 +513,14 @@ section.case-section{padding:6rem 5rem}
       <h2 class="case-title">Lending Club grade <em style="font-style:italic;color:var(--warm)">or our model?</em></h2><div style="width:3rem;height:2px;background:var(--ink);margin:1.5rem 0 2rem"></div>
     </div>
     
-    <p class="body-text reveal" style="max-width:780px">Capital for half of the 2016 loan flow (USD 3.20B). Each strategy funds the loans with the highest expected profit by its own risk estimate. Switch the strategy to compare.</p>
+    <p class="body-text reveal" style="max-width:780px">Lending Club gives every loan a grade from A (safest) to G (riskiest). That grade is the benchmark our model has to beat. Capital for half of the 2016 loan flow (USD 3.20B). Each strategy funds the loans with the highest expected profit by its own risk estimate. Switch the strategy to compare.</p>
     <div class="reveal">
       <div class="seg" id="merSeg" role="group" aria-label="Loan selection strategy">
         <button type="button" data-k="lc" aria-pressed="false">Lending Club grade</button>
         <button type="button" data-k="me" aria-pressed="true">Our model</button>
       </div>
       <div class="cmp" aria-live="polite">
-        <div><span class="v" id="m_dr" style="color:var(--red)">16.8%</span><span class="l">Default rate</span><span class="s">Share of funded loans that default</span><div class="bar"><i id="b_dr" style="width:80%;background:var(--red)"></i></div></div>
+        <div><span class="v" id="m_dr" style="color:var(--red)">16.8%</span><span class="l">Default rate</span><span class="s">Share of funded loans that default within 24 months</span><div class="bar"><i id="b_dr" style="width:80%;background:var(--red)"></i></div></div>
         <div><span class="v" id="m_p" style="color:var(--green)">USD 475.0M</span><span class="l">Profit</span><span class="s">Same capital deployed</span><div class="bar"><i id="b_p" style="width:100%;background:var(--green)"></i></div></div>
         <div><span class="v" id="m_n">193,521</span><span class="l">Loans funded</span><span class="s">Within the same USD 3.20B budget</span></div>
       </div>
@@ -470,12 +532,15 @@ section.case-section{padding:6rem 5rem}
   <div class="content-wrap">
     <div class="reveal">
       <div class="case-label">How it works</div>
-      <h2 class="case-title">From raw data <em style="font-style:italic;color:var(--warm)">to decisions</em></h2><div style="width:3rem;height:2px;background:var(--ink);margin:1.5rem 0 2rem"></div>
+      <h2 class="case-title">Seven questions, <em style="font-style:italic;color:var(--warm)">one pipeline</em></h2><div style="width:3rem;height:2px;background:var(--ink);margin:1.5rem 0 2rem"></div>
     </div>
-    <p class="body-text" style="max-width:760px">One pipeline from raw public files to decisions, each layer tested before the next one runs. Click a step to see what it does.</p>
+    <p class="body-text" style="max-width:760px">Each step answers one business question and feeds the next. Pick a step to see the answer in plain words and how it was built.</p>
     <div class="reveal">
-      <div class="stepper gen" style="--n:7" role="tablist" aria-label="Pipeline steps"><button type="button" role="tab" aria-selected="true" aria-controls="stepPanel" data-i="1"><span class="sn">01</span><span class="st">SQL warehouse</span></button><button type="button" role="tab" aria-selected="false" aria-controls="stepPanel" data-i="2"><span class="sn">02</span><span class="st">PD model</span></button><button type="button" role="tab" aria-selected="false" aria-controls="stepPanel" data-i="3"><span class="sn">03</span><span class="st">Expected loss</span></button><button type="button" role="tab" aria-selected="false" aria-controls="stepPanel" data-i="4"><span class="sn">04</span><span class="st">Stress test</span></button><button type="button" role="tab" aria-selected="false" aria-controls="stepPanel" data-i="5"><span class="sn">05</span><span class="st">Profit-based selection</span></button><button type="button" role="tab" aria-selected="false" aria-controls="stepPanel" data-i="6"><span class="sn">06</span><span class="st">Fraud detection</span></button><button type="button" role="tab" aria-selected="false" aria-controls="stepPanel" data-i="7"><span class="sn">07</span><span class="st">AI analyst</span></button></div>
-      <div class="step-panel" id="stepPanel" role="tabpanel" aria-live="polite"><div class="big" id="spN">01</div><div><h3 id="spT">SQL warehouse</h3><p id="spD">Four public sources (Lending Club, PaySim, SEC and FRED) land in a DuckDB warehouse built with dbt: bronze, silver and a gold star schema, guarded by 43 dbt tests. A test fails the build if a post-origination field ever reaches the modelling table.</p><div class="step-nav"><button type="button" id="spPrev">‹ Previous</button><button type="button" id="spNext">Next ›</button></div></div></div>
+      <div class="jr" id="jr" role="tablist" aria-label="Pipeline steps" style="--p:0"><div class="jr-track" aria-hidden="true"><i class="jr-fill"></i></div><button type="button" class="jr-node" role="tab" aria-selected="true" aria-controls="jrPanel" data-i="1"><span class="jr-dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg></span><span class="jr-n">01</span><span class="jr-t">Data warehouse</span></button><button type="button" class="jr-node" role="tab" aria-selected="false" aria-controls="jrPanel" data-i="2"><span class="jr-dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg></span><span class="jr-n">02</span><span class="jr-t">Default model</span></button><button type="button" class="jr-node" role="tab" aria-selected="false" aria-controls="jrPanel" data-i="3"><span class="jr-dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg></span><span class="jr-n">03</span><span class="jr-t">Expected loss</span></button><button type="button" class="jr-node" role="tab" aria-selected="false" aria-controls="jrPanel" data-i="4"><span class="jr-dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4v16h18"/><path d="M6 8l4 4 3-2 6 7"/><path d="M19 13v4h-4"/></svg></span><span class="jr-n">04</span><span class="jr-t">Stress test</span></button><button type="button" class="jr-node" role="tab" aria-selected="false" aria-controls="jrPanel" data-i="5"><span class="jr-dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16M6 20h12M4 7h16"/><path d="M6 7l-3 6a3 3 0 006 0z"/><path d="M18 7l-3 6a3 3 0 006 0z"/></svg></span><span class="jr-n">05</span><span class="jr-t">Loan selection</span></button><button type="button" class="jr-node" role="tab" aria-selected="false" aria-controls="jrPanel" data-i="6"><span class="jr-dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 9h18"/><path d="M12 12v3"/><circle cx="12" cy="17" r=".7" fill="currentColor"/></svg></span><span class="jr-n">06</span><span class="jr-t">Fraud detection</span></button><button type="button" class="jr-node" role="tab" aria-selected="false" aria-controls="jrPanel" data-i="7"><span class="jr-dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg></span><span class="jr-n">07</span><span class="jr-t">AI analyst</span></button></div>
+      <div class="jr-panel" id="jrPanel" role="tabpanel" aria-live="polite">
+        <div class="jr-left jr-sw"><div class="jr-kicker">Step <span id="jrN">01</span> of 07 · The business question</div><h3 class="jr-q" id="jrQ"></h3><p class="jr-plain" id="jrPlain"></p><div class="jr-kpi"><span class="jr-kv" id="jrKv"></span><span class="jr-ks" id="jrKs"></span></div></div>
+        <div class="jr-right jr-sw"><div class="jr-kicker">Under the hood</div><p class="jr-tech" id="jrTech"></p><div class="jr-chips" id="jrChips"></div><div class="step-nav"><button type="button" id="jrPrev">‹ Previous</button><button type="button" id="jrNext">Next ›</button></div></div>
+      </div>
     </div>
   </div>
 </section>
@@ -526,7 +591,7 @@ section.case-section{padding:6rem 5rem}
         <button type="button" class="gl" data-lb="assets/img/meridian/dashboard_supplier_risk.png" data-cap="Supplier risk" aria-label="Open Supplier risk full size"><img src="assets/img/meridian/dashboard_supplier_risk.png" alt="Supplier risk tiers and spend exposure" width="1440" height="900" loading="lazy" decoding="async"/></button>
         <figcaption><span>06</span>Supplier risk</figcaption>
       </figure>
-    </div><p class="note reveal">Public data: Lending Club, PaySim, SEC EDGAR and FRED. Meridian Capital is a fictional company; figures illustrate the methods.</p>
+    </div><p class="note reveal">Public data: Lending Club (US personal loans), PaySim (mobile payments), SEC EDGAR (company financial reports) and FRED (US economic data). Meridian Capital is a case-study company; figures illustrate the methods.</p>
   </div>
 </section>
 <!-- TECH STACK (dark) -->
@@ -562,7 +627,7 @@ section.case-section{padding:6rem 5rem}
   </a>
 </div>
 
-<a class="wa-float" href="https://wa.me/573115728569?text=Hi%20Maria%20Camila%2C%20I%20saw%20your%20portfolio" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></a>
+<a class="wa-float" href="https://wa.me/573009100085?text=Hi%20Maria%20Camila%2C%20I%20saw%20your%20portfolio" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></a>
 
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Image viewer">
   <button class="lb-btn lb-close" type="button" aria-label="Close">✕</button>
@@ -588,12 +653,24 @@ section.case-section{padding:6rem 5rem}
 </script>
 <script>
 (function(){
-  var S=[["SQL warehouse", "Four public sources (Lending Club, PaySim, SEC and FRED) land in a DuckDB warehouse built with dbt: bronze, silver and a gold star schema, guarded by 43 dbt tests. A test fails the build if a post-origination field ever reaches the modelling table."], ["PD model", "A 16-variable WoE scorecard and a LightGBM challenger with monotonic constraints, trained on 2012 to 2014 loans and judged once on 2016 loans. The challenger reaches a Gini of 0.401 out of time, against 0.378 for Lending Club's own grade."], ["Expected loss", "PD x LGD x EAD gives a provision of USD 1.30B for the live book, 13.7% of USD 9.48B outstanding. The backtest flags under-reserving in grades D to G."], ["Stress test", "A macro satellite model links default rates to unemployment. A 2008-style recession (10% unemployment) raises expected loss to USD 2.97B: a USD 1.68B stress capital buffer."], ["Profit-based selection", "Models are judged in dollars. With capital for half of the 2016 loan flow, funding by the challenger's expected profit earns USD 475.0M: USD 14.9M more than Lending Club's grade and USD 195.5M more than no model."], ["Fraud detection", "On 6.36M PaySim transactions, today's rule engine stops 1% of fraud value. A LightGBM model with no balance data stops 97%, saving USD 50.6M in 14 days net of review cost."], ["AI analyst", "A text-to-SQL agent over the governed warehouse, read-only and guarded by a SQL parser. It blocked 10 of 10 injection-style attacks and is scored on a 16-question execution-accuracy evaluation."]], btns=document.querySelectorAll('.stepper button'), cur=1;
-  function go(i){cur=((i-1+S.length)%S.length)+1; btns.forEach(function(b){b.setAttribute('aria-selected',+b.dataset.i===cur)});
-    document.getElementById('spN').textContent=(cur<10?'0':'')+cur; document.getElementById('spT').textContent=S[cur-1][0]; document.getElementById('spD').textContent=S[cur-1][1]}
+  var S=[
+  {q:"Can we trust the data?",plain:"All raw data is cleaned and organised in one place. Automatic checks stop the build if anything is wrong, for example information a lender would not have when it approves a loan.",kv:"43 tests",ks:"guarding 14.5M records from 4 public sources",tech:"Lending Club, PaySim, SEC EDGAR and FRED land in a DuckDB warehouse built with dbt: bronze, silver and a gold star schema. A test fails the build if a post-origination field ever reaches the modelling table.",chips:["SQL","DuckDB","dbt","Star schema"]},
+  {q:"Who will not pay back?",plain:"A model gives every applicant a probability of default. On loans it never saw, it ranks risk better than Lending Club's own A to G grade.",kv:"0.401",ks:"Gini on unseen 2016 loans, vs 0.378 for Lending Club's grade (0 is random, 1 is perfect)",tech:"A 16-variable WoE scorecard and a LightGBM challenger with monotonic constraints, so risk always moves in the direction a credit officer expects. Trained on 2012 to 2014 loans, judged once on 2016 loans, explained with SHAP.",chips:["WoE scorecard","LightGBM","SHAP","Out-of-time test"]},
+  {q:"How much money should we set aside?",plain:"Chance of default, times the share of the loan we would lose, times the amount still owed. Added up across the book, that is the reserve the lender needs today.",kv:"USD 1.30B",ks:"provision, 13.7% of USD 9.48B outstanding",tech:"PD x LGD x EAD at loan level for the live book. The backtest compares predicted and realised losses by grade and flags under-reserving in grades D to G.",chips:["PD x LGD x EAD","Backtesting"]},
+  {q:"What if a recession hits?",plain:"Using US credit card losses since 1985, the model shows how losses grow when unemployment rises. In a 2008-style recession they more than double.",kv:"USD 1.68B",ks:"extra capital buffer, with losses rising to USD 2.97B",tech:"A macro satellite model links FRED charge-off rates to unemployment and applies each scenario to the live book. Severely adverse scenario: 10% unemployment.",chips:["FRED","Satellite model","Scenarios"]},
+  {q:"Which loans should we fund?",plain:"With the same budget, choosing loans by the model's expected profit earns more money and funds more loans, with fewer defaults.",kv:"+USD 14.9M",ks:"vs Lending Club's grade, same USD 3.20B budget",tech:"Models are judged in dollars, not only by AUC. Each strategy ranks the 2016 loan flow by expected profit and funds loans until half the capital is used. The challenger earns USD 475.0M, USD 195.5M more than funding at random.",chips:["Expected profit","Capital budget","Champion vs challenger"]},
+  {q:"How much fraud can we stop?",plain:"A model flags suspicious mobile payments before the money leaves. Today's rules catch almost none of the stolen value.",kv:"97%",ks:"of fraud value stopped, vs 1% for current rules",tech:"LightGBM on 6.36M PaySim transactions without balance fields, which would leak the answer. The alert threshold is set on cost: each review costs USD 30, and the model saves USD 50.6M in 14 days net of that cost.",chips:["LightGBM","Cost-based threshold","PaySim"]},
+  {q:"Can managers just ask?",plain:"A manager types a question in plain English and gets the answer with the SQL and data behind it, so every number can be checked.",kv:"10 / 10",ks:"injection-style attacks blocked",tech:"A text-to-SQL agent over the governed warehouse. It is read-only, every query passes a SQL parser guard, and it runs on Gemini with Groq as backup. It is scored on a 16-question execution-accuracy evaluation.",chips:["Text-to-SQL","Gemini / Groq","sqlglot guard"]}];
+  var jr=document.getElementById('jr'), btns=jr.querySelectorAll('.jr-node'), sw=document.querySelectorAll('.jr-sw'), cur=1, $=function(id){return document.getElementById(id)};
+  function fill(){var d=S[cur-1];$('jrN').textContent='0'+cur;$('jrQ').textContent=d.q;$('jrPlain').textContent=d.plain;$('jrKv').textContent=d.kv;$('jrKs').textContent=d.ks;$('jrTech').textContent=d.tech;$('jrChips').innerHTML=d.chips.map(function(c){return '<span>'+c+'</span>'}).join('')}
+  function go(i,focus){cur=((i-1+S.length)%S.length)+1;
+    btns.forEach(function(b){var n=+b.dataset.i;b.setAttribute('aria-selected',n===cur);b.tabIndex=n===cur?0:-1;b.classList.toggle('done',n<cur)});
+    jr.style.setProperty('--p',(cur-1)/(S.length-1)); if(focus) btns[cur-1].focus();
+    sw.forEach(function(e){e.classList.add('out')}); setTimeout(function(){fill();sw.forEach(function(e){e.classList.remove('out')})},180)}
   btns.forEach(function(b){b.addEventListener('click',function(){go(+b.dataset.i)})});
-  document.getElementById('spPrev').addEventListener('click',function(){go(cur-1)});
-  document.getElementById('spNext').addEventListener('click',function(){go(cur+1)});
+  jr.addEventListener('keydown',function(e){if(e.key==='ArrowRight'){e.preventDefault();go(cur+1,true)} if(e.key==='ArrowLeft'){e.preventDefault();go(cur-1,true)}});
+  $('jrPrev').addEventListener('click',function(){go(cur-1)}); $('jrNext').addEventListener('click',function(){go(cur+1)});
+  fill(); go(1);
 })();
 </script><script>
 (function(){

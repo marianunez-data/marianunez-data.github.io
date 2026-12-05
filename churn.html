@@ -221,6 +221,27 @@ section.case-section{padding:6rem 5rem}
 </style>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='8' fill='%230D0D0D'/%3E%3Ctext x='32' y='46' font-family='Georgia,serif' font-size='40' fill='%23E8C87A' text-anchor='middle'%3EM%3C/text%3E%3C/svg%3E"/>
 <style>.wa-float{position:fixed;right:20px;bottom:calc(20px + env(safe-area-inset-bottom));z-index:150;width:56px;height:56px;border-radius:50%;background:#25D366;color:#FFFFFF;display:flex;align-items:center;justify-content:center;text-decoration:none;box-shadow:0 6px 20px rgba(13,13,13,.22),0 2px 6px rgba(13,13,13,.12);transition:transform .25s,box-shadow .25s,opacity .3s}.wa-float:hover,.wa-float:focus-visible{transform:scale(1.06);box-shadow:0 10px 26px rgba(13,13,13,.28),0 3px 8px rgba(13,13,13,.14)}.wa-float svg{width:28px;height:28px}.wa-float::before{content:"Chat on WhatsApp";position:absolute;right:calc(100% + 12px);top:50%;transform:translate(6px,-50%);background:#0D0D0D;color:#F7F4EE;font-family:"DM Mono",monospace;font-size:11px;letter-spacing:.04em;white-space:nowrap;padding:6px 10px;border-radius:3px;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}.wa-float:hover::before,.wa-float:focus-visible::before{opacity:1;transform:translate(0,-50%)}@media (max-width:639px){.wa-float{width:52px;height:52px;right:14px;bottom:calc(14px + env(safe-area-inset-bottom))}.wa-float svg{width:26px;height:26px}.wa-float::before{display:none}body{padding-bottom:84px}}@media(max-width:600px){nav .nav-right .nav-pill.ghost,nav .nav-right>div{display:none!important}nav .nav-right{gap:.6rem}}</style>
+<style>
+/* In 30 seconds */
+.t30-sec{border-bottom:1px solid var(--border)}
+.t30{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);border:1px solid var(--border);margin-top:2.2rem}
+.t30>div{background:var(--white);padding:1.9rem 1.7rem 1.8rem;position:relative}
+.t30-sec.alt .t30>div{background:#FBF9F5}
+.t30>div::before{content:'';position:absolute;left:0;top:0;width:0;height:3px;background:var(--warm);transition:width .45s ease}
+.t30>div:hover::before{width:100%}
+.t30 .n{display:block;font-family:'DM Mono',monospace;font-size:1.5rem;font-weight:500;color:var(--warm);line-height:1;margin-bottom:.9rem}
+.t30 .t{display:block;font-family:'Cormorant Garamond',serif;font-size:1.45rem;font-weight:500;line-height:1.2;color:var(--ink);margin-bottom:.55rem}
+.t30 p{font-family:'Syne',sans-serif;font-size:.92rem;line-height:1.72;color:#4A4844;margin:0}
+.t30 p b{color:var(--ink);font-weight:600}
+@media(max-width:900px){.t30{grid-template-columns:1fr}.t30>div{padding:1.5rem 1.3rem}}
+</style>
+<style>
+.th-sum{display:grid;grid-template-columns:repeat(2,minmax(0,220px));gap:1px;background:var(--border);border:1px solid var(--border);margin-top:1rem;width:fit-content;max-width:100%}
+.th-sum>div{background:var(--white);padding:1.1rem 1.3rem}
+.th-sum b{display:block;font-family:'DM Mono',monospace;font-size:1.7rem;font-weight:500;line-height:1.1;transition:opacity .2s}
+.th-sum span{display:block;font-family:'DM Mono',monospace;font-size:.6rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted,#8A8680);margin-top:.45rem}
+@media(max-width:700px){.th-sum{grid-template-columns:1fr 1fr;width:100%}}
+</style>
 </head>
 <body>
 
@@ -290,6 +311,21 @@ section.case-section{padding:6rem 5rem}
     </div>
   </div>
 </div>
+
+<!-- IN 30 SECONDS -->
+<section class="case-section t30-sec" style="background:var(--cream)">
+  <div class="content-wrap">
+    <div class="reveal">
+      <div class="case-label">In 30 seconds</div>
+      <h2 class="case-title">Who will leave, <em style="font-style:italic;color:var(--warm)">and is it worth calling them?</em></h2>
+    </div>
+    <div class="t30 reveal">
+      <div><span class="n">01</span><span class="t">The problem</span><p>Interconnect, a telecom company, loses <b>26.5%</b> of its customers, and winning a new customer costs 5 to 7 times more than keeping one. The retention team needed to know who is about to leave.</p></div>
+      <div><span class="n">02</span><span class="t">What I built</span><p>A model that scores every customer's risk of leaving, served through an API and a live dashboard. Its decision threshold is chosen for profit, not only for accuracy.</p></div>
+      <div><span class="n">03</span><span class="t">The result</span><p><b>3 in 4</b> customers it flags really are about to leave, and the retention campaign earns <b>$1,617</b> per test group of 705 customers instead of a <b>$12,903</b> loss when nothing is done.</p></div>
+    </div>
+  </div>
+</section>
 
 <!-- OVERVIEW -->
 <section class="case-section" style="background:var(--white)">
@@ -371,6 +407,10 @@ section.case-section{padding:6rem 5rem}
         <button type="button" data-th="50" aria-pressed="false">Default threshold θ=0.50</button>
         <button type="button" data-th="41" aria-pressed="true">Optimized θ=0.41</button>
       </div><span class="th-lift on" aria-live="polite"><b>+371%</b> net ROI vs θ=0.50 ($343 → $1,617)</span>
+      <div class="th-sum" aria-live="polite">
+        <div><b style="color:var(--green)" data-v50="117" data-v41="130">130</b><span>Customers retained</span></div>
+        <div><b style="color:var(--green)" data-v50="$343" data-v41="$1,617">$1,617</b><span>Net ROI, test cohort</span></div>
+      </div>
     </div>
     <div class="roi-board reveal">
       <div class="roi-cell">
@@ -551,6 +591,6 @@ if (shapGrid) {
   btns.forEach(function(b){b.addEventListener('click',function(){set(b.dataset.th)})});
 })();
 </script>
-<a class="wa-float" href="https://wa.me/573115728569?text=Hi%20Maria%20Camila%2C%20I%20saw%20your%20portfolio" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></a>
+<a class="wa-float" href="https://wa.me/573009100085?text=Hi%20Maria%20Camila%2C%20I%20saw%20your%20portfolio" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></a>
 </body>
 </html>

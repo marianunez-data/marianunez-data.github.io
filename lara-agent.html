@@ -4,6 +4,10 @@
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
 <title>LARA, Intelligent Internal Support Agent | Maria Camila Gonzalez Nuñez</title>
+<meta name="description" content="Bilingual AI agent for e-commerce support: policy answers with citations, every sales figure computed by code, an automated weekly BI report. 17/18 on a judged evaluation, $0.13 in measured cost."/>
+<meta property="og:title" content="LARA, Intelligent Internal Support Agent | Maria Camila Gonzalez Nuñez"/>
+<meta property="og:description" content="Bilingual AI agent for e-commerce support: policy answers with citations, every sales figure computed by code, an automated weekly BI report. 17/18 on a judged evaluation, $0.13 in measured cost."/>
+<meta property="og:image" content="https://marianunez-data.github.io/assets/img/og-image.png"/>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Mono:wght@300;400;500&family=Syne:wght@400;500;600;700&display=swap" rel="stylesheet"/>
@@ -253,9 +257,50 @@ section.dark{background:var(--ink);color:var(--cream)}
   section.case-section{padding:2.8rem 1.2rem}
   
 }
+
+/* readability: raise the smallest text outside the illustrations */
+.ksi-label{font-size:.62rem!important}.ksi-sub{font-size:.62rem!important;line-height:1.5}
+.case-label{font-size:.64rem!important}
+.ps-desc{font-family:'Syne',sans-serif!important;font-size:.84rem!important;line-height:1.65!important}
+.tools th,.t-grp,.ops-table th{font-size:.6rem!important}
+.ops-table td:first-child{font-size:.68rem!important}
+.sc-title{font-size:.62rem!important}.sc-tag{font-size:.64rem!important}
+.fig-cap,.wt-caption,.note span,.fb-text{font-size:.66rem!important;line-height:1.7}
+.wt-tab-t{font-size:.66rem!important}
+/* evaluation section */
+.eval-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:1.6rem}
+.eval-card{background:var(--white);border:1px solid var(--border);border-top:3px solid var(--warm);padding:1.5rem 1.4rem}
+.eval-card .big{font-family:'DM Mono',monospace;font-size:1.9rem;font-weight:500;line-height:1;display:block;margin-bottom:.6rem}
+.eval-card .lb{font-family:'DM Mono',monospace;font-size:.64rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:.6rem}
+.eval-card p{font-size:.86rem;line-height:1.7;color:#5A5855}
+.eval-cats{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:1.2rem}
+.eval-cats span{font-family:'DM Mono',monospace;font-size:.66rem;padding:.32rem .7rem;border:1px solid var(--border);background:var(--white);color:#4A4743}
+@media(max-width:900px){.eval-grid{grid-template-columns:1fr}}
 </style>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='8' fill='%230D0D0D'/%3E%3Ctext x='32' y='46' font-family='Georgia,serif' font-size='40' fill='%23E8C87A' text-anchor='middle'%3EM%3C/text%3E%3C/svg%3E"/>
 <style>.wa-float{position:fixed;right:20px;bottom:calc(20px + env(safe-area-inset-bottom));z-index:150;width:56px;height:56px;border-radius:50%;background:#25D366;color:#FFFFFF;display:flex;align-items:center;justify-content:center;text-decoration:none;box-shadow:0 6px 20px rgba(13,13,13,.22),0 2px 6px rgba(13,13,13,.12);transition:transform .25s,box-shadow .25s,opacity .3s}.wa-float:hover,.wa-float:focus-visible{transform:scale(1.06);box-shadow:0 10px 26px rgba(13,13,13,.28),0 3px 8px rgba(13,13,13,.14)}.wa-float svg{width:28px;height:28px}.wa-float::before{content:"Chat on WhatsApp";position:absolute;right:calc(100% + 12px);top:50%;transform:translate(6px,-50%);background:#0D0D0D;color:#F7F4EE;font-family:"DM Mono",monospace;font-size:11px;letter-spacing:.04em;white-space:nowrap;padding:6px 10px;border-radius:3px;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}.wa-float:hover::before,.wa-float:focus-visible::before{opacity:1;transform:translate(0,-50%)}@media (max-width:639px){.wa-float{width:52px;height:52px;right:14px;bottom:calc(14px + env(safe-area-inset-bottom))}.wa-float svg{width:26px;height:26px}.wa-float::before{display:none}body{padding-bottom:84px}}@media(max-width:600px){nav .nav-right .nav-pill.ghost,nav .nav-right>div{display:none!important}nav .nav-right{gap:.6rem}}</style>
+<style>
+/* In 30 seconds */
+.t30-sec{border-bottom:1px solid var(--border)}
+.t30{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);border:1px solid var(--border);margin-top:2.2rem}
+.t30>div{background:var(--white);padding:1.9rem 1.7rem 1.8rem;position:relative}
+.t30-sec.alt .t30>div{background:#FBF9F5}
+.t30>div::before{content:'';position:absolute;left:0;top:0;width:0;height:3px;background:var(--warm);transition:width .45s ease}
+.t30>div:hover::before{width:100%}
+.t30 .n{display:block;font-family:'DM Mono',monospace;font-size:1.5rem;font-weight:500;color:var(--warm);line-height:1;margin-bottom:.9rem}
+.t30 .t{display:block;font-family:'Cormorant Garamond',serif;font-size:1.45rem;font-weight:500;line-height:1.2;color:var(--ink);margin-bottom:.55rem}
+.t30 p{font-family:'Syne',sans-serif;font-size:.92rem;line-height:1.72;color:#4A4844;margin:0}
+.t30 p b{color:var(--ink);font-weight:600}
+@media(max-width:900px){.t30{grid-template-columns:1fr}.t30>div{padding:1.5rem 1.3rem}}
+</style>
+<style>
+.frame-ph{position:relative;width:100%;min-height:560px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1rem;text-align:center;padding:2rem;background:radial-gradient(circle at 50% 35%,rgba(200,169,110,.12),transparent 60%),#0F1117;color:var(--cream)}
+.frame-ph h3{font-family:'Cormorant Garamond',serif;font-weight:400;font-size:2rem;line-height:1.2;margin:0}
+.frame-ph p{font-size:.92rem;line-height:1.7;color:rgba(247,244,238,.68);max-width:46ch;margin:0}
+.frame-ph button{font-family:'DM Mono',monospace;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;background:var(--warm);color:var(--ink);border:0;padding:.95rem 1.5rem;cursor:pointer;transition:transform .2s,background .2s}
+.frame-ph button:hover{background:var(--warm2);transform:translateY(-2px)}
+@media(max-width:700px){.frame-ph{min-height:420px}.frame-ph h3{font-size:1.6rem}}
+</style>
 </head>
 <body>
 
@@ -282,8 +327,23 @@ section.dark{background:var(--ink);color:var(--cream)}
       <div class="kpi-strip-item"><span class="ksi-val g">94%</span><span class="ksi-label">Evaluation Pass</span><span class="ksi-sub">17/18 against a fixed answer key</span></div>
       <div class="kpi-strip-item"><span class="ksi-val blue">10</span><span class="ksi-label">Agent Tools</span><span class="ksi-sub">7 analytics · policy · charts · report</span></div>
       <div class="kpi-strip-item"><span class="ksi-val gold">ES / EN</span><span class="ksi-label">Bilingual</span><span class="ksi-sub">Full feature parity</span></div>
-      <div class="kpi-strip-item"><span class="ksi-val blue">0%</span><span class="ksi-label">Error Rate</span><span class="ksi-sub">Across 35 traced runs</span></div>
+      <div class="kpi-strip-item"><span class="ksi-val blue">0%</span><span class="ksi-label">Failed runs</span><span class="ksi-sub">Across 35 traced runs</span></div>
       <div class="kpi-strip-item"><span class="ksi-val gold">$0.13</span><span class="ksi-label">Measured Cost</span><span class="ksi-sub">Across 35 traced questions</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- IN 30 SECONDS -->
+<section class="case-section t30-sec" style="background:var(--cream)">
+  <div class="content-wrap">
+    <div class="reveal">
+      <div class="case-label">In 30 seconds</div>
+      <h2 class="case-title">Answers staff can <em style="font-style:italic;color:var(--warm)">trust and check</em></h2>
+    </div>
+    <div class="t30 reveal">
+      <div><span class="n">01</span><span class="t">The problem</span><p>Support staff at an e-commerce retailer juggle policy documents and sales data in separate systems, and a general AI chatbot can produce numbers that look right but were never calculated.</p></div>
+      <div><span class="n">02</span><span class="t">What I built</span><p>LARA, a bilingual (Spanish and English) AI agent. It answers policy questions with citations and calculates every sales figure with code, never from the model's memory.</p></div>
+      <div><span class="n">03</span><span class="t">The result</span><p>It passed <b>17 of 18</b> questions against a fixed answer key (<b>94%</b>), with <b>0%</b> errors across 35 traced runs, for <b>$0.13</b> in total cost.</p></div>
     </div>
   </div>
 </section>
@@ -314,7 +374,11 @@ section.dark{background:var(--ink);color:var(--cream)}
     <p class="lede">The deployed agent is embedded below: ask a policy question, request sales figures for a period, or ask for a chart. It answers in Spanish or English, matching whichever language you use.</p>
     <div class="frame-wrap">
       <div class="frame-bar"><span class="fb-dot"></span><span class="fb-text">LARA · Live on Hugging Face Spaces</span></div>
-      <iframe src="https://marianunez-data-lara-latram-support.hf.space" title="LARA, Intelligent Internal Support Agent (live demo)" allow="clipboard-write" loading="lazy"></iframe>
+      <div class="frame-ph" id="laraPh">
+          <h3>Ask LARA a question</h3>
+          <p>Policy questions, sales figures for a period or a chart, in Spanish or English. The live agent loads when you start it.</p>
+          <button type="button" id="laraStart">Start the live agent</button>
+        </div>
     </div>
     <div class="note">
       <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#C8A96E" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
@@ -513,8 +577,23 @@ section.dark{background:var(--ink);color:var(--cream)}
   </div>
 </section>
 
+<!-- EVALUATION -->
+<section class="case-section" id="evaluation">
+  <div class="content-wrap reveal">
+    <div class="case-label">Evaluation</div>
+    <h2 class="case-title">Tested like software, judged like an AI</h2>
+    <p class="lede">House rule: deterministic systems get tested, probabilistic systems get evaluated. The report is pure pandas, so it is tested; the agent is probabilistic, so it is judged against a fixed answer key.</p>
+    <div class="eval-cats"><span>18 gold questions</span><span>Policy</span><span>Data</span><span>Cross-source</span><span>Guardrails</span><span>Report explainability</span><span>Spanish and English</span></div>
+    <div class="eval-grid">
+      <div class="eval-card"><span class="big" style="color:var(--green)">17/18</span><span class="lb">Judged evaluation</span><p>An LLM judge compares each answer with ground truths recomputed from the dataset. The one failure is documented, not hidden: a routing miss on the Spanish report question, while its English twin passes. Every run is committed in the repository.</p></div>
+      <div class="eval-card"><span class="big" style="color:var(--warm)">2&times;</span><span class="lb">Double computation</span><p>Before the weekly report is emailed, revenue, orders, cancellations and return requests are recalculated by a second, independently written code path. If the two disagree, the email is not sent.</p></div>
+      <div class="eval-card"><span class="big" style="color:#2563EB">6</span><span class="lb">Bugs found and fixed</span><p>A sabotage test injected six sentinel rows into the live sheet and surfaced three real bugs, such as currency-formatted cells and mixed date formats; three more came from production use and re-testing.</p></div>
+    </div>
+  </div>
+</section>
+
 <!-- OPERATIONS -->
-<section class="case-section" id="operations">
+<section class="case-section band" id="operations">
   <div class="content-wrap reveal">
     <div class="case-label">Operations</div>
     <h2 class="case-title">Honest limits</h2>
@@ -549,7 +628,7 @@ section.dark{background:var(--ink);color:var(--cream)}
     <div class="stack-cats reveal">
       <div class="stack-cat"><div class="sc-title">Agent &amp; LLM</div><div class="sc-tags"><span class="sc-tag">LangGraph ReAct</span><span class="sc-tag">Gemini 3.5 Flash</span><span class="sc-tag">Groq (fallback)</span><span class="sc-tag">MCP Server</span></div></div>
       <div class="stack-cat"><div class="sc-title">Retrieval &amp; Data</div><div class="sc-tags"><span class="sc-tag">multilingual-E5</span><span class="sc-tag">Chroma</span><span class="sc-tag">Pandas</span><span class="sc-tag">Google Sheets (live)</span></div></div>
-      <div class="stack-cat"><div class="sc-title">Serving &amp; Ops</div><div class="sc-tags"><span class="sc-tag">FastAPI</span><span class="sc-tag">Gradio</span><span class="sc-tag">Docker</span><span class="sc-tag">LangSmith</span><span class="sc-tag">Hugging Face Spaces</span></div></div>
+      <div class="stack-cat"><div class="sc-title">Serving &amp; Ops</div><div class="sc-tags"><span class="sc-tag">FastAPI</span><span class="sc-tag">Gradio</span><span class="sc-tag">Docker</span><span class="sc-tag">LangSmith</span><span class="sc-tag">GitHub Actions</span><span class="sc-tag">Hugging Face Spaces</span></div></div>
     </div>
   </div>
 </section>
@@ -598,6 +677,12 @@ const obs = new IntersectionObserver((entries) => {
 }, { threshold: 0.07 });
 revEls.forEach(el => obs.observe(el));
 </script>
-<a class="wa-float" href="https://wa.me/573115728569?text=Hi%20Maria%20Camila%2C%20I%20saw%20your%20portfolio" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></a>
+<a class="wa-float" href="https://wa.me/573009100085?text=Hi%20Maria%20Camila%2C%20I%20saw%20your%20portfolio" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></a>
+<script>
+(function(){var b=document.getElementById('laraStart');if(!b)return;b.addEventListener('click',function(){
+  var ph=document.getElementById('laraPh'),f=document.createElement('iframe');
+  f.src='https://marianunez-data-lara-latram-support.hf.space';f.title='LARA, Intelligent Internal Support Agent (live demo)';f.setAttribute('allow','clipboard-write');
+  ph.replaceWith(f);});})();
+</script>
 </body>
 </html>

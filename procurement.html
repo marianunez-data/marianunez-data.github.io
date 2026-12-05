@@ -4,9 +4,9 @@
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
 <title>Procurement Intelligence Platform, Forecasting and AI Agent | Maria Camila Gonzalez Nuñez</title>
-<meta name="description" content="Procure-to-pay intelligence: a 17-model forecasting arena, Monte Carlo scenarios, survival-based delivery dates and an AI agent on a tested dbt warehouse."/>
+<meta name="description" content="Procure-to-pay intelligence: 17 forecasting approaches compared, Monte Carlo scenarios, survival-based delivery dates and an AI agent on a tested dbt warehouse."/>
 <meta property="og:title" content="Procurement Intelligence Platform, Forecasting and AI Agent | Maria Camila Gonzalez Nuñez"/>
-<meta property="og:description" content="Procure-to-pay intelligence: a 17-model forecasting arena, Monte Carlo scenarios, survival-based delivery dates and an AI agent on a tested dbt warehouse."/>
+<meta property="og:description" content="Procure-to-pay intelligence: 17 forecasting approaches compared, Monte Carlo scenarios, survival-based delivery dates and an AI agent on a tested dbt warehouse."/>
 <meta property="og:image" content="https://marianunez-data.github.io/assets/img/og-image.png"/>
 <meta name="theme-color" content="#0D0D0D"/>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='8' fill='%230D0D0D'/%3E%3Ctext x='32' y='46' font-family='Georgia,serif' font-size='40' fill='%23E8C87A' text-anchor='middle'%3EM%3C/text%3E%3C/svg%3E"/>
@@ -366,7 +366,23 @@ section.case-section{padding:6rem 5rem}
 .biz li b{font-family:'DM Mono',monospace;font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ink);font-weight:500;padding-top:.15rem}
 @media(max-width:1100px){.scen-grid{grid-template-columns:repeat(2,1fr)}.scen-panel{grid-template-columns:1fr 1fr}.techs{grid-template-columns:1fr 1fr}}
 @media(max-width:700px){.cmp,.tnums,.qgrid,.techs{grid-template-columns:1fr}.elx-out{grid-template-columns:1fr 1fr}.scen-panel{grid-template-columns:1fr;padding:1.5rem 1.3rem}.biz li{grid-template-columns:1fr;gap:.3rem}.elx,.tpanels{padding:1.5rem 1.2rem}.seg{display:flex}.seg button{flex:1;padding:.65rem .6rem}.scen .t{min-height:0}}
-.wa-float{position:fixed;right:20px;bottom:calc(20px + env(safe-area-inset-bottom));z-index:150;width:56px;height:56px;border-radius:50%;background:#25D366;color:#FFFFFF;display:flex;align-items:center;justify-content:center;text-decoration:none;box-shadow:0 6px 20px rgba(13,13,13,.22),0 2px 6px rgba(13,13,13,.12);transition:transform .25s,box-shadow .25s,opacity .3s}.wa-float:hover,.wa-float:focus-visible{transform:scale(1.06);box-shadow:0 10px 26px rgba(13,13,13,.28),0 3px 8px rgba(13,13,13,.14)}.wa-float svg{width:28px;height:28px}.wa-float::before{content:"Chat on WhatsApp";position:absolute;right:calc(100% + 12px);top:50%;transform:translate(6px,-50%);background:#0D0D0D;color:#F7F4EE;font-family:"DM Mono",monospace;font-size:11px;letter-spacing:.04em;white-space:nowrap;padding:6px 10px;border-radius:3px;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}.wa-float:hover::before,.wa-float:focus-visible::before{opacity:1;transform:translate(0,-50%)}@media (max-width:639px){.wa-float{width:52px;height:52px;right:14px;bottom:calc(14px + env(safe-area-inset-bottom))}.wa-float svg{width:26px;height:26px}.wa-float::before{display:none}body{padding-bottom:84px}}</style>
+.wa-float{position:fixed;right:20px;bottom:calc(20px + env(safe-area-inset-bottom));z-index:150;width:56px;height:56px;border-radius:50%;background:#25D366;color:#FFFFFF;display:flex;align-items:center;justify-content:center;text-decoration:none;box-shadow:0 6px 20px rgba(13,13,13,.22),0 2px 6px rgba(13,13,13,.12);transition:transform .25s,box-shadow .25s,opacity .3s}.wa-float:hover,.wa-float:focus-visible{transform:scale(1.06);box-shadow:0 10px 26px rgba(13,13,13,.28),0 3px 8px rgba(13,13,13,.14)}.wa-float svg{width:28px;height:28px}.wa-float::before{content:"Chat on WhatsApp";position:absolute;right:calc(100% + 12px);top:50%;transform:translate(6px,-50%);background:#0D0D0D;color:#F7F4EE;font-family:"DM Mono",monospace;font-size:11px;letter-spacing:.04em;white-space:nowrap;padding:6px 10px;border-radius:3px;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}.wa-float:hover::before,.wa-float:focus-visible::before{opacity:1;transform:translate(0,-50%)}@media (max-width:639px){.wa-float{width:52px;height:52px;right:14px;bottom:calc(14px + env(safe-area-inset-bottom))}.wa-float svg{width:26px;height:26px}.wa-float::before{display:none}body{padding-bottom:84px}}.tlegend{font-size:.82rem;color:#6A6865;margin-top:1rem;line-height:1.6}.tlegend b{color:var(--ink);font-weight:600}
+.scen-key{display:flex;flex-wrap:wrap;gap:1.4rem;margin-top:1rem;font-family:'DM Mono',monospace;font-size:.66rem;letter-spacing:.06em;color:#5A5855}.scen-key i{display:inline-block;width:.6rem;height:.6rem;border-radius:50%;margin-right:.45rem;vertical-align:middle}
+</style>
+<style>
+/* In 30 seconds */
+.t30-sec{border-bottom:1px solid var(--border)}
+.t30{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);border:1px solid var(--border);margin-top:2.2rem}
+.t30>div{background:var(--white);padding:1.9rem 1.7rem 1.8rem;position:relative}
+.t30-sec.alt .t30>div{background:#FBF9F5}
+.t30>div::before{content:'';position:absolute;left:0;top:0;width:0;height:3px;background:var(--warm);transition:width .45s ease}
+.t30>div:hover::before{width:100%}
+.t30 .n{display:block;font-family:'DM Mono',monospace;font-size:1.5rem;font-weight:500;color:var(--warm);line-height:1;margin-bottom:.9rem}
+.t30 .t{display:block;font-family:'Cormorant Garamond',serif;font-size:1.45rem;font-weight:500;line-height:1.2;color:var(--ink);margin-bottom:.55rem}
+.t30 p{font-family:'Syne',sans-serif;font-size:.92rem;line-height:1.72;color:#4A4844;margin:0}
+.t30 p b{color:var(--ink);font-weight:600}
+@media(max-width:900px){.t30{grid-template-columns:1fr}.t30>div{padding:1.5rem 1.3rem}}
+</style>
 </head>
 <body>
 <!-- NAV -->
@@ -395,12 +411,12 @@ section.case-section{padding:6rem 5rem}
       <div class="kpi-strip-item">
         <span class="ksi-val blue">17</span>
         <span class="ksi-label">Approaches</span>
-        <span class="ksi-sub">compared in the forecast arena</span>
+        <span class="ksi-sub">compared on requisition demand</span>
       </div>
       <div class="kpi-strip-item">
         <span class="ksi-val g">0.875</span>
-        <span class="ksi-label">MASE, demand</span>
-        <span class="ksi-sub">80% intervals cover 80%</span>
+        <span class="ksi-label">Demand error (MASE)</span>
+        <span class="ksi-sub">best of 17, lower is better</span>
       </div>
       <div class="kpi-strip-item">
         <span class="ksi-val gold">20%</span>
@@ -421,24 +437,21 @@ section.case-section{padding:6rem 5rem}
   </div>
 </div>
 
-<section class="case-section" style="background:var(--white)">
+<!-- IN 30 SECONDS -->
+<section class="case-section t30-sec" style="background:var(--cream)">
   <div class="content-wrap">
     <div class="reveal">
-      <div class="case-label">The problem</div>
-      <h2 class="case-title">When parts arrive late, <em style="font-style:italic;color:var(--warm)">operations stop</em></h2><div style="width:3rem;height:2px;background:var(--ink);margin:1.5rem 0 2rem"></div>
+      <div class="case-label">In 30 seconds</div>
+      <h2 class="case-title">Late parts, <em style="font-style:italic;color:var(--warm)">seen before they stop operations</em></h2>
     </div>
-    
-    <div class="two-col">
-      <div class="reveal">
-        <p class="body-text">When spare parts arrive late, cranes, tugboats and generators stop. Purchasing teams track requisitions, purchase orders, downpayments and deliveries across separate extracts, and nobody has one trusted view of the pipeline.</p>
-        <p class="body-text">Managers need to know how much demand is coming, when each order will really arrive, what the cash outflow will be, and what a policy change would do before they make it.</p>
-      </div>
-      <div class="reveal">
-        <div class="mission-block"><p>The platform <strong>forecasts demand, backlog and cash with honest uncertainty</strong>, predicts when every open order will arrive, simulates management decisions, and answers questions in plain language.</p></div>
-      </div>
+    <div class="t30 reveal">
+      <div><span class="n">01</span><span class="t">The problem</span><p>In this offshore logistics case study, when spare parts arrive late, cranes, tugboats and generators stop, and nobody has one trusted view of the purchasing pipeline.</p></div>
+      <div><span class="n">02</span><span class="t">What I built</span><p>One platform that forecasts demand, backlog and cash, predicts when each order will arrive, tests management decisions before they are taken and answers questions in plain language.</p></div>
+      <div><span class="n">03</span><span class="t">The result</span><p>The best of <b>17</b> forecasting approaches, delivery dates with <b>20%</b> less error than the usual shortcut, and <b>95.5%</b> of order lines arriving by the predicted late-case (P90) date.</p></div>
     </div>
   </div>
 </section>
+
 <section class="case-section" style="background:#F2EFE8">
   <div class="content-wrap">
     <div class="reveal">
@@ -453,12 +466,14 @@ section.case-section{padding:6rem 5rem}
         <button type="button" role="tab" aria-selected="false" data-panel="back">Backlog</button>
       </div>
       <div class="tpanels" id="fqPanels">
-        <div class="tpanel" data-panel="req"><h3>Monte Carlo wins the 17-model arena</h3><p>How many requisitions will each section raise in the next 12 weeks? A structural Monte Carlo simulation beat 16 other approaches on the unseen year 2025, and its 80% intervals covered exactly 80% of outcomes. Gradient boosting and the ensemble were statistically tied behind it.</p>
-          <div class="tnums"><div><b>0.875</b><span>MASE, structural Monte Carlo</span></div><div><b>80%</b><span>80% intervals cover 80% of outcomes</span></div><div><b>1.22</b><span>MASE of the seasonal naive baseline</span></div></div></div>
-        <div class="tpanel" data-panel="cash" hidden><h3>Process Monte Carlo forecasts the cash</h3><p>How much cash goes out each week? Simulating the purchasing process stage by stage beat the statistical models.</p>
-          <div class="tnums"><div><b>0.70</b><span>MASE, process Monte Carlo</span></div><div><b>0.76</b><span>MASE, ETS</span></div><div><b>13%</b><span>WAPE, weekly cash out</span></div></div></div>
-        <div class="tpanel" data-panel="back" hidden><h3>A simple Theta model wins</h3><p>How big will the backlog be? On the same arena, the simplest strong model won: the right answer is not always the complex one.</p>
-          <div class="tnums"><div><b>Theta</b><span>Best model for backlog</span></div><div><b>3.5%</b><span>WAPE on the unseen year</span></div><div><b>17</b><span>Approaches compared</span></div></div></div>
+        <div class="tpanel" data-panel="req"><h3>A simulation wins; machine learning ties for second</h3><p>17 approaches forecast weekly requisitions for 2025, a year none of them had seen.</p>
+          <div class="tnums"><div><b>0.875</b><span>Monte Carlo simulation, winner</span></div><div><b>0.893</b><span>Random Forest, best machine learning</span></div><div><b>1.22</b><span>Simple benchmark</span></div></div>
+          <p class="tlegend">Error score (MASE): lower is better.</p></div>
+        <div class="tpanel" data-panel="cash" hidden><h3>A process simulation forecasts the cash</h3><p>It follows every open order to its payment, so it knows what is already due.</p>
+          <div class="tnums"><div><b>0.70</b><span>Process simulation, winner</span></div><div><b>0.76</b><span>Best statistical model (ETS)</span></div><div><b>13%</b><span>Average weekly error</span></div></div>
+          <p class="tlegend">Error score (MASE): lower is better.</p></div>
+        <div class="tpanel" data-panel="back" hidden><h3>A simple trend model wins</h3><p>The backlog moves slowly, so Theta, a classic method that extends the recent trend, beat 7 other models.</p>
+          <div class="tnums"><div><b>Theta</b><span>Winner</span></div><div><b>3.5%</b><span>Average error in 2025</span></div><div><b>8</b><span>Models compared</span></div></div></div>
       </div>
     </div>
   </div>
@@ -470,15 +485,17 @@ section.case-section{padding:6rem 5rem}
       <h2 class="case-title">Test a decision <em style="font-style:italic;color:var(--warm)">before taking it</em></h2><div style="width:3rem;height:2px;background:var(--ink);margin:1.5rem 0 2rem"></div>
     </div>
     
-    <p class="body-text reveal" style="max-width:780px">Seven management scenarios simulated stage by stage over the next 12 weeks. Pick a scenario to see its effect on the open backlog and on cash.</p>
+    <p class="body-text reveal" style="max-width:780px">Seven decisions, simulated over the next 12 weeks against today's way of working. Pick one.</p>
+    <div class="scen-key reveal"><span><i style="background:var(--green)"></i>Minus = fewer open lines (better)</span><span><i style="background:var(--red)"></i>Plus = more open lines (worse)</span></div>
     <div class="reveal">
       <div class="scen-grid" role="group" aria-label="Scenarios"><button type="button" class="scen" aria-pressed="true" data-i="0"><span class="t">Demand surge +20%</span><span class="d up">+275</span><span class="u">open lines vs baseline</span></button><button type="button" class="scen" aria-pressed="false" data-i="1"><span class="t">Local sourcing +10 points</span><span class="d down">−135</span><span class="u">open lines vs baseline</span></button><button type="button" class="scen" aria-pressed="false" data-i="2"><span class="t">Digital approvals</span><span class="d down">−11</span><span class="u">open lines vs baseline</span></button><button type="button" class="scen" aria-pressed="false" data-i="3"><span class="t">Finance SLA</span><span class="d down">−25</span><span class="u">open lines vs baseline</span></button><button type="button" class="scen" aria-pressed="false" data-i="4"><span class="t">Buyer capacity +25%</span><span class="d down">−47</span><span class="u">open lines vs baseline</span></button><button type="button" class="scen" aria-pressed="false" data-i="5"><span class="t">FX crisis repeat</span><span class="d up">+40</span><span class="u">open lines vs baseline</span></button><button type="button" class="scen" aria-pressed="false" data-i="6"><span class="t">Improvement programme</span><span class="d down">−84</span><span class="u">open lines vs baseline</span></button></div>
       <div class="scen-panel" aria-live="polite">
         <div><h3 id="scT">Demand surge +20%</h3><p id="scD">More requisitions from every section.</p></div>
         <div><span class="k" id="scB">about +275</span><span class="kl">Open lines vs baseline, week 12</span></div>
         <div><span class="k" id="scP">2,298</span><span class="kl">Open lines (P50)<br>range <span id="scR">1,955 to 2,650</span> (P10 to P90)</span></div>
-        <div><span class="k" id="scC">+USD 110k</span><span class="kl">Cash out vs baseline, 12 weeks</span></div>
+        <div><span class="k" id="scC">+USD 110k</span><span class="kl">Cash paid in 12 weeks vs baseline</span></div>
       </div>
+      <p class="tlegend">Cash shows timing, not cost: plus means orders arrive and are paid sooner.</p>
     </div>
   </div>
 </section>
@@ -488,10 +505,10 @@ section.case-section{padding:6rem 5rem}
       <div class="case-label">How it works</div>
       <h2 class="case-title">Seven layers, <em style="font-style:italic;color:var(--warm)">one trusted view</em></h2><div style="width:3rem;height:2px;background:var(--ink);margin:1.5rem 0 2rem"></div>
     </div>
-    <p class="body-text" style="max-width:760px">From a simulated ERP to forecasts, delivery dates and an agent, with every layer tested in CI. Click a step to see what it does.</p>
+    <p class="body-text" style="max-width:760px">From raw ERP data to forecasts, delivery dates and an AI agent. Click a step.</p>
     <div class="reveal">
       <div class="stepper gen" style="--n:7" role="tablist" aria-label="Pipeline steps"><button type="button" role="tab" aria-selected="true" aria-controls="stepPanel" data-i="1"><span class="sn">01</span><span class="st">Simulator</span></button><button type="button" role="tab" aria-selected="false" aria-controls="stepPanel" data-i="2"><span class="sn">02</span><span class="st">dbt warehouse</span></button><button type="button" role="tab" aria-selected="false" aria-controls="stepPanel" data-i="3"><span class="sn">03</span><span class="st">Forecast arena</span></button><button type="button" role="tab" aria-selected="false" aria-controls="stepPanel" data-i="4"><span class="sn">04</span><span class="st">Monte Carlo</span></button><button type="button" role="tab" aria-selected="false" aria-controls="stepPanel" data-i="5"><span class="sn">05</span><span class="st">Survival ETAs</span></button><button type="button" role="tab" aria-selected="false" aria-controls="stepPanel" data-i="6"><span class="sn">06</span><span class="st">AI agent</span></button><button type="button" role="tab" aria-selected="false" aria-controls="stepPanel" data-i="7"><span class="sn">07</span><span class="st">Dashboard</span></button></div>
-      <div class="step-panel" id="stepPanel" role="tabpanel" aria-live="polite"><div class="big" id="spN">01</div><div><h3 id="spT">Simulator</h3><p id="spD">A documented four-layer simulator produces SAP-like extracts for a fictional port and energy-services company, with demand drivers, five shocks and planted data defects, so every result can be checked against a known truth.</p><div class="step-nav"><button type="button" id="spPrev">‹ Previous</button><button type="button" id="spNext">Next ›</button></div></div></div>
+      <div class="step-panel" id="stepPanel" role="tabpanel" aria-live="polite"><div class="big" id="spN">01</div><div><h3 id="spT">Simulator</h3><p id="spD">Generates SAP-like data for a port operator case study, with known causes, five shocks and planted errors, so every result can be checked.</p><div class="step-nav"><button type="button" id="spPrev" hidden>‹ Previous</button><button type="button" id="spNext">Next ›</button></div></div></div>
     </div>
   </div>
 </section>
@@ -501,7 +518,7 @@ section.case-section{padding:6rem 5rem}
       <div class="case-label">The live dashboard</div>
       <h2 class="case-title">Inside <em style="font-style:italic;color:var(--warm)">the platform</em></h2><div style="width:3rem;height:2px;background:var(--ink);margin:1.5rem 0 2rem"></div>
     </div>
-    <p class="body-text reveal" style="max-width:760px">Every page has an insight headline for executives, a "How to read this" panel and a methodology panel. Click any screen to enlarge it.</p>
+    <p class="body-text reveal" style="max-width:760px">Each page leads with a one-line insight for executives. Click a screen to enlarge it.</p>
     <div class="gallery six reveal">
       <figure>
         <button type="button" class="gl" data-lb="assets/img/procurement/cockpit.png" data-cap="Executive KPI cockpit" aria-label="Open Executive KPI cockpit full size"><img src="assets/img/procurement/cockpit.png" alt="Executive KPI cockpit" width="1440" height="1000" loading="lazy" decoding="async"/></button>
@@ -516,14 +533,18 @@ section.case-section{padding:6rem 5rem}
         <figcaption><span>03</span>Forecast arena</figcaption>
       </figure>
       <figure>
-        <button type="button" class="gl" data-lb="assets/img/procurement/scenario_planner.png" data-cap="Scenario planner" aria-label="Open Scenario planner full size"><img src="assets/img/procurement/scenario_planner.png" alt="Scenario planner with levers" width="1440" height="1000" loading="lazy" decoding="async"/></button>
+        <button type="button" class="gl" data-lb="assets/img/procurement/scenario_planner.png" data-cap="Scenario planner" aria-label="Open Scenario planner full size"><img src="assets/img/procurement/scenario_planner.png" alt="Scenario planner running the local sourcing scenario" width="1440" height="1000" loading="lazy" decoding="async"/></button>
         <figcaption><span>04</span>Scenario planner</figcaption>
       </figure>
       <figure>
-        <button type="button" class="gl" data-lb="assets/img/procurement/agent.png" data-cap="Procurement agent" aria-label="Open Procurement agent full size"><img src="assets/img/procurement/agent.png" alt="Procurement agent answering with tools" width="1440" height="1000" loading="lazy" decoding="async"/></button>
-        <figcaption><span>05</span>Procurement agent</figcaption>
+        <button type="button" class="gl" data-lb="assets/img/procurement/lead_time.png" data-cap="Lead-time predictor" aria-label="Open Lead-time predictor full size"><img src="assets/img/procurement/lead_time.png" alt="Lead-time predictor with expected and conservative arrival dates" width="1440" height="1000" loading="lazy" decoding="async"/></button>
+        <figcaption><span>05</span>Lead-time predictor</figcaption>
       </figure>
-    </div><p class="note reveal">Fictional company; data produced by a documented simulator. No real company data is used.</p>
+      <figure>
+        <button type="button" class="gl" data-lb="assets/img/procurement/agent.png" data-cap="Procurement agent" aria-label="Open Procurement agent full size"><img src="assets/img/procurement/agent.png" alt="Procurement agent answering with tools" width="1440" height="1000" loading="lazy" decoding="async"/></button>
+        <figcaption><span>06</span>Procurement agent</figcaption>
+      </figure>
+    </div><p class="note reveal">Case-study company; data produced by a documented simulator. No real company data is used.</p>
   </div>
 </section>
 <!-- TECH STACK (dark) -->
@@ -559,7 +580,7 @@ section.case-section{padding:6rem 5rem}
   </a>
 </div>
 
-<a class="wa-float" href="https://wa.me/573115728569?text=Hi%20Maria%20Camila%2C%20I%20saw%20your%20portfolio" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></a>
+<a class="wa-float" href="https://wa.me/573009100085?text=Hi%20Maria%20Camila%2C%20I%20saw%20your%20portfolio" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></a>
 
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Image viewer">
   <button class="lb-btn lb-close" type="button" aria-label="Close">✕</button>
@@ -585,12 +606,14 @@ section.case-section{padding:6rem 5rem}
 </script>
 <script>
 (function(){
-  var S=[["Simulator", "A documented four-layer simulator produces SAP-like extracts for a fictional port and energy-services company, with demand drivers, five shocks and planted data defects, so every result can be checked against a known truth."], ["dbt warehouse", "dbt on DuckDB: staging, a star schema, a governed KPI layer and a feature store. 33 models and 42 data tests, all passing, with 100% recall on the planted defects."], ["Forecast arena", "Seventeen approaches, from seasonal naive to Prophet, LightGBM, N-HiTS and Chronos, backtested on rolling origins and compared with Diebold-Mariano tests and a weighted decision scorecard."], ["Monte Carlo", "Structural and process simulators produce demand, backlog and cash with honest 80% intervals, and test management decisions before they are taken."], ["Survival ETAs", "A log-normal AFT model with censored open orders predicts when each line will arrive: MAE 21.4 days against 26.8 for the usual shortcut, which promised dates 11.6 days too early. 95.5% of lines arrived by the P90 date; ageing-risk AUC 0.92."], ["AI agent", "Thirteen read-only tools (governed KPIs, guarded SQL, forecasts, ETAs, scenarios, policy search with RAG), also exposed as an MCP server. Thirty evaluation cases run in CI and all pass in offline mode."], ["Dashboard", "An 11-page Streamlit app: KPI cockpit, backlog, suppliers, spend and cash, forecast arena, scenario planner, lead-time predictor, SQL explorer, data quality and the agent."]], btns=document.querySelectorAll('.stepper button'), cur=1;
-  function go(i){cur=((i-1+S.length)%S.length)+1; btns.forEach(function(b){b.setAttribute('aria-selected',+b.dataset.i===cur)});
-    document.getElementById('spN').textContent=(cur<10?'0':'')+cur; document.getElementById('spT').textContent=S[cur-1][0]; document.getElementById('spD').textContent=S[cur-1][1]}
+  var S=[["Simulator", "Generates SAP-like data for a port operator case study, with known causes, five shocks and planted errors, so every result can be checked."], ["dbt warehouse", "33 dbt models and 42 tests turn raw extracts into one trusted star schema and 22 governed KPIs."], ["Forecast arena", "17 forecasting approaches tested on an unseen year. A simulation won; machine learning tied for second."], ["Monte Carlo", "Simulates demand and the purchasing process to forecast backlog and cash, and to test decisions before taking them."], ["Survival ETAs", "Predicts when each open order will arrive: 20% less error than the usual shortcut, and 95.5% arrived by the conservative date."], ["AI agent", "Answers questions in plain language with 13 read-only tools: KPIs, SQL, forecasts, delivery dates, scenarios and policies. 30 test cases, all passing."], ["Dashboard", "11 Streamlit pages for executives and planners: KPIs, backlog, suppliers, cash, forecasts, scenarios, delivery dates, SQL and the agent."]], btns=document.querySelectorAll('.stepper button'), cur=1;
+  var prev=document.getElementById('spPrev'), next=document.getElementById('spNext');
+  function go(i){cur=Math.min(Math.max(i,1),S.length); btns.forEach(function(b){b.setAttribute('aria-selected',+b.dataset.i===cur)});
+    document.getElementById('spN').textContent=(cur<10?'0':'')+cur; document.getElementById('spT').textContent=S[cur-1][0]; document.getElementById('spD').textContent=S[cur-1][1];
+    prev.hidden=cur===1; next.hidden=cur===S.length}
   btns.forEach(function(b){b.addEventListener('click',function(){go(+b.dataset.i)})});
-  document.getElementById('spPrev').addEventListener('click',function(){go(cur-1)});
-  document.getElementById('spNext').addEventListener('click',function(){go(cur+1)});
+  prev.addEventListener('click',function(){go(cur-1)});
+  next.addEventListener('click',function(){go(cur+1)});
 })();
 </script><script>
 (function(){

@@ -366,7 +366,96 @@ section.case-section{padding:6rem 5rem}
 .biz li b{font-family:'DM Mono',monospace;font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ink);font-weight:500;padding-top:.15rem}
 @media(max-width:1100px){.scen-grid{grid-template-columns:repeat(2,1fr)}.scen-panel{grid-template-columns:1fr 1fr}.techs{grid-template-columns:1fr 1fr}}
 @media(max-width:700px){.cmp,.tnums,.qgrid,.techs{grid-template-columns:1fr}.elx-out{grid-template-columns:1fr 1fr}.scen-panel{grid-template-columns:1fr;padding:1.5rem 1.3rem}.biz li{grid-template-columns:1fr;gap:.3rem}.elx,.tpanels{padding:1.5rem 1.2rem}.seg{display:flex}.seg button{flex:1;padding:.65rem .6rem}.scen .t{min-height:0}}
-.wa-float{position:fixed;right:20px;bottom:calc(20px + env(safe-area-inset-bottom));z-index:150;width:56px;height:56px;border-radius:50%;background:#25D366;color:#FFFFFF;display:flex;align-items:center;justify-content:center;text-decoration:none;box-shadow:0 6px 20px rgba(13,13,13,.22),0 2px 6px rgba(13,13,13,.12);transition:transform .25s,box-shadow .25s,opacity .3s}.wa-float:hover,.wa-float:focus-visible{transform:scale(1.06);box-shadow:0 10px 26px rgba(13,13,13,.28),0 3px 8px rgba(13,13,13,.14)}.wa-float svg{width:28px;height:28px}.wa-float::before{content:"Chat on WhatsApp";position:absolute;right:calc(100% + 12px);top:50%;transform:translate(6px,-50%);background:#0D0D0D;color:#F7F4EE;font-family:"DM Mono",monospace;font-size:11px;letter-spacing:.04em;white-space:nowrap;padding:6px 10px;border-radius:3px;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}.wa-float:hover::before,.wa-float:focus-visible::before{opacity:1;transform:translate(0,-50%)}@media (max-width:639px){.wa-float{width:52px;height:52px;right:14px;bottom:calc(14px + env(safe-area-inset-bottom))}.wa-float svg{width:26px;height:26px}.wa-float::before{display:none}body{padding-bottom:84px}}</style>
+.wa-float{position:fixed;right:20px;bottom:calc(20px + env(safe-area-inset-bottom));z-index:150;width:56px;height:56px;border-radius:50%;background:#25D366;color:#FFFFFF;display:flex;align-items:center;justify-content:center;text-decoration:none;box-shadow:0 6px 20px rgba(13,13,13,.22),0 2px 6px rgba(13,13,13,.12);transition:transform .25s,box-shadow .25s,opacity .3s}.wa-float:hover,.wa-float:focus-visible{transform:scale(1.06);box-shadow:0 10px 26px rgba(13,13,13,.28),0 3px 8px rgba(13,13,13,.14)}.wa-float svg{width:28px;height:28px}.wa-float::before{content:"Chat on WhatsApp";position:absolute;right:calc(100% + 12px);top:50%;transform:translate(6px,-50%);background:#0D0D0D;color:#F7F4EE;font-family:"DM Mono",monospace;font-size:11px;letter-spacing:.04em;white-space:nowrap;padding:6px 10px;border-radius:3px;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}.wa-float:hover::before,.wa-float:focus-visible::before{opacity:1;transform:translate(0,-50%)}@media (max-width:639px){.wa-float{width:52px;height:52px;right:14px;bottom:calc(14px + env(safe-area-inset-bottom))}.wa-float svg{width:26px;height:26px}.wa-float::before{display:none}body{padding-bottom:84px}}
+/* ===== Price simulator ===== */
+.ps{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);border:1px solid var(--border);background:var(--white);box-shadow:0 18px 40px -28px rgba(13,13,13,.35)}
+.ps-left{padding:2.2rem;border-right:1px solid var(--border);background:#FDFCF9}
+.ps-right{padding:2.2rem 2.4rem;display:flex;flex-direction:column;gap:1.6rem}
+.ps-step{font-family:'DM Mono',monospace;font-size:.6rem;letter-spacing:.18em;text-transform:uppercase;color:var(--warm);margin:0 0 .8rem}
+.ps-cats{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin-bottom:1.8rem}
+.ps-cat{text-align:left;background:var(--white);border:1px solid var(--border);padding:.85rem .9rem .8rem;cursor:pointer;font:inherit;color:inherit;transition:border-color .2s,transform .2s,box-shadow .2s}
+.ps-cat:hover{border-color:var(--warm);transform:translateY(-2px);box-shadow:0 10px 20px -16px rgba(13,13,13,.4)}
+.ps-cat[aria-pressed="true"]{border-color:var(--ink);background:var(--ink);color:var(--cream)}
+.ps-cat .n{display:block;font-family:'Cormorant Garamond',serif;font-size:1.15rem;line-height:1.15}
+.ps-cat .e{display:flex;align-items:center;gap:.5rem;margin-top:.45rem;font-family:'DM Mono',monospace;font-size:.62rem;letter-spacing:.06em;color:var(--muted)}
+.ps-cat[aria-pressed="true"] .e{color:rgba(247,244,238,.6)}
+.ps-cat .e i{flex:1;height:3px;background:var(--border);position:relative;overflow:hidden}
+.ps-cat .e i::after{content:'';position:absolute;inset:0 auto 0 0;width:var(--w);background:linear-gradient(90deg,var(--warm),var(--red))}
+.ps-dir{display:inline-flex;border:1px solid var(--border);background:var(--white);padding:3px;border-radius:999px}
+.ps-dir button{font-family:'DM Mono',monospace;font-size:.66rem;letter-spacing:.08em;text-transform:uppercase;border:0;background:none;padding:.6rem 1.1rem;border-radius:999px;cursor:pointer;color:var(--muted);transition:all .2s}
+.ps-dir button[aria-pressed="true"]{background:var(--ink);color:var(--cream)}
+.ps-headline{font-family:'Cormorant Garamond',serif;font-size:clamp(1.5rem,2.4vw,2rem);line-height:1.2;font-weight:400}
+.ps-headline b{font-weight:600}
+.ps-bars{display:grid;gap:.7rem}
+.ps-bar{display:grid;grid-template-columns:8.5rem 1fr 3.6rem;align-items:center;gap:.8rem;font-family:'DM Mono',monospace;font-size:.64rem;letter-spacing:.05em;color:#5A5855}
+.ps-bar .track{height:14px;background:#F2EFE8;position:relative}
+.ps-bar .fill{position:absolute;inset:0 auto 0 0;background:#BFB8AC;transition:width .6s cubic-bezier(.2,.8,.2,1)}
+.ps-bar.after .fill{background:var(--c,var(--red))}
+.ps-bar .v{text-align:right;color:var(--ink);font-weight:500}
+.ps-kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);border:1px solid var(--border)}
+.ps-kpis div{background:#FDFCF9;padding:1rem 1rem .9rem}
+.ps-kpis b{display:block;font-family:'DM Mono',monospace;font-size:1.35rem;font-weight:500;letter-spacing:-.02em;transition:color .3s}
+.ps-kpis span{display:block;font-family:'DM Mono',monospace;font-size:.58rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-top:.3rem;line-height:1.5}
+.ps-verdict{display:flex;gap:.8rem;align-items:flex-start;background:#FBF7EE;border-left:3px solid var(--warm);padding:.9rem 1rem;font-size:.88rem;line-height:1.6;color:#3A3835}
+.ps-verdict::before{content:'→';font-family:'DM Mono',monospace;color:var(--warm);font-weight:500}
+.ps-note{font-family:'DM Mono',monospace;font-size:.6rem;letter-spacing:.03em;color:#8A8680;line-height:1.7;margin-top:1.2rem}
+
+/* ===== Pipeline flow ===== */
+.flow{display:grid;grid-template-columns:1fr 2.2rem 1.35fr 2.2rem 1fr;align-items:stretch;margin-top:2.5rem}
+.flow-stage{display:flex;flex-direction:column;gap:.9rem}
+.flow-stage-h{display:flex;align-items:baseline;gap:.6rem;padding-bottom:.7rem;border-bottom:1px solid var(--border);font-family:'Cormorant Garamond',serif;font-size:1.35rem;line-height:1.1}
+.flow-stage-h span{font-family:'DM Mono',monospace;font-size:.58rem;letter-spacing:.18em;text-transform:uppercase;color:var(--warm)}
+.flow-arrow{display:flex;align-items:center;justify-content:center;color:var(--warm);font-family:'DM Mono',monospace;font-size:1.1rem;padding-top:2.6rem}
+.flow-arrow i{display:block;width:100%;height:2px;background:linear-gradient(90deg,transparent,var(--warm));position:relative}
+.flow-arrow i::after{content:'';position:absolute;right:-1px;top:-4px;border:5px solid transparent;border-left:7px solid var(--warm);border-right:0}
+.fcard{position:relative;background:var(--white);border:1px solid var(--border);padding:1.15rem 1.2rem 1.1rem;transition:transform .25s,box-shadow .25s,border-color .25s;flex:1;display:flex;flex-direction:column}
+.fcard:hover{transform:translateY(-3px);border-color:var(--warm);box-shadow:0 16px 30px -22px rgba(13,13,13,.45)}
+.fcard-top{display:flex;justify-content:space-between;align-items:baseline;gap:.6rem}
+.fcard .num{font-family:'DM Mono',monospace;font-size:.7rem;font-weight:500;color:var(--warm)}
+.fcard .metric{font-family:'DM Mono',monospace;font-size:.62rem;letter-spacing:.04em;background:var(--ink);color:var(--warm2);padding:.25rem .55rem;white-space:nowrap}
+.fcard h3{font-family:'Cormorant Garamond',serif;font-size:1.35rem;font-weight:500;line-height:1.15;margin:.45rem 0 .4rem}
+.fcard p{font-size:.84rem;line-height:1.6;color:#4A4743;margin:0 0 .8rem}
+.fcard .gets{list-style:none;margin:.2rem 0 1rem;padding:0;display:grid;gap:.7rem;align-content:start;flex:1}
+.fcard .gets li{display:grid;grid-template-columns:1.2rem 1fr;font-size:.82rem;line-height:1.5;color:rgba(247,244,238,.85)}
+.fcard .gets li::before{content:'✓';color:var(--warm2);font-family:'DM Mono',monospace}
+.fcard .gets-h{font-family:'DM Mono',monospace;font-size:.56rem;letter-spacing:.16em;text-transform:uppercase;color:var(--warm2);margin:.4rem 0 .6rem}
+
+.fcard .chips{display:flex;flex-wrap:wrap;gap:.3rem}
+.fcard .chips span{font-family:'DM Mono',monospace;font-size:.56rem;letter-spacing:.05em;padding:.2rem .5rem;border:1px solid var(--border);color:var(--muted);background:#FAF8F3}
+.fcard.dark{background:var(--ink);border-color:var(--ink);color:var(--cream)}
+.fcard.dark p{color:rgba(247,244,238,.72)}
+.fcard.dark .metric{background:var(--warm);color:var(--ink)}
+.fcard.dark .chips span{border-color:rgba(255,255,255,.14);color:rgba(247,244,238,.6);background:transparent}
+.flow-foot{display:flex;flex-wrap:wrap;gap:1.6rem;margin-top:1.8rem;padding-top:1.2rem;border-top:1px dashed var(--border);font-family:'DM Mono',monospace;font-size:.62rem;letter-spacing:.06em;color:#6A6865}
+.flow-foot b{color:var(--ink);font-weight:500}
+
+/* ===== Plain-words line in results ===== */
+.plain{margin-top:1.3rem;display:flex;gap:.8rem;align-items:flex-start;font-size:.9rem;line-height:1.6;color:#3A3835;background:#FBF7EE;border-left:3px solid var(--warm);padding:.85rem 1rem}
+.plain b{font-family:'DM Mono',monospace;font-size:.58rem;letter-spacing:.14em;text-transform:uppercase;color:var(--warm);font-weight:500;white-space:nowrap;padding-top:.25rem}
+
+@media(max-width:1100px){
+  .ps{grid-template-columns:1fr}.ps-left{border-right:0;border-bottom:1px solid var(--border)}
+  .flow{grid-template-columns:1fr}.flow-arrow{padding:.6rem 0;transform:rotate(90deg);height:2.4rem;width:2.4rem;margin:0 auto}
+}
+@media(max-width:560px){
+  .ps-left,.ps-right{padding:1.4rem}.ps-bar{grid-template-columns:6.5rem 1fr 3rem}
+  .ps-kpis{grid-template-columns:1fr}.plain{flex-direction:column;gap:.3rem}
+}
+</style>
+<style>
+/* In 30 seconds */
+.t30-sec{border-bottom:1px solid var(--border)}
+.t30{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);border:1px solid var(--border);margin-top:2.2rem}
+.t30>div{background:var(--white);padding:1.9rem 1.7rem 1.8rem;position:relative}
+.t30-sec.alt .t30>div{background:#FBF9F5}
+.t30>div::before{content:'';position:absolute;left:0;top:0;width:0;height:3px;background:var(--warm);transition:width .45s ease}
+.t30>div:hover::before{width:100%}
+.t30 .n{display:block;font-family:'DM Mono',monospace;font-size:1.5rem;font-weight:500;color:var(--warm);line-height:1;margin-bottom:.9rem}
+.t30 .t{display:block;font-family:'Cormorant Garamond',serif;font-size:1.45rem;font-weight:500;line-height:1.2;color:var(--ink);margin-bottom:.55rem}
+.t30 p{font-family:'Syne',sans-serif;font-size:.92rem;line-height:1.72;color:#4A4844;margin:0}
+.t30 p b{color:var(--ink);font-weight:600}
+@media(max-width:900px){.t30{grid-template-columns:1fr}.t30>div{padding:1.5rem 1.3rem}}
+</style>
 </head>
 <body>
 <!-- NAV -->
@@ -393,19 +482,19 @@ section.case-section{padding:6rem 5rem}
     <div class="hero-links"><a href="https://retail-intelligence-mcgn.streamlit.app" target="_blank" rel="noopener" class="hero-link-btn hero-link-primary">Live demo ↗</a><a href="https://github.com/marianunez-data/retail-intelligence" target="_blank" rel="noopener" class="hero-link-btn hero-link-ghost">GitHub ↗</a></div>
     <div class="kpi-strip">
       <div class="kpi-strip-item">
-        <span class="ksi-val g">0.786</span>
-        <span class="ksi-label">Retention AUC</span>
-        <span class="ksi-sub">1.9x lift in the top 20%</span>
+        <span class="ksi-val g">38%</span>
+        <span class="ksi-label">Returning buyers found</span>
+        <span class="ksi-sub">in the top 20% of the list · AUC 0.786</span>
       </div>
       <div class="kpi-strip-item">
         <span class="ksi-val gold">8.1%</span>
-        <span class="ksi-label">Catalogue error</span>
-        <span class="ksi-sub">vs 11.5% moving average</span>
+        <span class="ksi-label">Forecast error</span>
+        <span class="ksi-sub">vs 11.5% for a moving average</span>
       </div>
       <div class="kpi-strip-item">
         <span class="ksi-val blue">−2.91</span>
-        <span class="ksi-label">Price elasticity</span>
-        <span class="ksi-sub">frozen pizza</span>
+        <span class="ksi-label">Frozen pizza</span>
+        <span class="ksi-sub">the most price-sensitive category</span>
       </div>
       <div class="kpi-strip-item">
         <span class="ksi-val ">1.07M</span>
@@ -420,6 +509,21 @@ section.case-section{padding:6rem 5rem}
     </div>
   </div>
 </div>
+
+<!-- IN 30 SECONDS -->
+<section class="case-section t30-sec" style="background:var(--cream)">
+  <div class="content-wrap">
+    <div class="reveal">
+      <div class="case-label">In 30 seconds</div>
+      <h2 class="case-title">Three retail questions, <em style="font-style:italic;color:var(--warm)">one app</em></h2>
+    </div>
+    <div class="t30 reveal">
+      <div><span class="n">01</span><span class="t">The problem</span><p>Retailers need answers to three everyday questions: which customers will buy again, how many units each product will sell, and how price and promotions change demand.</p></div>
+      <div><span class="n">02</span><span class="t">What I built</span><p>Three models on real retail data (<b>1.07M</b> invoice lines and <b>524,674</b> store-product-weeks), brought together in one app with an AI analyst that answers questions from the data.</p></div>
+      <div><span class="n">03</span><span class="t">The result</span><p>The top 20% of the customer list holds <b>38%</b> of returning buyers, the total demand forecast misses by <b>8.1%</b> instead of 11.5%, and frozen pizza is the most price-sensitive category (<b>−2.91</b>).</p></div>
+    </div>
+  </div>
+</section>
 
 <section class="case-section" style="background:var(--white)" id="tour">
   <div class="content-wrap">
@@ -447,11 +551,14 @@ section.case-section{padding:6rem 5rem}
       </div>
       <div class="tpanels" id="riPanels">
         <div class="tpanel" data-panel="cus"><h3>Who will buy again in the next 90 days?</h3><p>XGBoost on 5,852 customers ranks who will come back. Seasonality moves probabilities, not rankings: a model trained in June predicted 31% repurchase for September, 43% happened, and the ranking stayed as good as on the holdout.</p>
-          <div class="tnums"><div><b>0.786</b><span>Holdout AUC</span></div><div><b>37.6%</b><span>of future buyers in the top 20% by score (1.9x lift)</span></div><div><b>0.794</b><span>Out-of-time AUC</span></div></div></div>
+          <div class="tnums"><div><b>0.786</b><span>Holdout AUC</span></div><div><b>37.6%</b><span>of future buyers in the top 20% by score (1.9x lift)</span></div><div><b>0.794</b><span>Out-of-time AUC</span></div></div>
+          <div class="plain"><b>In plain words</b><span>If marketing contacts only the top 1 in 5 customers on the list, it reaches almost 4 in 10 of everyone who will buy again, about twice what a random list would.</span></div></div>
         <div class="tpanel" data-panel="dem" hidden><h3>How many units will each product sell?</h3><p>1,041 products over 104 weeks. The model's main gain is on the catalogue total and on bias during the autumn ramp, which moving averages always trail.</p>
-          <div class="tnums"><div><b>8.1%</b><span>Catalogue error, vs 11.5% for the best moving average</span></div><div><b>+3.6%</b><span>Bias, vs −9.4% for the baseline</span></div><div><b>81%</b><span>of outcomes inside the calibrated 80% intervals</span></div></div></div>
+          <div class="tnums"><div><b>8.1%</b><span>Catalogue error, vs 11.5% for the best moving average</span></div><div><b>+3.6%</b><span>Bias, vs −9.4% for the 13-week average</span></div><div><b>81%</b><span>of outcomes inside the calibrated 80% intervals</span></div></div>
+          <div class="plain"><b>In plain words</b><span>The total four-week forecast misses by about 8%, against 11.5% for the moving-average method most planners use, and every product comes with a safe range for ordering stock.</span></div></div>
         <div class="tpanel" data-panel="pri" hidden><h3>How do price and promotions move demand?</h3><p>524,674 store-product-weeks across 77 stores. Promotional support, not the shelf tag, drives lift; discounts under 10% do nothing.</p>
-          <div class="tnums"><div><b>−1.05 to −2.91</b><span>Price elasticity, oral hygiene to frozen pizza</span></div><div><b>20 to 60%</b><span>Lift from circular and display</span></div><div><b>34.9%</b><span>Out-of-time WAPE, vs 46.6% for a store-product average</span></div></div></div>
+          <div class="tnums"><div><b>−1.05 to −2.91</b><span>Price elasticity, oral hygiene to frozen pizza</span></div><div><b>20 to 60%</b><span>Lift from circular and display</span></div><div><b>34.9%</b><span>Out-of-time WAPE, vs 46.6% for a store-product average</span></div></div>
+          <div class="plain"><b>In plain words</b><span>Frozen pizza shoppers react strongly to price, toothpaste shoppers barely do, and a flyer or an in-store display sells more than a small discount on the shelf tag.</span></div></div>
       </div>
     </div>
   </div>
@@ -459,24 +566,32 @@ section.case-section{padding:6rem 5rem}
 <section class="case-section" style="background:var(--white)">
   <div class="content-wrap">
     <div class="reveal">
-      <div class="case-label">Elasticity explorer</div>
-      <h2 class="case-title">How much does a 10% price change <em style="font-style:italic;color:var(--warm)">move units?</em></h2><div style="width:3rem;height:2px;background:var(--ink);margin:1.5rem 0 2rem"></div>
+      <div class="case-label">Price simulator</div>
+      <h2 class="case-title">What happens to sales when <em style="font-style:italic;color:var(--warm)">the price moves 10%?</em></h2><div style="width:3rem;height:2px;background:var(--ink);margin:1.5rem 0 2rem"></div>
     </div>
-    
-    <div class="elx reveal">
-      <p class="body-text" style="margin:0">Pick a category and a price move. The unit change is the category's base price elasticity times 10%.</p>
-      <div class="elx-cats" id="elCats" role="group" aria-label="Category"><button type="button" aria-pressed="false" data-i="0">Oral hygiene (−1.05)</button><button type="button" aria-pressed="false" data-i="1">Bag snacks (−1.24)</button><button type="button" aria-pressed="false" data-i="2">Cold cereal (−1.35)</button><button type="button" aria-pressed="true" data-i="3">Frozen pizza (−2.91)</button></div>
-      <div class="seg" id="elDir" role="group" aria-label="Price change" style="margin-top:1rem"><button type="button" data-d="up" aria-pressed="true">Price +10%</button><button type="button" data-d="down" aria-pressed="false">Price −10%</button></div>
-      <div class="elx-out" aria-live="polite">
-        <div><b id="elE">−2.91</b><span>Base price elasticity</span></div>
-        <div><b id="elU" style="color:var(--red)">−29.1%</b><span id="elLbl">Units, price +10%</span></div>
-        <div><b id="elC">+21%</b><span>Circular lift</span></div>
-        <div><b id="elD">+41%</b><span>Display lift</span></div>
+    <p class="body-text reveal" style="max-width:760px">Each category reacts differently to price. Pick one and a price move to see the effect the model measured across 77 stores.</p>
+    <div class="ps reveal">
+      <div class="ps-left">
+        <p class="ps-step">1 · Choose a category</p>
+        <div class="ps-cats" id="psCats" role="group" aria-label="Category"></div>
+        <p class="ps-step">2 · Move the price</p>
+        <div class="ps-dir" id="psDir" role="group" aria-label="Price change"><button type="button" data-d="up" aria-pressed="true">Raise 10%</button><button type="button" data-d="down" aria-pressed="false">Cut 10%</button></div>
       </div>
-      <div class="elx-meter"><i id="elBar" style="width:97%"></i></div>
-      <div class="elx-scale"><span>Less price-sensitive</span><span>More price-sensitive</span></div>
-      <p class="note" style="margin-top:1.2rem">Estimate from the model (docs/model_card_pricing.md): elasticity x 10%, constant elasticity, chain level. The simulator limits base price changes to ±10%, inside the observed price variation.</p>
+      <div class="ps-right" aria-live="polite">
+        <p class="ps-headline" id="psHead"></p>
+        <div class="ps-bars">
+          <div class="ps-bar"><span>Regular week</span><div class="track"><i class="fill" style="width:62.5%"></i></div><span class="v">100</span></div>
+          <div class="ps-bar after"><span id="psAfterL">After the change</span><div class="track"><i class="fill" id="psAfterB"></i></div><span class="v" id="psAfterV"></span></div>
+        </div>
+        <div class="ps-kpis">
+          <div><b id="psRev"></b><span>Revenue</span></div>
+          <div><b id="psCirc"></b><span>Extra units with a circular</span></div>
+          <div><b id="psDisp"></b><span>Extra units with a display</span></div>
+        </div>
+        <div class="ps-verdict" id="psVerdict"></div>
+      </div>
     </div>
+    <p class="ps-note">Units per 100 sold in a regular week. Constant-elasticity estimates from the fixed-effects model, the same formula as the live app's simulator. Price moves stay within ±10%, the range seen in the data.</p>
   </div>
 </section>
 <section class="case-section" style="background:var(--cream)">
@@ -485,11 +600,27 @@ section.case-section{padding:6rem 5rem}
       <div class="case-label">How it works</div>
       <h2 class="case-title">From raw files <em style="font-style:italic;color:var(--warm)">to an AI analyst</em></h2><div style="width:3rem;height:2px;background:var(--ink);margin:1.5rem 0 2rem"></div>
     </div>
-    <p class="body-text" style="max-width:760px">Each question has its own notebook, tested dbt models, validated models, a dashboard page and tools for the AI analyst. Click a step to see what it does.</p>
-    <div class="reveal">
-      <div class="stepper gen" style="--n:6" role="tablist" aria-label="Pipeline steps"><button type="button" role="tab" aria-selected="true" aria-controls="stepPanel" data-i="1"><span class="sn">01</span><span class="st">Ingest</span></button><button type="button" role="tab" aria-selected="false" aria-controls="stepPanel" data-i="2"><span class="sn">02</span><span class="st">dbt on DuckDB</span></button><button type="button" role="tab" aria-selected="false" aria-controls="stepPanel" data-i="3"><span class="sn">03</span><span class="st">Retention model</span></button><button type="button" role="tab" aria-selected="false" aria-controls="stepPanel" data-i="4"><span class="sn">04</span><span class="st">Demand model</span></button><button type="button" role="tab" aria-selected="false" aria-controls="stepPanel" data-i="5"><span class="sn">05</span><span class="st">Pricing model</span></button><button type="button" role="tab" aria-selected="false" aria-controls="stepPanel" data-i="6"><span class="sn">06</span><span class="st">App and AI analyst</span></button></div>
-      <div class="step-panel" id="stepPanel" role="tabpanel" aria-live="polite"><div class="big" id="spN">01</div><div><h3 id="spT">Ingest</h3><p id="spD">Two real public sources: UCI Online Retail II (1.07M invoice lines, 5,852 customers) and dunnhumby Breakfast at the Frat (524,674 store-product-weeks, 77 stores), loaded to Parquet.</p><div class="step-nav"><button type="button" id="spPrev">‹ Previous</button><button type="button" id="spNext">Next ›</button></div></div></div>
+    <p class="body-text reveal" style="max-width:760px">Three stages: build a trusted data foundation, answer each business question with a validated model, and put the answers in front of the people who decide.</p>
+    <div class="flow reveal">
+      <div class="flow-stage">
+        <div class="flow-stage-h"><span>Stage 1</span>Data foundation</div>
+        <div class="fcard"><div class="fcard-top"><span class="num">01</span><span class="metric">1.6M rows</span></div><h3>Ingest</h3><p>Download two real retail datasets: an online store's invoices and the weekly sales of 77 grocery stores.</p><div class="chips"><span>Python</span><span>Parquet</span></div></div>
+        <div class="fcard"><div class="fcard-top"><span class="num">02</span><span class="metric">42 data tests</span></div><h3>Clean and test</h3><p>Model the data in SQL with automatic checks that stop bad data before it reaches any model.</p><div class="chips"><span>dbt</span><span>DuckDB</span><span>SQL</span></div></div>
+      </div>
+      <div class="flow-arrow" aria-hidden="true"><i></i></div>
+      <div class="flow-stage">
+        <div class="flow-stage-h"><span>Stage 2</span>Three models</div>
+        <div class="fcard"><div class="fcard-top"><span class="num">03</span><span class="metric">AUC 0.786</span></div><h3>Who will buy again</h3><p>Scores every customer on the chance of ordering in the next 90 days, and explains each score.</p><div class="chips"><span>XGBoost</span><span>SHAP</span></div></div>
+        <div class="fcard"><div class="fcard-top"><span class="num">04</span><span class="metric">8.1% error</span></div><h3>How much will sell</h3><p>Forecasts four weeks of units for 1,041 products, with a range for safety stock.</p><div class="chips"><span>Gradient boosting</span><span>Conformal intervals</span></div></div>
+        <div class="fcard"><div class="fcard-top"><span class="num">05</span><span class="metric">77 stores</span></div><h3>What price and promotion</h3><p>Measures how price, discounts, flyers and displays move sales, separating them from season and store size.</p><div class="chips"><span>pyfixest</span><span>Fixed effects</span></div></div>
+      </div>
+      <div class="flow-arrow" aria-hidden="true"><i></i></div>
+      <div class="flow-stage">
+        <div class="flow-stage-h"><span>Stage 3</span>Decisions</div>
+        <div class="fcard dark"><div class="fcard-top"><span class="num">06</span><span class="metric">9 pages</span></div><h3>App and AI analyst</h3><p>A live dashboard and an AI analyst that answers business questions through the models, without touching the data directly.</p><div class="gets-h">What decision-makers get</div><ul class="gets"><li>Contact lists of customers to win back</li><li>Order quantities with a safe range</li><li>Price and promotion scenarios with profit</li><li>Answers to business questions in plain English</li></ul><div class="chips"><span>Streamlit</span><span>Gemini</span><span>Docker</span></div></div>
+      </div>
     </div>
+    <div class="flow-foot reveal"><span><b>55</b> automated tests</span><span><b>CI</b> on every pull request</span><span><b>3</b> storytelling notebooks</span><span><b>Live</b> on Streamlit Cloud</span></div>
   </div>
 </section>
 <section class="case-section" style="background:var(--white)">
@@ -498,7 +629,7 @@ section.case-section{padding:6rem 5rem}
       <div class="case-label">The live app</div>
       <h2 class="case-title">Inside <em style="font-style:italic;color:var(--warm)">the dashboard</em></h2><div style="width:3rem;height:2px;background:var(--ink);margin:1.5rem 0 2rem"></div>
     </div>
-    <p class="body-text reveal" style="max-width:760px">Every page has a "How to read this page" guide, and every KPI explains itself on hover. Click any screen to enlarge it.</p>
+    <p class="body-text reveal" style="max-width:760px">Every analysis page has a "How to read this page" guide, and the key metrics explain themselves on hover. Click any screen to enlarge it.</p>
     <div class="gallery six reveal">
       <figure>
         <button type="button" class="gl" data-lb="assets/img/retail-intel/home.png" data-cap="Overview" aria-label="Open Overview full size"><img src="assets/img/retail-intel/home.png" alt="Overview page with the three modules" width="1440" height="1000" loading="lazy" decoding="async"/></button>
@@ -560,7 +691,7 @@ section.case-section{padding:6rem 5rem}
   </a>
 </div>
 
-<a class="wa-float" href="https://wa.me/573115728569?text=Hi%20Maria%20Camila%2C%20I%20saw%20your%20portfolio" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></a>
+<a class="wa-float" href="https://wa.me/573009100085?text=Hi%20Maria%20Camila%2C%20I%20saw%20your%20portfolio" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></a>
 
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Image viewer">
   <button class="lb-btn lb-close" type="button" aria-label="Close">✕</button>
@@ -585,29 +716,6 @@ section.case-section{padding:6rem 5rem}
 })();
 </script>
 <script>
-(function(){
-  var S=[["Ingest", "Two real public sources: UCI Online Retail II (1.07M invoice lines, 5,852 customers) and dunnhumby Breakfast at the Frat (524,674 store-product-weeks, 77 stores), loaded to Parquet."], ["dbt on DuckDB", "Staging, intermediate and mart models for each module, with custom tests for leakage, the product-week grid, the pricing panel and value ranges."], ["Retention model", "A snapshot design that prevents leakage, XGBoost compared by repeated cross-validation, holdout and out-of-time validation, and SHAP explanations with next-best actions."], ["Demand model", "One global gradient boosting model with Poisson and quantile losses, backtested at twelve origins against four planner baselines, with conformal 80% intervals."], ["Pricing model", "Log-log regression with store x product and category x week fixed effects, partial pooling of product elasticities, promotion lifts and a promotion simulator."], ["App and AI analyst", "A Streamlit app with nine pages and an AI analyst that only calls tools: guarded single-SELECT SQL on three tables, a 200-row limit and locked DuckDB settings."]], btns=document.querySelectorAll('.stepper button'), cur=1;
-  function go(i){cur=((i-1+S.length)%S.length)+1; btns.forEach(function(b){b.setAttribute('aria-selected',+b.dataset.i===cur)});
-    document.getElementById('spN').textContent=(cur<10?'0':'')+cur; document.getElementById('spT').textContent=S[cur-1][0]; document.getElementById('spD').textContent=S[cur-1][1]}
-  btns.forEach(function(b){b.addEventListener('click',function(){go(+b.dataset.i)})});
-  document.getElementById('spPrev').addEventListener('click',function(){go(cur-1)});
-  document.getElementById('spNext').addEventListener('click',function(){go(cur+1)});
-})();
-</script><script>
-(function(){
-  var E=[["Oral hygiene", -1.05, "+42%", "+20%"], ["Bag snacks", -1.24, "+41%", "+41%"], ["Cold cereal", -1.35, "+50%", "+59%"], ["Frozen pizza", -2.91, "+21%", "+41%"]], cats=document.querySelectorAll('#elCats button'), dirs=document.querySelectorAll('#elDir button'), ci=3, up=true;
-  function f(x){return (x>0?'+':'−')+Math.abs(x).toFixed(1)+'%'}
-  function upd(){var e=E[ci], ch=e[1]*10*(up?1:-1);
-    cats.forEach(function(b){b.setAttribute('aria-pressed',+b.dataset.i===ci)}); dirs.forEach(function(b){b.setAttribute('aria-pressed',(b.dataset.d==='up')===up)});
-    document.getElementById('elE').textContent=e[1].toFixed(2).replace('-','−'); document.getElementById('elU').textContent=f(ch);
-    document.getElementById('elU').style.color=ch<0?'var(--red)':'var(--green)';
-    document.getElementById('elC').textContent=e[2]; document.getElementById('elD').textContent=e[3];
-    document.getElementById('elLbl').textContent='Units, price '+(up?'+10%':'−10%');
-    document.getElementById('elBar').style.width=(Math.abs(e[1])/3*100)+'%'}
-  cats.forEach(function(b){b.addEventListener('click',function(){ci=+b.dataset.i;upd()})});
-  dirs.forEach(function(b){b.addEventListener('click',function(){up=b.dataset.d==='up';upd()})}); upd();
-})();
-</script><script>
 document.querySelectorAll('[data-tabs]').forEach(function(g){
   var bs=g.querySelectorAll('[role=tab]'), root=document.getElementById(g.dataset.tabs);
   bs.forEach(function(b){b.addEventListener('click',function(){
@@ -624,6 +732,32 @@ const obs = new IntersectionObserver((entries) => {
   });
 }, { threshold: 0.07 });
 revEls.forEach(el => obs.observe(el));
+</script>
+<script>
+(function(){
+  var C=[
+    {n:"Oral hygiene",e:-1.0524,c:"+42%",d:"+20%",v:"Least price-sensitive: a price change barely moves revenue, and a flyer works about twice as well as a display."},
+    {n:"Bag snacks",e:-1.2399,c:"+41%",d:"+41%",v:"Moderately price-sensitive: a flyer or a display adds about 40% more units, more than a 10% price cut."},
+    {n:"Cold cereal",e:-1.3524,c:"+50%",d:"+59%",v:"Moderately price-sensitive and the strongest response to promotional support: a display adds almost 60% more units."},
+    {n:"Frozen pizza",e:-2.9062,c:"+21%",d:"+41%",v:"Most price-sensitive: a 10% price cut grows units by more than a third, so price is the main lever here."}],
+    cats=document.getElementById('psCats'), dirs=document.querySelectorAll('#psDir button'), ci=3, up=true;
+  if(!cats) return;
+  C.forEach(function(c,i){var b=document.createElement('button'); b.type='button'; b.className='ps-cat'; b.dataset.i=i;
+    b.innerHTML='<span class="n">'+c.n+'</span><span class="e">'+c.e.toFixed(2).replace('-','\u2212')+'<i style="--w:'+(Math.abs(c.e)/3*100)+'%"></i></span>';
+    b.addEventListener('click',function(){ci=i;upd()}); cats.appendChild(b)});
+  dirs.forEach(function(b){b.addEventListener('click',function(){up=b.dataset.d==='up';upd()})});
+  function pct(x){return (x>0?'+':'\u2212')+Math.abs(x).toFixed(0)+'%'}
+  function upd(){var c=C[ci], f=up?1.1:0.9, u=Math.pow(f,c.e), rev=f*u-1, units=Math.round(100*u);
+    [].forEach.call(cats.children,function(b,i){b.setAttribute('aria-pressed',i===ci)});
+    dirs.forEach(function(b){b.setAttribute('aria-pressed',(b.dataset.d==='up')===up)});
+    document.getElementById('psHead').innerHTML=(up?'Raise':'Cut')+' the price of <b>'+c.n.toLowerCase()+'</b> by 10% and every 100 units sold become <b>'+units+'</b>.';
+    var bar=document.getElementById('psAfterB'); bar.style.width=(units/160*100)+'%'; bar.style.setProperty('--c',up?'var(--red)':'var(--green)');
+    document.getElementById('psAfterV').textContent=units; document.getElementById('psAfterL').textContent=up?'Price +10%':'Price \u221210%';
+    var r=document.getElementById('psRev'); r.textContent=pct(rev*100); r.style.color=rev<0?'var(--red)':'var(--green)';
+    document.getElementById('psCirc').textContent=c.c; document.getElementById('psDisp').textContent=c.d;
+    document.getElementById('psVerdict').textContent=c.v}
+  upd();
+})();
 </script>
 </body>
 </html>

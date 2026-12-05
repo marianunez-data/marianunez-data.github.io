@@ -204,9 +204,62 @@ section.case-section{padding:6rem 5rem}
 .rule-tier em{font-style:normal;font-family:'DM Mono',monospace;font-size:.62rem;color:var(--muted);display:block;margin-top:.4rem}
 .rule-note{font-family:'DM Mono',monospace;font-size:.64rem;color:#6A6865;margin-top:1.3rem;line-height:1.7}
 @media(max-width:700px){.rule-tiers{grid-template-columns:1fr}.rule-x{padding:1.6rem 1.2rem}}
+
+/* ── EVALUATION ──────────────────────────────── */
+.eval-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-top:2.5rem}
+.eval-card{background:var(--white);border:1px solid var(--border);padding:2.2rem 2rem}
+.eval-card h3{font-family:'DM Mono',monospace;font-size:.6rem;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);margin-bottom:.4rem;font-weight:400}
+.eval-card .eval-hint{font-size:.82rem;line-height:1.6;color:#6A6865;margin-bottom:1.6rem}
+.band{display:grid;grid-template-columns:5.2rem 1fr 3rem;align-items:center;gap:.8rem;margin-bottom:.7rem;font-family:'DM Mono',monospace;font-size:.66rem;color:#5A5855}
+.band-track{height:12px;background:#F2EFE8;position:relative}
+.band-fill{height:100%;background:#CFC6B6}
+.band.hot .band-fill{background:var(--warm)}
+.band.hot{color:var(--ink);font-weight:500}
+.band-val{text-align:right;font-variant-numeric:tabular-nums}
+.band-n{display:block;font-size:.55rem;color:var(--muted);font-weight:400}
+.band-target{position:absolute;top:-4px;bottom:-4px;width:1px;background:var(--ink)}
+.eval-foot{font-family:'DM Mono',monospace;font-size:.6rem;color:var(--muted);margin-top:1.2rem;line-height:1.7}
+.thr-top{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:1rem}
+.thr-val{font-family:'DM Mono',monospace;font-size:2.6rem;font-weight:500;line-height:1;letter-spacing:-.03em}
+.thr-val small{font-size:.8rem;color:var(--muted);margin-left:.3rem;letter-spacing:0}
+.thr-badge{font-family:'DM Mono',monospace;font-size:.58rem;letter-spacing:.12em;text-transform:uppercase;padding:.35rem .7rem;background:var(--ink);color:var(--warm2);visibility:hidden}
+.thr-badge.show{visibility:visible}
+#thrIn{width:100%;accent-color:#0D0D0D;cursor:pointer;margin-bottom:.3rem}
+.thr-scale{display:flex;justify-content:space-between;font-family:'DM Mono',monospace;font-size:.58rem;color:var(--muted);margin-bottom:1.6rem}
+.thr-row{margin-bottom:1.1rem}
+.thr-row-head{display:flex;justify-content:space-between;font-family:'DM Mono',monospace;font-size:.64rem;margin-bottom:.4rem}
+.thr-row-head b{font-weight:500;font-variant-numeric:tabular-nums}
+.thr-bar{height:10px;background:#F2EFE8}
+.thr-bar span{display:block;height:100%;transition:width .3s ease}
+.thr-bar.far span{background:var(--red)}
+.thr-bar.frr span{background:#C8972E}
+.thr-sub{font-size:.78rem;color:#6A6865;margin-top:.3rem;line-height:1.5}
+
+/* ── LIMITATIONS ─────────────────────────────── */
+.limits{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem;margin-top:2.5rem}
+.limit{border:1px solid var(--border);background:var(--white);padding:1.5rem 1.6rem}
+.limit b{display:block;font-family:'DM Mono',monospace;font-size:.66rem;letter-spacing:.06em;margin-bottom:.45rem;color:var(--ink);font-weight:500}
+.limit p{font-size:.84rem;line-height:1.65;color:#5A5855}
+.limit em{font-style:normal;font-family:'DM Mono',monospace;font-size:.6rem;color:var(--green);display:block;margin-top:.55rem}
+@media(max-width:1100px){.eval-grid,.limits{grid-template-columns:1fr}}
+.hy{font-family:'Syne',sans-serif;font-weight:400;font-size:.8em;display:inline-block;transform:translateY(-.04em)}
 </style>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='8' fill='%230D0D0D'/%3E%3Ctext x='32' y='46' font-family='Georgia,serif' font-size='40' fill='%23E8C87A' text-anchor='middle'%3EM%3C/text%3E%3C/svg%3E"/>
 <style>.wa-float{position:fixed;right:20px;bottom:calc(20px + env(safe-area-inset-bottom));z-index:150;width:56px;height:56px;border-radius:50%;background:#25D366;color:#FFFFFF;display:flex;align-items:center;justify-content:center;text-decoration:none;box-shadow:0 6px 20px rgba(13,13,13,.22),0 2px 6px rgba(13,13,13,.12);transition:transform .25s,box-shadow .25s,opacity .3s}.wa-float:hover,.wa-float:focus-visible{transform:scale(1.06);box-shadow:0 10px 26px rgba(13,13,13,.28),0 3px 8px rgba(13,13,13,.14)}.wa-float svg{width:28px;height:28px}.wa-float::before{content:"Chat on WhatsApp";position:absolute;right:calc(100% + 12px);top:50%;transform:translate(6px,-50%);background:#0D0D0D;color:#F7F4EE;font-family:"DM Mono",monospace;font-size:11px;letter-spacing:.04em;white-space:nowrap;padding:6px 10px;border-radius:3px;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}.wa-float:hover::before,.wa-float:focus-visible::before{opacity:1;transform:translate(0,-50%)}@media (max-width:639px){.wa-float{width:52px;height:52px;right:14px;bottom:calc(14px + env(safe-area-inset-bottom))}.wa-float svg{width:26px;height:26px}.wa-float::before{display:none}body{padding-bottom:84px}}@media(max-width:600px){nav .nav-right .nav-pill.ghost,nav .nav-right>div{display:none!important}nav .nav-right{gap:.6rem}}</style>
+<style>
+/* In 30 seconds */
+.t30-sec{border-bottom:1px solid var(--border)}
+.t30{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);border:1px solid var(--border);margin-top:2.2rem}
+.t30>div{background:var(--white);padding:1.9rem 1.7rem 1.8rem;position:relative}
+.t30-sec.alt .t30>div{background:#FBF9F5}
+.t30>div::before{content:'';position:absolute;left:0;top:0;width:0;height:3px;background:var(--warm);transition:width .45s ease}
+.t30>div:hover::before{width:100%}
+.t30 .n{display:block;font-family:'DM Mono',monospace;font-size:1.5rem;font-weight:500;color:var(--warm);line-height:1;margin-bottom:.9rem}
+.t30 .t{display:block;font-family:'Cormorant Garamond',serif;font-size:1.45rem;font-weight:500;line-height:1.2;color:var(--ink);margin-bottom:.55rem}
+.t30 p{font-family:'Syne',sans-serif;font-size:.92rem;line-height:1.72;color:#4A4844;margin:0}
+.t30 p b{color:var(--ink);font-weight:600}
+@media(max-width:900px){.t30{grid-template-columns:1fr}.t30>div{padding:1.5rem 1.3rem}}
+</style>
 </head>
 <body>
 
@@ -243,7 +296,7 @@ section.case-section{padding:6rem 5rem}
       <div class="kpi-strip-item">
         <span class="ksi-val blue">5.02y</span>
         <span class="ksi-label">Test MAE</span>
-        <span class="ksi-sub">Global · UTKFace test set</span>
+        <span class="ksi-sub">Off by ~5 yrs on average · 1,117 test faces</span>
       </div>
       <div class="kpi-strip-item">
         <span class="ksi-val g">4.34y</span>
@@ -258,7 +311,7 @@ section.case-section{padding:6rem 5rem}
       <div class="kpi-strip-item">
         <span class="ksi-val">79.7%</span>
         <span class="ksi-label">Auto-Approval</span>
-        <span class="ksi-sub">Adults 25+ · pass instantly</span>
+        <span class="ksi-sub">Of legal adults (21+) · no ID check</span>
       </div>
       <div class="kpi-strip-item">
         <span class="ksi-val g">21</span>
@@ -269,6 +322,21 @@ section.case-section{padding:6rem 5rem}
   </div>
 </div>
 
+<!-- IN 30 SECONDS -->
+<section class="case-section t30-sec" style="background:var(--cream)">
+  <div class="content-wrap">
+    <div class="reveal">
+      <div class="case-label">In 30 seconds</div>
+      <h2 class="case-title">Age checks, <em style="font-style:italic;color:var(--warm)">consistent at every till</em></h2>
+    </div>
+    <div class="t30 reveal">
+      <div><span class="n">01</span><span class="t">The problem</span><p>Shops selling age-restricted products face fines when a minor is not identified, and staff checks are inconsistent at busy times.</p></div>
+      <div><span class="n">02</span><span class="t">What I built</span><p>A computer vision model that estimates a customer's age from one face image in <b>17 ms</b> on a standard CPU and applies a three-tier rule: block the sale, check ID, or approve.</p></div>
+      <div><span class="n">03</span><span class="t">The result</span><p>It is off by about <b>5 years</b> on average (<b>4.34</b> years for ages 18 to 25), never auto-approves anyone predicted under 25, and lets about <b>8 in 10</b> adults through with no ID check.</p></div>
+    </div>
+  </div>
+</section>
+
 <!-- OVERVIEW -->
 <section class="case-section" style="background:var(--white)">
   <div class="content-wrap">
@@ -276,7 +344,7 @@ section.case-section{padding:6rem 5rem}
       <div>
         <div class="case-label">Problem</div>
         <h2 class="case-title">Reinforcing Compliance to Reduce Fines and Optimize&nbsp;Verification</h2>
-        <p class="body-text">Retail businesses selling age-restricted products face regulatory fines averaging $10,000 per violation (illustrative estimate) when minors are not properly identified. Human verification is inconsistent, employees make errors under pressure during rush hours, shift changes, and high-volume&nbsp;periods.</p>
+        <p class="body-text">Retail businesses selling age-restricted products face regulatory fines when minors are not properly identified (we use $10,000 per violation as an illustrative figure). Human verification is inconsistent: employees make errors under pressure during rush hours, shift changes, and high-volume&nbsp;periods.</p>
         <p class="body-text">A single non-compliance event can trigger license suspension and reputational damage far exceeding direct fine costs. Compliance burden scales linearly with headcount while accuracy remains unpredictably variable across staff, locations, and&nbsp;shifts.</p>
         <div class="mission-block">
           <p><strong>Mission:</strong> Automate the first layer of age verification, ensuring customers predicted under 25 are never auto-approved at point of&nbsp;sale.</p>
@@ -284,13 +352,13 @@ section.case-section{padding:6rem 5rem}
       </div>
       <div>
         <div class="case-label">Solution</div>
-        <h2 class="case-title">A real&#8209;time compliance layer from camera to decision in&nbsp;17&nbsp;ms</h2>
+        <h2 class="case-title">A real<span class="hy">-</span>time compliance layer: age estimated in&nbsp;17&nbsp;ms on a standard&nbsp;CPU</h2>
         <p class="body-text">AgeGuard AI deploys a deep learning vision model at point of sale that predicts customer age from a single face image and triggers the appropriate compliance action, instantly, consistently, and at&nbsp;scale.</p>
-        <p class="body-text">The three-tier alert system routes every transaction through one of three decision paths. Customers predicted under 25 are never auto-approved: they are blocked or sent to ID verification. Supervisors engage only for the ambiguous 21–25 window, eliminating unnecessary friction for the majority of adult&nbsp;customers.</p>
+        <p class="body-text">The three-tier alert system routes every transaction through one of three decision paths. Customers predicted under 25 are never auto-approved: they are blocked or sent to ID verification. Staff step in only on those two paths, so about 8 in 10 adult customers pass with no ID&nbsp;check.</p>
         <div class="alert-tiers">
-          <div class="alert-tier"><div class="tier-dot red"></div><span style="color:var(--red);font-weight:500;letter-spacing:.05em">RED</span>:&ensp;Predicted age &lt;&nbsp;21 &nbsp;·&nbsp; Block sale immediately</div>
-          <div class="alert-tier"><div class="tier-dot yellow"></div><span style="color:#B8860B;font-weight:500;letter-spacing:.05em">YELLOW</span>:&ensp;Predicted age 21 to under 25 &nbsp;·&nbsp; Request physical ID</div>
-          <div class="alert-tier"><div class="tier-dot green"></div><span style="color:var(--green);font-weight:500;letter-spacing:.05em">GREEN</span>:&ensp;Predicted age ≥&nbsp;25 &nbsp;·&nbsp; Auto-approve, no friction</div>
+          <div class="alert-tier"><div class="tier-dot red"></div><span style="color:var(--red);font-weight:500;letter-spacing:.05em">RED · BLOCK</span>:&ensp;Predicted age &lt;&nbsp;21 &nbsp;·&nbsp; Deny sale, alert supervisor</div>
+          <div class="alert-tier"><div class="tier-dot yellow"></div><span style="color:#B8860B;font-weight:500;letter-spacing:.05em">YELLOW · VERIFY</span>:&ensp;Predicted age 21 to under 25 &nbsp;·&nbsp; Request physical ID</div>
+          <div class="alert-tier"><div class="tier-dot green"></div><span style="color:var(--green);font-weight:500;letter-spacing:.05em">GREEN · APPROVED</span>:&ensp;Predicted age ≥&nbsp;25 &nbsp;·&nbsp; Sale cleared, no friction</div>
         </div>
       </div>
     </div>
@@ -314,7 +382,7 @@ section.case-section{padding:6rem 5rem}
       <div class="rule-tiers">
         <div class="rule-tier red" data-tier="red"><b>RED · BLOCK SALE</b><span>Predicted minor. The sale is blocked immediately.</span><em>age &lt; 21</em></div>
         <div class="rule-tier yellow" data-tier="yellow"><b>YELLOW · REQUEST ID</b><span>Close to the legal age. Staff check a physical ID.</span><em>21 ≤ age &lt; 25</em></div>
-        <div class="rule-tier green on" data-tier="green"><b>GREEN · AUTO-APPROVE</b><span>Predicted adult. The sale proceeds with no staff intervention.</span><em>age ≥ 25</em></div>
+        <div class="rule-tier green on" data-tier="green"><b>GREEN · APPROVED</b><span>Predicted adult. The sale proceeds with no staff intervention.</span><em>age ≥ 25</em></div>
       </div>
       <p class="rule-note">This shows the deterministic decision rule applied to the model's predicted age (src/inference.py, legal age 21, alert threshold 25), not live model output.</p>
     </div>
@@ -334,12 +402,13 @@ section.case-section{padding:6rem 5rem}
           <div class="arch-card-title">Model Configuration</div>
           <div class="arch-row"><span class="arch-key">Architecture</span><span class="arch-val">EfficientNetV2-S · 20.3M params</span></div>
           <div class="arch-row"><span class="arch-key">Task</span><span class="arch-val">Age regression from face images</span></div>
-          <div class="arch-row"><span class="arch-key">Backbone</span><span class="arch-val">ImageNet pretrained · Linear head</span></div>
+          <div class="arch-row"><span class="arch-key">Backbone</span><span class="arch-val">torchvision · ImageNet pretrained</span></div>
+          <div class="arch-row"><span class="arch-key">Regression Head</span><span class="arch-val">1280 → 128 → ReLU → Dropout 0.3 → 1</span></div>
           <div class="arch-row"><span class="arch-key">Loss Function</span><span class="arch-val">HuberLoss (δ = 1.0)</span></div>
-          <div class="arch-row"><span class="arch-key">Optimizer</span><span class="arch-val">AdamW · LR 1e-4</span></div>
+          <div class="arch-row"><span class="arch-key">Optimizer</span><span class="arch-val">AdamW · LR 3e-4 · weight decay 1e-4</span></div>
           <div class="arch-row"><span class="arch-key">Scheduler</span><span class="arch-val">CosineAnnealingLR · 20 epochs</span></div>
-          <div class="arch-row"><span class="arch-key">Training</span><span class="arch-val">Mixed precision (AMP)</span></div>
-          <div class="arch-row"><span class="arch-key">Face Detector</span><span class="arch-val">OpenCV DNN SSD · conf 0.7</span></div>
+          <div class="arch-row"><span class="arch-key">Training</span><span class="arch-val">AMP · RTX 4080 · 6.2 min · best val MAE 5.09 (epoch 19)</span></div>
+          <div class="arch-row"><span class="arch-key">Face Detector</span><span class="arch-val">OpenCV DNN SSD · 0.7 audit / 0.3 crop</span></div>
           <div class="arch-row"><span class="arch-key">Face Margin</span><span class="arch-val">40% crop padding</span></div>
           <div class="arch-row"><span class="arch-key">Input</span><span class="arch-val">224 × 224 · ImageNet norm (Δ &lt; 0.05)</span></div>
           <div class="arch-row"><span class="arch-key">Dataset</span><span class="arch-val">UTKFace · 7,446 clean images</span></div>
@@ -359,7 +428,7 @@ section.case-section{padding:6rem 5rem}
           <div class="qa-big-num" style="color:#4ADE80">21<span style="font-size:1.4rem;color:rgba(74,222,128,.5)">/21</span></div>
           <div class="qa-text-col">
             <div class="qa-text-title">pytest automated tests</div>
-            <div class="qa-text-sub">Config · Dataset · Model · Inference · API<br>GitHub Actions runs lint and 14 tests on every push; 7 need DVC-tracked data</div>
+            <div class="qa-text-sub">Config · Dataset · Model · Inference<br>GitHub Actions runs lint and 14 tests on every push; 7 need DVC-tracked data</div>
           </div>
         </div>
 
@@ -377,20 +446,60 @@ section.case-section{padding:6rem 5rem}
   </div>
 </section>
 
+<!-- EVALUATION -->
+<section class="case-section" style="background:var(--white)">
+  <div class="content-wrap">
+    <div class="reveal">
+      <div class="case-label">Evaluation</div>
+      <h2 class="case-title">Where the model is accurate, and why the threshold is&nbsp;25</h2>
+      <p class="body-text" style="max-width:740px">All numbers come from 1,117 held-out test faces the model never saw in training. MAE (mean absolute error) is how many years the prediction is off, on average. 61% of predictions land within 5 years of the true age, and 87% within&nbsp;10.</p>
+    </div>
+    <div class="eval-grid reveal">
+      <div class="eval-card">
+        <h3>Error by age band (MAE, years)</h3>
+        <p class="eval-hint">Lower is better. The line marks the 5.0-year target.</p>
+        <div id="bands"></div>
+        <p class="eval-foot">n = test faces per band. Error grows with age. At 60+ no ID check is required, so that band does not affect the compliance&nbsp;decision.</p>
+      </div>
+      <div class="eval-card">
+        <h3>Threshold trade-off explorer</h3>
+        <p class="eval-hint">Move the threshold. A higher threshold lets fewer minors through, but more adults are asked for&nbsp;ID.</p>
+        <div class="thr-top">
+          <div class="thr-val"><span id="thrOut">25</span><small>years · alert threshold</small></div>
+          <span class="thr-badge" id="thrBadge">Selected</span>
+        </div>
+        <input type="range" id="thrIn" min="21" max="28" step="1" value="25" aria-label="Alert threshold"/>
+        <div class="thr-scale"><span>21</span><span>22</span><span>23</span><span>24</span><span>25</span><span>26</span><span>27</span><span>28</span></div>
+        <div class="thr-row">
+          <div class="thr-row-head"><span style="color:var(--red)">False Accept Rate · minors auto-approved</span><b id="farOut"></b></div>
+          <div class="thr-bar far"><span id="farBar"></span></div>
+          <div class="thr-sub" id="farSub"></div>
+        </div>
+        <div class="thr-row">
+          <div class="thr-row-head"><span style="color:#9A7012">False Reject Rate · adults asked for ID</span><b id="frrOut"></b></div>
+          <div class="thr-bar frr"><span id="frrBar"></span></div>
+          <div class="thr-sub" id="frrSub"></div>
+        </div>
+        <p class="eval-foot">Test set: 301 minors (under 21), 816 legal adults. The two error rates cross between 23 and 24. 25 was chosen to push further toward compliance. Source: threshold_analysis.json.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- BUSINESS IMPACT -->
 <section class="case-section roi-section">
   <div class="content-wrap">
     <div class="reveal">
       <div class="case-label">Business Impact</div>
       <h2 class="case-title">System Impact on Operations</h2>
-      <p class="body-text" style="max-width:740px">One underage sale violation costs an average of $10,000 in fines (illustrative estimate). AgeGuard AI adds a consistent, automated verification layer that supports staff during peak hours, reducing regulatory liability while improving checkout&nbsp;throughput.</p>
+      <p class="body-text" style="max-width:740px">We use $10,000 per violation as an illustrative fine. AgeGuard AI adds a consistent, automated verification layer that supports staff during peak hours, reducing regulatory liability while improving checkout&nbsp;throughput.</p>
     </div>
 
     <div class="impact-grid reveal">
       <div class="impact-cell c-green">
-        <span class="impact-lbl">Estimated Annual Fines Avoided</span>
+        <span class="impact-lbl">Annual Fine Exposure per Store</span>
         <span class="impact-num g">$20,000</span>
-        <p class="impact-desc">Illustrative estimate: per store, based on 2 average violations per year at $10,000 each. One consistent compliance layer pays for itself in avoided fines&nbsp;alone.</p>
+        <p class="impact-desc">Illustrative: 2 violations per year at $10,000 each. This is the risk AgeGuard reduces. Every customer predicted under 25 gets a block or an ID&nbsp;check.</p>
       </div>
       <div class="impact-cell c-gold">
         <span class="impact-lbl">Staff Hours Saved Annually</span>
@@ -415,7 +524,7 @@ section.case-section{padding:6rem 5rem}
         <div class="pipeline-step">
           <div class="ps-circle">01</div>
           <div class="ps-title">Camera captures</div>
-          <div class="ps-desc">POS camera detects customer face at checkout. No customer action&nbsp;required.</div>
+          <div class="ps-desc">OpenCV DNN finds the face in the POS camera frame and crops it with a 40% margin. No customer action&nbsp;required.</div>
         </div>
         <div class="pipeline-step">
           <div class="ps-circle">02</div>
@@ -430,7 +539,7 @@ section.case-section{padding:6rem 5rem}
         <div class="pipeline-step">
           <div class="ps-circle">04</div>
           <div class="ps-title">Staff acts</div>
-          <div class="ps-desc">Supervisor verifies flagged transactions. Full audit trail logged for compliance&nbsp;records.</div>
+          <div class="ps-desc">Staff check the ID on flagged transactions, then complete or deny the&nbsp;sale.</div>
         </div>
       </div>
     </div>
@@ -444,19 +553,19 @@ section.case-section{padding:6rem 5rem}
     <div class="reveal">
       <h2 class="case-title">Compliance <em style="font-style:italic;color:var(--warm)">at Scale</em></h2>
       <div style="width:3rem;height:2px;background:var(--ink);margin:1.5rem 0 2rem"></div>
-      <p class="body-text" style="max-width:740px">By automating the first layer of age verification, AgeGuard AI converts a high-risk, variable human process into a deterministic, auditable compliance layer, operating at 17 ms per transaction with consistent accuracy precisely where it matters most: the 18–25 critical&nbsp;band.</p>
+      <p class="body-text" style="max-width:740px">By automating the first layer of age verification, AgeGuard AI turns a variable human judgment into the same rule applied to every customer, every shift, at 17&nbsp;ms per face. Error is below the global average in the 18–25 band, the ages where the legal decision is&nbsp;made.</p>
     </div>
 
     <div style="display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--border);margin-top:2.5rem" class="reveal">
       <div style="padding:2.5rem 2.2rem;border-right:1px solid var(--border);border-bottom:1px solid var(--border)">
         <div style="font-family:'DM Mono',monospace;font-size:.58rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:1rem">Auto-Approved Transactions</div>
         <div style="font-family:'DM Mono',monospace;font-size:2.2rem;font-weight:400;color:#2A7A4B;line-height:1;margin-bottom:1rem">79.7<span style="font-size:.55em">%</span></div>
-        <p style="font-size:.82rem;line-height:1.7;color:#5A5855">Adult customers predicted 25 or older pass instantly, with no staff intervention. Frictionless experience for the clear majority of&nbsp;shoppers.</p>
+        <p style="font-size:.82rem;line-height:1.7;color:#5A5855">Share of legal adults (21+) predicted 25 or older, who pass instantly with no staff intervention. The other 20.3% are asked for ID (False Reject&nbsp;Rate).</p>
       </div>
       <div style="padding:2.5rem 2.2rem;border-bottom:1px solid var(--border)">
         <div style="font-family:'DM Mono',monospace;font-size:.58rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:1rem">False Accept Rate · T = 25</div>
         <div style="font-family:'DM Mono',monospace;font-size:2.2rem;font-weight:400;color:var(--muted);line-height:1;margin-bottom:1rem">12.3<span style="font-size:.55em">%</span></div>
-        <p style="font-size:.82rem;line-height:1.7;color:#5A5855">Down from 28.9% at t = 21. Optimized threshold halves compliance exposure while maintaining customer throughput and checkout&nbsp;speed.</p>
+        <p style="font-size:.82rem;line-height:1.7;color:#5A5855">Share of minors (under 21) the model would still auto-approve. Down from 28.9% at t&nbsp;=&nbsp;21: 37 of 301 test minors instead of 87, a 57% cut. This is why AgeGuard is a first layer that supports staff, not a replacement for ID&nbsp;checks.</p>
       </div>
       <div style="padding:2.5rem 2.2rem;border-right:1px solid var(--border)">
         <div style="font-family:'DM Mono',monospace;font-size:.58rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:1rem">Inference Latency · CPU</div>
@@ -466,8 +575,24 @@ section.case-section{padding:6rem 5rem}
       <div style="padding:2.5rem 2.2rem">
         <div style="font-family:'DM Mono',monospace;font-size:.58rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:1rem">MAE · Critical Band 18-25</div>
         <div style="font-family:'DM Mono',monospace;font-size:2.2rem;font-weight:400;color:var(--warm);line-height:1;margin-bottom:1rem">4.34<span style="font-size:.55em">y</span></div>
-        <p style="font-size:.82rem;line-height:1.7;color:#5A5855">Outperforms the global MAE of 5.02y in the highest-risk window. Accuracy is greatest exactly where compliance risk is at its&nbsp;peak.</p>
+        <p style="font-size:.82rem;line-height:1.7;color:#5A5855">Better than the global MAE of 5.02y in the ages where the legal decision is made. Only the 0–17 band (3.69y) has lower&nbsp;error.</p>
       </div>
+    </div>
+  </div>
+</section>
+
+<!-- LIMITATIONS -->
+<section class="case-section" style="background:#F2EFE8">
+  <div class="content-wrap">
+    <div class="reveal">
+      <div class="case-label">Honest scope</div>
+      <h2 class="case-title">Known limitations and next&nbsp;steps</h2>
+    </div>
+    <div class="limits reveal">
+      <div class="limit"><b>Noisy labels</b><p>UTKFace contains incorrect age labels. HuberLoss reduces their impact on training but does not remove&nbsp;them.</p><em>Next: label audit on the 18–25 band</em></div>
+      <div class="limit"><b>One dataset, web photos</b><p>Trained only on UTKFace images collected from the web. Real POS cameras add angle, lighting and motion blur the model has not&nbsp;seen.</p><em>Next: fine-tune on POS camera footage</em></div>
+      <div class="limit"><b>No fairness analysis yet</b><p>Error has not been broken down by gender or ethnicity. A production system must prove it treats every group&nbsp;equally.</p><em>Next: per-group MAE and FAR report</em></div>
+      <div class="limit"><b>No face alignment or tuning</b><p>Faces are cropped but not aligned by eye line, and hyperparameters were not&nbsp;searched.</p><em>Next: landmark alignment and Optuna search</em></div>
     </div>
   </div>
 </section>
@@ -501,7 +626,7 @@ section.case-section{padding:6rem 5rem}
         <div class="sc-tags">
           <span class="sc-tag" style="background:transparent;border-color:rgba(255,255,255,.12);color:rgba(247,244,238,.6)">FastAPI</span><span class="sc-tag" style="background:transparent;border-color:rgba(255,255,255,.12);color:rgba(247,244,238,.6)">Gradio</span><span class="sc-tag" style="background:transparent;border-color:rgba(255,255,255,.12);color:rgba(247,244,238,.6)">Streamlit</span><span class="sc-tag" style="background:transparent;border-color:rgba(255,255,255,.12);color:rgba(247,244,238,.6)">Docker</span>
           <span class="sc-tag" style="background:transparent;border-color:rgba(255,255,255,.12);color:rgba(247,244,238,.6)">HuggingFace Spaces</span><span class="sc-tag" style="background:transparent;border-color:rgba(255,255,255,.12);color:rgba(247,244,238,.6)">DVC</span>
-          <span class="sc-tag" style="background:transparent;border-color:rgba(255,255,255,.12);color:rgba(247,244,238,.6)">GitHub Actions (CI/CD)</span><span class="sc-tag" style="background:transparent;border-color:rgba(255,255,255,.12);color:rgba(247,244,238,.6)">YAML Config</span>
+          <span class="sc-tag" style="background:transparent;border-color:rgba(255,255,255,.12);color:rgba(247,244,238,.6)">GitHub Actions (CI)</span><span class="sc-tag" style="background:transparent;border-color:rgba(255,255,255,.12);color:rgba(247,244,238,.6)">YAML Config</span>
         </div>
       </div>
     </div>
@@ -532,7 +657,24 @@ revEls.forEach(el => obs.observe(el));
   function upd(){var a=+r.value, t=a<21?'red':(a<25?'yellow':'green');o.textContent=a;tiers.forEach(function(x){x.classList.toggle('on',x.dataset.tier===t)})}
   r.addEventListener('input',upd); upd();
 })();
+(function(){
+  var bands=[["0–17",218,3.69],["18–25",228,4.34,1],["26–35",289,4.56],["36–45",169,5.41],["46–60",154,6.49],["60+",59,9.98]], max=10.5, h='';
+  bands.forEach(function(b){h+='<div class="band'+(b[3]?' hot':'')+'"><span>'+b[0]+'<span class="band-n">n = '+b[1]+'</span></span><div class="band-track"><div class="band-fill" style="width:'+(b[2]/max*100)+'%"></div><div class="band-target" style="left:'+(5/max*100)+'%"></div></div><span class="band-val">'+b[2].toFixed(2)+'</span></div>'});
+  document.getElementById('bands').innerHTML=h;
+  var d={21:[28.9,7.23,87,59],22:[24.25,9.31,73,76],23:[18.94,13.11,57,107],24:[15.28,16.05,46,131],25:[12.29,20.34,37,166],26:[9.3,23.53,28,192],27:[8.31,27.7,25,226],28:[6.98,31.62,21,258]};
+  var s=document.getElementById('thrIn');
+  function u(){var t=+s.value,x=d[t];
+    document.getElementById('thrOut').textContent=t;
+    document.getElementById('thrBadge').classList.toggle('show',t===25);
+    document.getElementById('farOut').textContent=x[0].toFixed(1)+'%';
+    document.getElementById('frrOut').textContent=x[1].toFixed(1)+'%';
+    document.getElementById('farBar').style.width=(x[0]/35*100)+'%';
+    document.getElementById('frrBar').style.width=(x[1]/35*100)+'%';
+    document.getElementById('farSub').textContent=x[2]+' of 301 test minors would pass without an ID check.';
+    document.getElementById('frrSub').textContent=x[3]+' of 816 test adults would be asked for ID.';}
+  s.addEventListener('input',u); u();
+})();
 </script>
-<a class="wa-float" href="https://wa.me/573115728569?text=Hi%20Maria%20Camila%2C%20I%20saw%20your%20portfolio" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></a>
+<a class="wa-float" href="https://wa.me/573009100085?text=Hi%20Maria%20Camila%2C%20I%20saw%20your%20portfolio" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></a>
 </body>
 </html>

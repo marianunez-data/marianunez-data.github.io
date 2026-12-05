@@ -106,9 +106,43 @@ section.case-section{padding:6rem 5rem}
 }
 @media(max-width:700px){.kpi-strip{grid-template-columns:repeat(2,1fr)}.pipeline,.stack-cats,.eval-grid{grid-template-columns:1fr}}
 @media(max-width:480px){.proj-hero{padding:7rem 1.2rem 0}.proj-hero-title{font-size:2.2rem}.kpi-strip{grid-template-columns:1fr 1fr}.hero-links{flex-direction:column}section.case-section{padding:4rem 1.2rem}nav{padding-left:1rem;padding-right:1rem}}
+.hy{font-family:'Syne',sans-serif;font-weight:400;font-size:.8em;display:inline-block;transform:translateY(-.04em)}
 </style>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='8' fill='%230D0D0D'/%3E%3Ctext x='32' y='46' font-family='Georgia,serif' font-size='40' fill='%23E8C87A' text-anchor='middle'%3EM%3C/text%3E%3C/svg%3E"/>
 <style>.wa-float{position:fixed;right:20px;bottom:calc(20px + env(safe-area-inset-bottom));z-index:150;width:56px;height:56px;border-radius:50%;background:#25D366;color:#FFFFFF;display:flex;align-items:center;justify-content:center;text-decoration:none;box-shadow:0 6px 20px rgba(13,13,13,.22),0 2px 6px rgba(13,13,13,.12);transition:transform .25s,box-shadow .25s,opacity .3s}.wa-float:hover,.wa-float:focus-visible{transform:scale(1.06);box-shadow:0 10px 26px rgba(13,13,13,.28),0 3px 8px rgba(13,13,13,.14)}.wa-float svg{width:28px;height:28px}.wa-float::before{content:"Chat on WhatsApp";position:absolute;right:calc(100% + 12px);top:50%;transform:translate(6px,-50%);background:#0D0D0D;color:#F7F4EE;font-family:"DM Mono",monospace;font-size:11px;letter-spacing:.04em;white-space:nowrap;padding:6px 10px;border-radius:3px;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}.wa-float:hover::before,.wa-float:focus-visible::before{opacity:1;transform:translate(0,-50%)}@media (max-width:639px){.wa-float{width:52px;height:52px;right:14px;bottom:calc(14px + env(safe-area-inset-bottom))}.wa-float svg{width:26px;height:26px}.wa-float::before{display:none}body{padding-bottom:84px}}@media(max-width:600px){nav .nav-right .nav-pill.ghost,nav .nav-right>div{display:none!important}nav .nav-right{gap:.6rem}}</style>
+<style>
+/* In 30 seconds */
+.t30-sec{border-bottom:1px solid var(--border)}
+.t30{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);border:1px solid var(--border);margin-top:2.2rem}
+.t30>div{background:var(--white);padding:1.9rem 1.7rem 1.8rem;position:relative}
+.t30-sec.alt .t30>div{background:#FBF9F5}
+.t30>div::before{content:'';position:absolute;left:0;top:0;width:0;height:3px;background:var(--warm);transition:width .45s ease}
+.t30>div:hover::before{width:100%}
+.t30 .n{display:block;font-family:'DM Mono',monospace;font-size:1.5rem;font-weight:500;color:var(--warm);line-height:1;margin-bottom:.9rem}
+.t30 .t{display:block;font-family:'Cormorant Garamond',serif;font-size:1.45rem;font-weight:500;line-height:1.2;color:var(--ink);margin-bottom:.55rem}
+.t30 p{font-family:'Syne',sans-serif;font-size:.92rem;line-height:1.72;color:#4A4844;margin:0}
+.t30 p b{color:var(--ink);font-weight:600}
+@media(max-width:900px){.t30{grid-template-columns:1fr}.t30>div{padding:1.5rem 1.3rem}}
+</style>
+<style>
+.ss{margin-top:2.2rem}
+.ss-tabs{display:flex;flex-wrap:wrap;gap:.5rem}
+.ss-tabs button{font-family:'DM Mono',monospace;font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;border:1px solid var(--border);background:var(--white);color:var(--ink);padding:.7rem 1.1rem;cursor:pointer;transition:all .2s}
+.ss-tabs button:hover{border-color:var(--ink)}
+.ss-tabs button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--cream)}
+.ss-tabs button .pick{color:var(--warm);margin-left:.4rem}
+.ss-panel{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--border);border:1px solid var(--border);margin-top:1rem}
+.ss-panel>div{background:var(--white);padding:1.8rem 1.7rem}
+.ss-panel h3{font-family:'Cormorant Garamond',serif;font-weight:500;font-size:1.6rem;line-height:1.2;margin:0 0 .5rem}
+.ss-panel p{font-size:.9rem;line-height:1.72;color:#4A4844;margin:0}
+.ss-k{font-family:'DM Mono',monospace;font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted,#8A8680);display:block;margin-bottom:.7rem}
+.ss-res{list-style:none;margin:0;padding:0}
+.ss-res li{display:grid;grid-template-columns:4.5rem 1fr;gap:.8rem;align-items:baseline;padding:.6rem 0;border-bottom:1px solid var(--border);font-size:.86rem;color:#4A4844}
+.ss-res li:last-child{border-bottom:0}
+.ss-res b{font-family:'DM Mono',monospace;font-size:1.2rem;font-weight:500;color:var(--ink)}
+.ss-badge{display:inline-block;font-family:'DM Mono',monospace;font-size:.6rem;letter-spacing:.12em;text-transform:uppercase;background:var(--warm);color:var(--ink);padding:.3rem .6rem;margin-bottom:.8rem}
+@media(max-width:800px){.ss-panel{grid-template-columns:1fr}.ss-tabs button{flex:1}}
+</style>
 </head>
 <body>
 
@@ -138,6 +172,21 @@ section.case-section{padding:6rem 5rem}
   </div>
 </section>
 
+<!-- IN 30 SECONDS -->
+<section class="case-section t30-sec" style="background:var(--cream)">
+  <div class="content-wrap">
+    <div class="reveal">
+      <div class="case-label">In 30 seconds</div>
+      <h2 class="case-title">Answers grounded <em style="font-style:italic;color:var(--warm)">in real notes</em></h2>
+    </div>
+    <div class="t30 reveal">
+      <div><span class="n">01</span><span class="t">The problem</span><p>Developers need fast answers from large knowledge bases, and general AI models make things up when asked about specific tools.</p></div>
+      <div><span class="n">02</span><span class="t">What I built</span><p>An AI agent that searches <b>1,700+</b> curated programming notes before it answers, running locally with Llama 3.2. I compared three ways to search (lexical, semantic and hybrid) and chose hybrid.</p></div>
+      <div><span class="n">03</span><span class="t">The result</span><p>Every answer is scored automatically on <b>7</b> quality criteria. In <b>22</b> test conversations the agent followed its instructions <b>100%</b> of the time and searched before answering in <b>73%</b>.</p></div>
+    </div>
+  </div>
+</section>
+
 <section class="case-section" id="problem">
   <div class="content-wrap reveal">
     <div class="two-col">
@@ -148,7 +197,7 @@ section.case-section{padding:6rem 5rem}
       </div>
       <div>
         <div class="case-label">Solution</div>
-        <h2 class="case-title">RAG<span style="font-family:'DM Mono',monospace;font-weight:400">-</span>powered agent</h2>
+        <h2 class="case-title">RAG<span class="hy">-</span>powered agent</h2>
         <p class="body-text">A RAG agent that retrieves relevant document chunks before generating answers, combining lexical keyword matching with semantic vector similarity for robust retrieval. Quality is tracked with automated LLM-as-judge evaluation across 7 quality criteria.</p>
       </div>
     </div>
@@ -175,6 +224,17 @@ section.case-section{padding:6rem 5rem}
       <div class="pipeline-step"><div class="ps-circle">2</div><div class="ps-title">Retrieve</div><div class="ps-desc">Three search strategies compared: lexical (via minsearch), semantic (sentence-transformers embeddings), and hybrid (combined ranking). Hybrid selected for the final agent.</div></div>
       <div class="pipeline-step"><div class="ps-circle">3</div><div class="ps-title">Generate</div><div class="ps-desc">Pydantic AI agent backed by Llama 3.2 via Ollama. System prompt designed for retrieval-first answers: the agent is instructed to search before answering.</div></div>
       <div class="pipeline-step"><div class="ps-circle">4</div><div class="ps-title">Evaluate</div><div class="ps-desc">Automated evaluation pipeline with LLM-as-Judge scoring across 7 automated quality criteria including relevance, citation quality, completeness, and tool invocation verification.</div></div>
+    </div>
+    <div class="case-label" style="margin-top:3.2rem">Compare the three search strategies</div><div class="ss">
+      <div class="ss-tabs" role="group" aria-label="Search strategy">
+        <button type="button" data-k="lex" aria-pressed="false">Lexical</button>
+        <button type="button" data-k="sem" aria-pressed="false">Semantic</button>
+        <button type="button" data-k="hyb" aria-pressed="true">Hybrid<span class="pick">✓</span></button>
+      </div>
+      <div class="ss-panel" aria-live="polite">
+        <div><span class="ss-k">How it searches</span><h3 id="ssT">Hybrid</h3><p id="ssD">Combines the lexical and semantic rankings, so a document can be found by its exact words or by its meaning.</p></div>
+        <div id="ssR"></div>
+      </div>
     </div>
     <div class="note-block" style="margin-top:3rem">
       <p>Built with <strong>Llama 3.2 (3B)</strong> for fully local, zero-cost inference. The architecture is model-agnostic: swapping to larger backends (GPT-4, Claude) improves response and evaluation quality by changing only two environment variables.</p>
@@ -227,6 +287,19 @@ const obs = new IntersectionObserver((entries) => {
 }, { threshold: 0.07 });
 revEls.forEach(el => obs.observe(el));
 </script>
-<a class="wa-float" href="https://wa.me/573115728569?text=Hi%20Maria%20Camila%2C%20I%20saw%20your%20portfolio" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></a>
+<a class="wa-float" href="https://wa.me/573009100085?text=Hi%20Maria%20Camila%2C%20I%20saw%20your%20portfolio" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></a>
+<script>
+(function(){
+  var RES='<span class="ss-badge">Selected for the final agent</span><span class="ss-k">Evaluation of the final agent (22 interactions, 7 criteria)</span><ul class="ss-res"><li><b>100%</b><span>Follows the system prompt</span></li><li><b>73%</b><span>Searches before answering</span></li><li><b>59%</b><span>Answer relevant to the question</span></li></ul>';
+  var NO='<span class="ss-k">Evaluation</span><p>Compared during development. The automated evaluation on this page scores the final agent, which uses hybrid search.</p>';
+  var S={lex:['Lexical','Keyword matching with minsearch: finds documents that contain the same words as the question.',NO],
+         sem:['Semantic','Sentence-transformers embeddings: finds documents with a similar meaning, even when the words differ.',NO],
+         hyb:['Hybrid','Combines the lexical and semantic rankings, so a document can be found by its exact words or by its meaning.',RES]};
+  var bs=document.querySelectorAll('.ss-tabs button');
+  function set(k){var s=S[k];bs.forEach(function(b){b.setAttribute('aria-pressed',b.dataset.k===k)});
+    document.getElementById('ssT').textContent=s[0];document.getElementById('ssD').textContent=s[1];document.getElementById('ssR').innerHTML=s[2]}
+  bs.forEach(function(b){b.addEventListener('click',function(){set(b.dataset.k)})}); set('hyb');
+})();
+</script>
 </body>
 </html>
