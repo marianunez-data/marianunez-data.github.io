@@ -399,24 +399,8 @@ section.case-section{padding:6rem 5rem}
   </div>
 </section>
 
-<!-- LIMITATIONS -->
-<section class="case-section" style="background:var(--cream)">
-  <div class="content-wrap">
-    <div class="reveal">
-      <div class="case-label">Limitations &amp; Next Steps</div>
-      <h2 class="case-title">What this project does not prove yet</h2>
-    </div>
-    <div class="limits reveal">
-      <div class="limit"><span class="limit-i">01</span><p><strong>BERT was not run at full length.</strong> Testing max_length = 512 or chunked inputs would show whether the 41.4% truncation explains its gap.</p></div>
-      <div class="limit"><span class="limit-i">02</span><p><strong>LightGBM tuning stopped early.</strong> Optuna completed 8 trials before the time limit, so its scores are a lower bound.</p></div>
-      <div class="limit"><span class="limit-i">03</span><p><strong>Drift is simulated.</strong> The test set was split 50/50 as reference and production (drift score 0.025, no drift). Live traffic is the real test.</p></div>
-      <div class="limit"><span class="limit-i">04</span><p><strong>English movie reviews only.</strong> Other languages and domains fall outside the training data; the dashboard warns users about this.</p></div>
-    </div>
-  </div>
-</section>
-
 <!-- EXECUTIVE REPORT -->
-<section class="case-section" style="background:var(--white)">
+<section class="case-section" style="background:var(--cream)">
   <div class="content-wrap">
     <div class="reveal">
       <div class="case-label">Deep Dive</div>

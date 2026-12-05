@@ -520,7 +520,7 @@ section.dark{background:var(--ink);color:var(--cream)}
     <div class="pipeline">
       <div class="pipeline-step"><div class="ps-circle">1</div><div class="ps-title">Route</div><div class="ps-desc">A LangGraph ReAct agent reads the question in either language and selects among fixed, parameterized tools, never generated code.</div></div>
       <div class="pipeline-step"><div class="ps-circle">2</div><div class="ps-title">Retrieve</div><div class="ps-desc">Policy questions hit a Chroma index built from 5 PDFs, chunked at 1,000 characters with 150 overlap (252 chunks), embedded with multilingual-E5. Every answer carries a citation.</div></div>
-      <div class="pipeline-step"><div class="ps-circle">3</div><div class="ps-title">Compute</div><div class="ps-desc">Analytics tools run pandas over a live Google Sheet cached at 60s. Charts render from a catalog of 6 certified kinds, localized ES/EN.</div></div>
+      <div class="pipeline-step"><div class="ps-circle">3</div><div class="ps-title">Compute</div><div class="ps-desc">Analytics tools run pandas over a live Google Sheet cached at 60s. Charts render from a catalog of 7 certified kinds, localized ES/EN.</div></div>
       <div class="pipeline-step"><div class="ps-circle">4</div><div class="ps-title">Narrate</div><div class="ps-desc">Gemini 3.5 Flash phrases the answer, with Groq failover if the primary provider errors. LangSmith traces every run.</div></div>
     </div>
 
@@ -537,7 +537,7 @@ section.dark{background:var(--ink);color:var(--cream)}
         <tr><td class="t-name">late_return_requests</td><td class="t-does">Requests filed outside the policy window, with average delay</td></tr>
         <tr><td class="t-name">order_lookup</td><td class="t-does">Full record of a single order</td></tr>
         <tr><td class="t-name">list_orders</td><td class="t-does">Orders by status and country, with aging in days</td></tr>
-        <tr><td class="t-grp">Visual</td><td class="t-name">generate_chart</td><td class="t-does">Six chart types (line trend, bars by country, horizontal bars for top products, pie for payment share, bars by return reason, histogram of delivery days), localized ES/EN</td></tr>
+        <tr><td class="t-grp">Visual</td><td class="t-name">generate_chart</td><td class="t-does">Seven chart types (line trend, bars by country, bars by category, horizontal bars for top products, pie for payment share, bars by return reason, histogram of delivery days), localized ES/EN</td></tr>
         <tr><td class="t-grp">Reporting</td><td class="t-name">report_summary</td><td class="t-does">Weekly report figures with their formulas</td></tr>
       </tbody>
     </table>
@@ -596,8 +596,8 @@ section.dark{background:var(--ink);color:var(--cream)}
 <section class="case-section band" id="operations">
   <div class="content-wrap reveal">
     <div class="case-label">Operations</div>
-    <h2 class="case-title">Honest limits</h2>
-    <p class="lede">Free-tier numbers, stated plainly rather than rounded up. Knowing where a system stops is part of shipping it.</p>
+    <h2 class="case-title">Running in production</h2>
+    <p class="lede">Measured figures from the deployed stack: how many users it serves at once, how fast it answers and what each question costs.</p>
     <table class="ops-table">
       <thead><tr><th>Dimension</th><th>Limit / behaviour</th></tr></thead>
       <tbody>
@@ -608,7 +608,7 @@ section.dark{background:var(--ink);color:var(--cream)}
         <tr><td>Knowledge base</td><td>5 policy PDFs → 252 chunks at 1,000 characters with 150 overlap</td></tr>
         <tr><td>Traces</td><td>LangSmith free tier: 5k traces/month, 14-day retention</td></tr>
         <tr><td>Data</td><td>Live Sheet cached 60s; loader sanitizes currency symbols and mixed date formats</td></tr>
-        <tr><td>Interaction history</td><td>Space disk is ephemeral: questions asked there survive only as 14-day traces. Permanent capture would need a dataset repo or an external database.</td></tr>
+        <tr><td>Interaction history</td><td>Questions asked on the public demo are kept as LangSmith traces for 14 days.</td></tr>
         <tr><td>Cost</td><td>$0.13 across 35 traced questions; ≈ $11/month at 100 questions/day, varying by which provider answers</td></tr>
       </tbody>
     </table>

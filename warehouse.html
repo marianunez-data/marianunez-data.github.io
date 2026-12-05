@@ -380,6 +380,13 @@ section.case-section{padding:6rem 5rem}
 .overview .step-t{font-size:1.45rem}
 @media(max-width:1100px){.overview{grid-template-columns:1fr!important}}
 .hy{font-family:'Syne',sans-serif;font-weight:400;font-size:.8em;display:inline-block;transform:translateY(-.04em)}
+.live-dash{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:1.4rem;margin-top:1rem;padding:1.2rem 1.5rem;background:var(--ink);color:var(--cream);text-decoration:none;border-left:3px solid var(--warm);transition:transform .25s,box-shadow .25s}
+.live-dash:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(13,13,13,.18)}
+.ld-k{font-family:'DM Mono',monospace;font-size:.6rem;letter-spacing:.16em;text-transform:uppercase;color:var(--warm2);display:flex;align-items:center;gap:.5rem;white-space:nowrap}
+.ld-k i{width:.5rem;height:.5rem;border-radius:50%;background:#4ADE80;display:block}
+.ld-t{font-family:'Cormorant Garamond',serif;font-size:1.25rem;line-height:1.25}
+.ld-go{font-family:'DM Mono',monospace;font-size:.66rem;letter-spacing:.08em;color:var(--warm2);white-space:nowrap}
+@media(max-width:700px){.live-dash{grid-template-columns:1fr;gap:.5rem}}
 </style>
 </head>
 <body>
@@ -394,7 +401,7 @@ section.case-section{padding:6rem 5rem}
       <div class="live-dot"></div>
       Live
     </div>
-    <a href="https://github.com/marianunez-data/ecommerce-analytics-warehouse" target="_blank" rel="noopener" class="nav-pill ghost">GitHub ↗</a><a href="https://datastudio.google.com/reporting/00a609b3-6286-4146-8c73-360bb38a0c50" target="_blank" rel="noopener" class="nav-pill">Live dashboard ↗</a>
+    <a href="https://github.com/marianunez-data/ecommerce-analytics-warehouse" target="_blank" rel="noopener" class="nav-pill ghost">GitHub ↗</a><a href="https://datastudio.google.com/reporting/00a609b3-6286-4146-8c73-360bb38a0c50/page/TaHEG" target="_blank" rel="noopener" class="nav-pill">Live dashboard ↗</a>
   </div>
 </nav>
 
@@ -404,7 +411,7 @@ section.case-section{padding:6rem 5rem}
     <div class="proj-label">10 · Analytics Engineering · E-commerce</div>
     <h1 class="proj-hero-title">E<span class="hy">-</span>commerce Analytics Warehouse</h1>
     <p class="proj-hero-sub">An analytics engineering project that turns raw e-commerce tables into tested, documented data models in BigQuery and answers four business questions in a Looker Studio dashboard.</p>
-    <div class="hero-links"><a href="https://datastudio.google.com/reporting/00a609b3-6286-4146-8c73-360bb38a0c50" target="_blank" rel="noopener" class="hero-link-btn hero-link-primary">Live dashboard ↗</a><a href="https://github.com/marianunez-data/ecommerce-analytics-warehouse" target="_blank" rel="noopener" class="hero-link-btn hero-link-ghost">GitHub ↗</a></div>
+    <div class="hero-links"><a href="https://datastudio.google.com/reporting/00a609b3-6286-4146-8c73-360bb38a0c50/page/TaHEG" target="_blank" rel="noopener" class="hero-link-btn hero-link-primary">Live dashboard ↗</a><a href="https://github.com/marianunez-data/ecommerce-analytics-warehouse" target="_blank" rel="noopener" class="hero-link-btn hero-link-ghost">GitHub ↗</a></div>
     <div class="kpi-strip k4">
       <div class="kpi-strip-item">
         <span class="ksi-val blue">+59%</span>
@@ -515,6 +522,7 @@ section.case-section{padding:6rem 5rem}
         <div class="tpane" data-pane="0">
           <div class="tab-frame dash"><img src="assets/img/warehouse/dashboard.png" alt="Looker Studio dashboard with revenue, cohort retention, RFM segments and top categories" width="1440" height="2304" loading="lazy" decoding="async" data-lb="assets/img/warehouse/dashboard.png" data-cap="Looker Studio dashboard"/></div>
           <div class="tab-bar"><span>Scorecards, monthly revenue, cohort retention, RFM segments and top categories</span><button type="button" class="open-full" data-open="assets/img/warehouse/dashboard.png">Open full size ↗</button></div>
+          <a class="live-dash" href="https://datastudio.google.com/reporting/00a609b3-6286-4146-8c73-360bb38a0c50/page/TaHEG" target="_blank" rel="noopener"><span class="ld-k"><i></i>Live in Looker Studio</span><span class="ld-t">E-commerce Analytics: Revenue, Retention &amp; Customer Value</span><span class="ld-go">Open the full dashboard ↗</span></a>
         </div>
         <div class="tpane" data-pane="1" hidden>
           <div class="tab-frame full"><img src="assets/img/warehouse/lineage.png" alt="dbt lineage graph from four sources through four staging models to four marts and a custom test" width="1440" height="423" loading="lazy" decoding="async" data-lb="assets/img/warehouse/lineage.png" data-cap="dbt lineage graph"/></div>

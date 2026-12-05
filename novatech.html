@@ -375,6 +375,28 @@ body{font-variant-numeric:lining-nums}
 .t30 p{font-family:'Syne',sans-serif;font-size:.92rem;line-height:1.72;color:#4A4844;margin:0}
 .t30 p b{color:var(--ink);font-weight:600}
 @media(max-width:900px){.t30{grid-template-columns:1fr}.t30>div{padding:1.5rem 1.3rem}}
+
+/* findings v2 */
+.find{--ac:var(--warm);padding:0;display:flex;flex-direction:column;overflow:hidden}
+.find::after{background:var(--ac);height:4px}
+.find-top{display:flex;justify-content:space-between;align-items:flex-start;gap:1rem;padding:1.8rem 1.9rem 0}
+.find .find-n{color:var(--ac);margin:0;padding-top:.5rem}
+.find .big{color:var(--ac);font-size:1.7rem;margin:0;text-align:right;white-space:nowrap}
+.find h3{padding:0 1.9rem;margin:.9rem 0 1rem}
+.find p{padding:0 1.9rem;flex:1}
+.mv{margin:0 1.9rem 1rem;display:flex;flex-direction:column;gap:.45rem}
+.mv-r{display:grid;grid-template-columns:5.5rem 1fr 6.5rem;align-items:center;gap:.7rem;font-family:'DM Mono',monospace;font-size:.66rem}
+.mv-r span{color:var(--muted);letter-spacing:.06em;text-transform:uppercase;font-size:.6rem}
+.mv-r b{height:.7rem;background:#EEEAE2;display:block;position:relative}
+.mv-r i{position:absolute;left:0;top:0;bottom:0;background:var(--ac)}
+.mv-r em{font-style:normal;color:var(--ink);text-align:right}
+.mv.dots{flex-direction:row;align-items:center;flex-wrap:wrap;gap:.4rem}
+.mv.dots i{width:.9rem;height:.9rem;border-radius:50%;background:var(--ac);display:block}
+.mv.dots em{font-style:normal;font-family:'DM Mono',monospace;font-size:.66rem;color:var(--muted);margin-left:.5rem}
+.find .dec{margin-top:1.2rem;padding:1rem 1.9rem;border-top:0;background:var(--ink);color:var(--cream);font-size:.68rem}
+.find .dec b{color:var(--warm2)}
+@media(max-width:480px){.find-top{flex-direction:column;gap:.5rem}.find .big{text-align:left}.find-top,.find h3,.find p{padding-left:1.3rem;padding-right:1.3rem}.mv{margin-left:1.3rem;margin-right:1.3rem}.find .dec{padding:1rem 1.3rem}.mv-r{grid-template-columns:4.5rem 1fr 5.8rem}}
+@media(min-width:1101px){.docs-grid{grid-template-columns:repeat(6,1fr)}.docs-grid .doc-link{grid-column:span 2}.docs-grid .doc-link:nth-child(n+4){grid-column:span 3}}
 </style>
 </head>
 <body>
@@ -385,7 +407,7 @@ body{font-variant-numeric:lining-nums}
     Back to Portfolio
   </a>
   <div class="nav-right">
-    <a href="https://github.com/marianunez-data/novatech-revenue-intelligence" target="_blank" rel="noopener" class="nav-pill ghost">GitHub ↗</a><a href="https://github.com/marianunez-data/novatech-revenue-intelligence/blob/main/04_reports/Executive_Summary.pdf" target="_blank" rel="noopener" class="nav-pill">Executive summary ↗</a>
+    <a href="https://github.com/marianunez-data/novatech-revenue-intelligence" target="_blank" rel="noopener" class="nav-pill">GitHub ↗</a>
   </div>
 </nav>
 
@@ -396,7 +418,7 @@ body{font-variant-numeric:lining-nums}
     <h1 class="proj-hero-title">NovaTech Revenue Intelligence</h1>
     <p class="proj-hero-sub">Marketing, sales and support each told a different story about the same customers. I joined the three into one AWS dashboard, and the combined view showed a revenue gap no single team could see.</p>
     <div class="hero-meta"><span><b>Role</b>End to end, solo</span><span><b>Built on</b>Amazon QuickSight · SPICE · Amazon Q</span><span><b>Deployed</b>AWS us-west-2</span></div>
-    <div class="hero-links"><a href="https://github.com/marianunez-data/novatech-revenue-intelligence/blob/main/04_reports/Executive_Summary.pdf" target="_blank" rel="noopener" class="hero-link-btn hero-link-primary">Executive summary ↗</a><a href="https://github.com/marianunez-data/novatech-revenue-intelligence" target="_blank" rel="noopener" class="hero-link-btn hero-link-ghost">GitHub repo ↗</a><a href="https://marianunez-data.github.io/novatech-revenue-intelligence/" target="_blank" rel="noopener" class="hero-link-btn hero-link-ghost">Case study site ↗</a></div>
+    <div class="hero-links"><a href="https://github.com/marianunez-data/novatech-revenue-intelligence" target="_blank" rel="noopener" class="hero-link-btn hero-link-primary">GitHub repo ↗</a><a href="https://marianunez-data.github.io/novatech-revenue-intelligence/" target="_blank" rel="noopener" class="hero-link-btn hero-link-ghost">Case study site ↗</a></div>
     <div class="kpi-strip">
       <div class="kpi-strip-item"><span class="ksi-val gold">3 → 1</span><span class="ksi-label">Systems unified</span><span class="ksi-sub">into one dashboard</span></div>
       <div class="kpi-strip-item"><span class="ksi-val blue">5,739</span><span class="ksi-label">Source records</span><span class="ksi-sub">2,240 leads · 499 deals · 3,000 tickets</span></div>
@@ -496,11 +518,28 @@ body{font-variant-numeric:lining-nums}
       <div class="case-label">Results</div>
       <h2 class="case-title">Findings that <em style="font-style:italic;color:var(--warm)">changed a decision</em></h2><div style="width:3rem;height:2px;background:var(--ink);margin:1.5rem 0 2rem"></div>
     </div>
+    <p class="body-text" style="max-width:760px">Four patterns only the combined view could show, each one turned into a concrete decision for the business.</p>
     <div class="find-grid reveal">
-      <div class="find"><span class="find-n">01 · Campaign return</span><span class="big">−90.3%</span><h3>All six campaigns looked like failures</h3><p>$12.36M spent against $1.13M attributed. A shortfall this uniform points at one measurement problem, not six bad campaigns.</p><span class="dec"><b>Decision</b>Audit attribution before cutting any budget.</span></div>
-      <div class="find"><span class="find-n">02 · Win rate vs deal size</span><span class="big">69.9% vs 58.8%</span><h3>The best win rate earned less per deal</h3><p>Central wins 69.9% of its deals at $1,905 each. West wins 58.8% at $2,559. The scorecard rewarded the region bringing in less.</p><span class="dec"><b>Decision</b>Score regions on revenue per won deal too.</span></div>
-      <div class="find"><span class="find-n">03 · Support priority</span><span class="big">56.6 h vs 59.4 h</span><h3>Urgent tickets wait like routine ones</h3><p>Critical and low-priority tickets take almost the same time to resolve, including 14 security incidents and 11 data-loss cases.</p><span class="dec"><b>Decision</b>An 8-hour target for critical tickets.</span></div>
-      <div class="find"><span class="find-n">04 · Churn risk</span><span class="big">8</span><h3>Accounts churning quietly</h3><p>High ticket volume, 25%+ negative sentiment and above-median revenue. The top account by revenue ($40,722) also files 334 tickets, double the next.</p><span class="dec"><b>Decision</b>Quarterly executive reviews; the list updates itself.</span></div>
+      <div class="find" style="--ac:#C0392B"><div class="find-top"><span class="find-n">01 · Campaign return</span><span class="big">−90.3%</span></div>
+        <h3>All six campaigns looked like failures</h3>
+        <div class="mv"><div class="mv-r"><span>Spent</span><b><i style="width:100%"></i></b><em>$12.36M</em></div><div class="mv-r"><span>Attributed</span><b><i style="width:9.1%"></i></b><em>$1.13M</em></div></div>
+        <p>A shortfall this uniform points at one measurement problem, not six bad campaigns.</p>
+        <span class="dec"><b>Decision &rarr;</b>Audit attribution before cutting any budget.</span></div>
+      <div class="find" style="--ac:#2563EB"><div class="find-top"><span class="find-n">02 · Win rate vs deal size</span><span class="big">69.9% vs 58.8%</span></div>
+        <h3>The best win rate earned less per deal</h3>
+        <div class="mv"><div class="mv-r"><span>Central</span><b><i style="width:74.4%"></i></b><em>$1,905 / deal</em></div><div class="mv-r"><span>West</span><b><i style="width:100%"></i></b><em>$2,559 / deal</em></div></div>
+        <p>Central wins 69.9% of its deals, West 58.8%, yet West earns more on each one. The scorecard rewarded the region bringing in less.</p>
+        <span class="dec"><b>Decision &rarr;</b>Score regions on revenue per won deal too.</span></div>
+      <div class="find" style="--ac:#D97706"><div class="find-top"><span class="find-n">03 · Support priority</span><span class="big">56.6 h vs 59.4 h</span></div>
+        <h3>Urgent tickets wait like routine ones</h3>
+        <div class="mv"><div class="mv-r"><span>Critical</span><b><i style="width:95.3%"></i></b><em>56.6 h</em></div><div class="mv-r"><span>Low</span><b><i style="width:100%"></i></b><em>59.4 h</em></div></div>
+        <p>Almost the same time to resolve, including 14 security incidents and 11 data-loss cases.</p>
+        <span class="dec"><b>Decision &rarr;</b>An 8-hour target for critical tickets.</span></div>
+      <div class="find" style="--ac:#7C3AED"><div class="find-top"><span class="find-n">04 · Churn risk</span><span class="big">8</span></div>
+        <h3>Accounts churning quietly</h3>
+        <div class="mv dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><em>8 accounts flagged</em></div>
+        <p>High ticket volume, 25%+ negative sentiment and above-median revenue. The top account by revenue ($40,722) also files 334 tickets, double the next.</p>
+        <span class="dec"><b>Decision &rarr;</b>Quarterly executive reviews; the list updates itself.</span></div>
     </div>
   </div>
 </section>
@@ -512,13 +551,13 @@ body{font-variant-numeric:lining-nums}
       <div class="case-label">AI analysis</div>
       <h2 class="case-title" style="color:var(--cream)">What Amazon Q got right, <em style="font-style:italic;color:var(--warm)">and where it broke</em></h2>
       <div style="width:3rem;height:2px;background:var(--warm);margin:1.5rem 0 2rem"></div>
-      <p class="body-text intro" style="color:rgba(247,244,238,.66)">Nine business questions, each asked twice: before and after building a semantic Topic, a plain-language layer that tells Q what the business means by each field. Every answer was checked against the dashboard.</p>
-      <div class="ai-stats"><div class="ai-stat"><b>5 / 9</b><span>Exact matches</span></div><div class="ai-stat"><b>2</b><span>Error types fixed</span></div><div class="ai-stat"><b>2</b><span>Regressions documented</span></div></div>
+      <p class="body-text intro" style="color:rgba(247,244,238,.66)">Nine business questions, each asked twice: before and after building a semantic Topic, a plain-language layer that tells Q what the business means by each field. Every answer was checked against the dashboard: 5 matched exactly, 3 partly and 1 missed.</p>
+      <div class="ai-stats"><div class="ai-stat"><b>8 / 9</b><span>Answers usable after tuning</span></div><div class="ai-stat"><b>3</b><span>Wrong answers fixed by the Topic</span></div><div class="ai-stat"><b>2</b><span>Cross-system gaps caught in testing</span></div></div>
       <div class="ai-grid">
         <div class="ai-item"><span class="pill fix">Fixed</span><h3>Wrong population</h3><p>Average deal size: Q averaged all 499 deals and gave $1,589 for Enterprise. The dashboard counts won deals only: $2,515. One written rule fixed it.</p></div>
         <div class="ai-item"><span class="pill fix">Fixed</span><h3>Wrong field</h3><p>"Which source converts best?" landed on a country-code field. Synonyms now map "source" to the marketing channel.</p></div>
-        <div class="ai-item"><span class="pill reg">Regressed</span><h3>Cross-system questions</h3><p>Questions linking tickets to deals worked before the Topic and broke after it, because the Topic left out the joined dataset. Fix identified, not hidden.</p></div>
-        <div class="ai-item"><span class="pill open">Open</span><h3>Undefined metric</h3><p>"Conversion rate" isn't defined anywhere in the data, so no synonym can fix it. It needs a business definition first.</p></div>
+        <div class="ai-item"><span class="pill fix">Fixed</span><h3>Wrong total</h3><p>Q found all six campaigns negative with the right figures, then its written total understated its own table by $1.16M. After the Topic: $12,359,497 spent and $1,127,223 attributed, both exact.</p></div>
+        <div class="ai-item"><span class="pill reg">Gap found</span><h3>Cross-system questions</h3><p>Two questions linking tickets to deals worked before the Topic and lost accuracy after it (one partly right, one wrong), because the Topic left out the joined dataset. Testing caught it; the fix is to add that dataset.</p></div>
       </div>
       <p class="ai-rule"><strong>The working rule:</strong> the dashboard for the numbers reviewed every week, Q for the question nobody anticipated, and always read Q's "interpreted as" line before trusting the answer.</p>
     </div>
@@ -556,7 +595,6 @@ body{font-variant-numeric:lining-nums}
       <h2 class="case-title">Read the <em style="font-style:italic;color:var(--warm)">full work</em></h2><div style="width:3rem;height:2px;background:var(--ink);margin:1.5rem 0 1rem"></div>
     </div>
     <div class="docs-grid reveal">
-      <a class="doc-link" href="https://github.com/marianunez-data/novatech-revenue-intelligence/blob/main/04_reports/Executive_Summary.pdf" target="_blank" rel="noopener"><span class="doc-ic">PDF</span><span><b>Executive summary</b><span>Six findings, confidence levels, risks and next steps.</span></span></a>
       <a class="doc-link" href="https://github.com/marianunez-data/novatech-revenue-intelligence/blob/main/04_reports/Report_for_VP_Sarah_Chen.pdf" target="_blank" rel="noopener"><span class="doc-ic">PDF</span><span><b>Stakeholder report</b><span>The non-technical version for the VP of Revenue.</span></span></a>
       <a class="doc-link" href="https://github.com/marianunez-data/novatech-revenue-intelligence/blob/main/02_dashboard/4_Account_Linking_Evidence.pdf" target="_blank" rel="noopener"><span class="doc-ic">PDF</span><span><b>Account linking evidence</b><span>One account traced across all three views, every figure reconciled.</span></span></a>
       <a class="doc-link" href="https://github.com/marianunez-data/novatech-revenue-intelligence/blob/main/03_ai_analysis/Q_Exploration_Log.pdf" target="_blank" rel="noopener"><span class="doc-ic">PDF</span><span><b>AI query log</b><span>Nine questions, before and after, with screenshot evidence.</span></span></a>

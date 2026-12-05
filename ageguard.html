@@ -581,22 +581,6 @@ section.case-section{padding:6rem 5rem}
   </div>
 </section>
 
-<!-- LIMITATIONS -->
-<section class="case-section" style="background:#F2EFE8">
-  <div class="content-wrap">
-    <div class="reveal">
-      <div class="case-label">Honest scope</div>
-      <h2 class="case-title">Known limitations and next&nbsp;steps</h2>
-    </div>
-    <div class="limits reveal">
-      <div class="limit"><b>Noisy labels</b><p>UTKFace contains incorrect age labels. HuberLoss reduces their impact on training but does not remove&nbsp;them.</p><em>Next: label audit on the 18–25 band</em></div>
-      <div class="limit"><b>One dataset, web photos</b><p>Trained only on UTKFace images collected from the web. Real POS cameras add angle, lighting and motion blur the model has not&nbsp;seen.</p><em>Next: fine-tune on POS camera footage</em></div>
-      <div class="limit"><b>No fairness analysis yet</b><p>Error has not been broken down by gender or ethnicity. A production system must prove it treats every group&nbsp;equally.</p><em>Next: per-group MAE and FAR report</em></div>
-      <div class="limit"><b>No face alignment or tuning</b><p>Faces are cropped but not aligned by eye line, and hyperparameters were not&nbsp;searched.</p><em>Next: landmark alignment and Optuna search</em></div>
-    </div>
-  </div>
-</section>
-
 <!-- TECH STACK (dark) -->
 <section class="case-section" style="background:var(--ink);padding:6rem 5rem">
   <div class="content-wrap">
